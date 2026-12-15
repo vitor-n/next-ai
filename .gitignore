@@ -1,5 +1,9 @@
 data/
 *.zip
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
 
 .env
 
