@@ -1,9 +1,9 @@
 """Funções puras de normalização e validação de campos de comprovantes."""
 
+import re
 from collections.abc import Mapping, Set
 from datetime import date, timedelta
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-import re
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 from src.config import settings
 
@@ -116,7 +116,7 @@ def normalize_amount(
         if in_cents:
             if not re.fullmatch(r"[+-]?\d+", text):
                 return None, ["invalid_amount"]
-            quantized = (Decimal(text) / Decimal("100")).quantize(
+            quantized = (Decimal(text) / Decimal(100)).quantize(
                 Decimal("0.01"), rounding=ROUND_HALF_UP
             )
         else:

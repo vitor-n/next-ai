@@ -1,7 +1,8 @@
 """Modelos de domínio e DTOs do pipeline de comprovantes."""
 
 from datetime import date
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -11,7 +12,7 @@ class PaymentReceipt(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     protocol: str
-    payment_date: str | None = None
+    payment_date: date | None = None
     amount: Decimal | None = None
     cnpj: str | None = None
     beneficiary_name: str | None = None
@@ -34,7 +35,7 @@ class PaymentReceipt(BaseModel):
         """Retorna o valor monetário convertido para centavos inteiros."""
         if self.amount is None:
             return None
-        cents = (self.amount * Decimal("100")).quantize(
-            Decimal("1"), rounding=ROUND_HALF_UP
+        cents = (self.amount * Decimal(100)).quantize(
+            Decimal(1), rounding=ROUND_HALF_UP
         )
         return int(cents)

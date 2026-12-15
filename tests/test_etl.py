@@ -2,6 +2,7 @@
 
 from datetime import date
 from decimal import Decimal
+
 import pytest
 
 from src.config import settings
@@ -165,7 +166,7 @@ def test_normalizer_cost_center(
     expected_cc: str | None,
     expected_flags: list[str],
 ) -> None:
-    """Valida formatação de centro de custo, inferência via lookup e flag de cadastro."""
+    """Valida formatação de centro de custo, inferência lookup e flag de cadastro."""
     valid_set = {
         "CC-JUR-01",
         "CC-MKT-01",
