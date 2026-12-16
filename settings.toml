@@ -14,3 +14,14 @@ boleto_mask = "[BOLETO OMITIDO]"
 account_mask_prefix = "****"
 account_visible_digits = 4
 log_sample_limit = 20
+
+requests_csv_path = "data/raw/pedidos/pedidos.csv"
+requests_slack_path = "data/raw/pedidos/slack_export.json"
+requests_emails_dir = "data/raw/pedidos/emails"
+train_answers_path = "data/raw/treino/respostas_treino.csv"
+predictions_output_path = "predicoes.csv"
+llm_cache_path = "data/processed/llm_cache.sqlite"
+
+default_timezone_offset_hours = -3
+payroll_cost_center = "CC-RH-02"
+payroll_allowed_areas = ["RH", "Finanças"]
