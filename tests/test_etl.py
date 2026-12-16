@@ -826,8 +826,7 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
 
     with sqlite3.connect(db_path) as conn:
         total_db, non_null_protos, distinct_protos = conn.execute(
-            "SELECT COUNT(*), COUNT(protocol), COUNT(DISTINCT protocol) "
-            "FROM comprovantes"
+            "SELECT COUNT(*), COUNT(protocol), COUNT(DISTINCT protocol) FROM receipts"
         ).fetchone()
         assert total_db == 5
         assert non_null_protos == distinct_protos == 4
@@ -835,7 +834,7 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
         types = [
             row[0]
             for row in conn.execute(
-                "SELECT DISTINCT typeof(amount_cents) FROM comprovantes"
+                "SELECT DISTINCT typeof(amount_cents) FROM receipts"
             ).fetchall()
         ]
         assert types == ["integer"]
@@ -844,7 +843,7 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
             row[0]: row
             for row in conn.execute(
                 "SELECT protocol, version, source_file, cost_center, masked_account "
-                "FROM comprovantes WHERE protocol IS NOT NULL"
+                "FROM receipts WHERE protocol IS NOT NULL"
             ).fetchall()
         }
         assert rows_by_proto["PAG-2026-000501"][1:3] == (2, "z_lote.xml")
@@ -1010,12 +1009,12 @@ def test_unified_olx_db_tables_indexes_and_flags(tmp_path: Path) -> None:
         anomalies_log_path=log_path,
     )
     assert report["tables"] == {
-        "comprovantes": 1,
-        "centros_de_custo": 2,
-        "solicitantes": 1,
-        "fornecedores": 1,
-        "pedidos": 2,
-        "treino_gabarito": 1,
+        "receipts": 1,
+        "cost_centers": 2,
+        "requesters": 1,
+        "suppliers": 1,
+        "requests": 2,
+        "train_labels": 1,
     }
 
     with sqlite3.connect(db_path) as conn:
@@ -1026,25 +1025,35 @@ def test_unified_olx_db_tables_indexes_and_flags(tmp_path: Path) -> None:
             ).fetchall()
         }
         assert {
-            "idx_comprovantes_protocol",
-            "idx_comprovantes_payment_date",
-            "idx_comprovantes_cnpj",
-            "idx_comprovantes_cost_center",
-            "idx_comprovantes_beneficiary_norm",
-            "idx_pedidos_is_train",
-            "idx_pedidos_area_oficial",
+            "idx_receipts_protocol",
+            "idx_receipts_payment_date",
+            "idx_receipts_cnpj",
+            "idx_receipts_cost_center",
+            "idx_receipts_beneficiary_norm",
+            "idx_suppliers_cnpj",
+            "idx_requests_is_train",
+            "idx_requests_official_area",
         }.issubset(indexes)
 
         norm_name = conn.execute(
-            "SELECT beneficiary_norm FROM comprovantes WHERE protocol='PAG-2026-000100'"
+            "SELECT beneficiary_norm FROM receipts WHERE protocol='PAG-2026-000100'"
         ).fetchone()[0]
         assert norm_name == "agencia acao ltda"
 
-        pedidos = conn.execute(
-            "SELECT id_pedido, area_informada, area_oficial, area_divergente, is_train "
-            "FROM pedidos ORDER BY id_pedido"
+        requests_rows = conn.execute(
+            "SELECT request_id, declared_area, official_area, "
+            "is_area_divergent, is_train "
+            "FROM requests ORDER BY request_id"
         ).fetchall()
-        assert pedidos == [
+        assert requests_rows == [
             ("PED-0001", "Finanças", "Marketing", 1, 1),
             ("PED-0002", "Marketing", "Marketing", 0, 0),
+        ]
+
+        ccs = conn.execute(
+            "SELECT code, is_restricted, allowed_areas FROM cost_centers ORDER BY code"
+        ).fetchall()
+        assert ccs == [
+            ("CC-MKT-01", 0, None),
+            ("CC-RH-02", 1, '["RH", "Finanças"]'),
         ]

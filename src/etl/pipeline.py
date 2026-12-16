@@ -467,7 +467,7 @@ def run_etl_pipeline(
         requests=requests,
         train_answers=train_answers,
     )
-    written_count = table_counts["comprovantes"]
+    written_count = table_counts["receipts"]
 
     report = _build_anomaly_report(
         format_accs,

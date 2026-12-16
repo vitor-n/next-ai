@@ -1,7 +1,8 @@
-"""Persistência unificada no banco SQLite `olx.db`."""
+"""Persistência unificada no banco SQLite `olx.db` com schema padronizado em inglês."""
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 import unicodedata
@@ -16,7 +17,7 @@ from src.requests.models import PaymentRequest, RequesterIdentity
 
 _WHITESPACE_RE = re.compile(r"\s+")
 
-_COMPROVANTES_DB_COLUMNS: tuple[str, ...] = (
+_RECEIPTS_DB_COLUMNS: tuple[str, ...] = (
     "protocol",
     "payment_date",
     "amount_cents",
@@ -28,6 +29,22 @@ _COMPROVANTES_DB_COLUMNS: tuple[str, ...] = (
     "masked_account",
     "source_file",
     "quality_flags",
+)
+
+_ALL_TABLES_TO_DROP: tuple[str, ...] = (
+    "receipts",
+    "cost_centers",
+    "requesters",
+    "suppliers",
+    "requests",
+    "train_labels",
+    # Limpeza de tabelas legadas em PT-BR para garantir idempotência total
+    "comprovantes",
+    "centros_de_custo",
+    "solicitantes",
+    "fornecedores",
+    "pedidos",
+    "treino_gabarito",
 )
 
 
@@ -50,20 +67,20 @@ def load_train_answers(path: Path) -> list[dict[str, Any]]:
     for row in df.iter_rows(named=True):
         records.append(
             {
-                "id_pedido": str(row["id_pedido"]).strip(),
-                "acao": str(row["acao"]).strip(),
-                "protocolo": (
+                "request_id": str(row["id_pedido"]).strip(),
+                "action": str(row["acao"]).strip(),
+                "protocol": (
                     str(row["protocolo"]).strip()
                     if row.get("protocolo") is not None
                     and str(row["protocolo"]).strip()
                     else None
                 ),
-                "arquivo": (
+                "source_file": (
                     str(row["arquivo"]).strip()
                     if row.get("arquivo") is not None and str(row["arquivo"]).strip()
                     else None
                 ),
-                "motivo": (
+                "reason": (
                     str(row["motivo"]).strip()
                     if row.get("motivo") is not None and str(row["motivo"]).strip()
                     else None
@@ -85,19 +102,12 @@ def _is_divergent_area(declared: str | None, official: str | None) -> int:
 
 def _create_schema(conn: sqlite3.Connection) -> None:
     """Recria de forma idempotente todas as tabelas e índices de `olx.db`."""
-    for table in (
-        "comprovantes",
-        "centros_de_custo",
-        "solicitantes",
-        "fornecedores",
-        "pedidos",
-        "treino_gabarito",
-    ):
+    for table in _ALL_TABLES_TO_DROP:
         conn.execute(f"DROP TABLE IF EXISTS {table}")
 
     conn.execute(
         """
-        CREATE TABLE comprovantes (
+        CREATE TABLE receipts (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             protocol TEXT,
             payment_date TEXT,
@@ -113,80 +123,76 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         )
         """
     )
-    conn.execute("CREATE INDEX idx_comprovantes_protocol ON comprovantes(protocol)")
+    conn.execute("CREATE INDEX idx_receipts_protocol ON receipts(protocol)")
+    conn.execute("CREATE INDEX idx_receipts_payment_date ON receipts(payment_date)")
+    conn.execute("CREATE INDEX idx_receipts_cnpj ON receipts(cnpj)")
+    conn.execute("CREATE INDEX idx_receipts_cost_center ON receipts(cost_center)")
     conn.execute(
-        "CREATE INDEX idx_comprovantes_payment_date ON comprovantes(payment_date)"
-    )
-    conn.execute("CREATE INDEX idx_comprovantes_cnpj ON comprovantes(cnpj)")
-    conn.execute(
-        "CREATE INDEX idx_comprovantes_cost_center ON comprovantes(cost_center)"
-    )
-    conn.execute(
-        "CREATE INDEX idx_comprovantes_beneficiary_norm "
-        "ON comprovantes(beneficiary_norm)"
+        "CREATE INDEX idx_receipts_beneficiary_norm ON receipts(beneficiary_norm)"
     )
 
     conn.execute(
         """
-        CREATE TABLE centros_de_custo (
-            codigo TEXT PRIMARY KEY,
-            descricao TEXT NOT NULL,
-            area_dona TEXT NOT NULL,
-            restrito TEXT NOT NULL
+        CREATE TABLE cost_centers (
+            code TEXT PRIMARY KEY,
+            description TEXT NOT NULL,
+            owner_area TEXT NOT NULL,
+            is_restricted INTEGER NOT NULL,
+            allowed_areas TEXT
         )
         """
     )
 
     conn.execute(
         """
-        CREATE TABLE solicitantes (
+        CREATE TABLE requesters (
             email TEXT PRIMARY KEY,
-            nome TEXT NOT NULL,
+            name TEXT NOT NULL,
             area TEXT NOT NULL,
-            id_slack TEXT NOT NULL
+            slack_id TEXT NOT NULL
         )
         """
     )
 
     conn.execute(
         """
-        CREATE TABLE fornecedores (
+        CREATE TABLE suppliers (
             cnpj TEXT NOT NULL,
-            razao_social TEXT NOT NULL,
-            centro_custo_padrao TEXT NOT NULL
+            legal_name TEXT NOT NULL,
+            default_cost_center TEXT NOT NULL
         )
         """
     )
-    conn.execute("CREATE INDEX idx_fornecedores_cnpj ON fornecedores(cnpj)")
+    conn.execute("CREATE INDEX idx_suppliers_cnpj ON suppliers(cnpj)")
 
     conn.execute(
         """
-        CREATE TABLE pedidos (
-            id_pedido TEXT PRIMARY KEY,
-            canal TEXT NOT NULL,
+        CREATE TABLE requests (
+            request_id TEXT PRIMARY KEY,
+            channel TEXT NOT NULL,
             timestamp TEXT NOT NULL,
-            solicitante_nome TEXT NOT NULL,
-            solicitante_email TEXT,
-            id_slack TEXT,
-            area_informada TEXT,
-            area_oficial TEXT,
-            area_divergente INTEGER NOT NULL,
-            texto TEXT NOT NULL,
+            requester_name TEXT NOT NULL,
+            requester_email TEXT,
+            slack_id TEXT,
+            declared_area TEXT,
+            official_area TEXT,
+            is_area_divergent INTEGER NOT NULL,
+            body TEXT NOT NULL,
             is_train INTEGER NOT NULL
         )
         """
     )
-    conn.execute("CREATE INDEX idx_pedidos_is_train ON pedidos(is_train)")
-    conn.execute("CREATE INDEX idx_pedidos_area_oficial ON pedidos(area_oficial)")
+    conn.execute("CREATE INDEX idx_requests_is_train ON requests(is_train)")
+    conn.execute("CREATE INDEX idx_requests_official_area ON requests(official_area)")
 
     conn.execute(
         """
-        CREATE TABLE treino_gabarito (
-            id_pedido TEXT PRIMARY KEY,
-            acao TEXT NOT NULL,
-            protocolo TEXT,
-            arquivo TEXT,
-            motivo TEXT
+        CREATE TABLE train_labels (
+            request_id TEXT PRIMARY KEY,
+            action TEXT NOT NULL,
+            protocol TEXT,
+            source_file TEXT,
+            reason TEXT
         )
         """
     )
@@ -235,12 +241,12 @@ def write_unified_sqlite(
             )
         else:
             winners_to_write = winners_df
-        receipt_records = winners_to_write.select(_COMPROVANTES_DB_COLUMNS).rows()
+        receipt_records = winners_to_write.select(_RECEIPTS_DB_COLUMNS).rows()
     else:
         receipt_records = []
 
-    train_ids = {row["id_pedido"] for row in train_answers}
-    pedido_records = [
+    train_ids = {row["request_id"] for row in train_answers}
+    request_records = [
         (
             req.request_id,
             req.channel,
@@ -258,7 +264,18 @@ def write_unified_sqlite(
     ]
 
     cc_records = [
-        (cc.code, cc.description, cc.owner_area, cc.restricted_raw) for cc in cc_rows
+        (
+            cc.code,
+            cc.description,
+            cc.owner_area,
+            int(cc.is_restricted),
+            (
+                json.dumps(list(cc.allowed_areas), ensure_ascii=False)
+                if cc.allowed_areas
+                else None
+            ),
+        )
+        for cc in cc_rows
     ]
     requester_records = [
         (req.email, req.name, req.area, req.slack_id)
@@ -270,58 +287,59 @@ def write_unified_sqlite(
     ]
     train_records = [
         (
-            row["id_pedido"],
-            row["acao"],
-            row["protocolo"],
-            row["arquivo"],
-            row["motivo"],
+            row["request_id"],
+            row["action"],
+            row["protocol"],
+            row["source_file"],
+            row["reason"],
         )
         for row in train_answers
     ]
 
-    placeholders = ", ".join("?" for _ in _COMPROVANTES_DB_COLUMNS)
-    cols_sql = ", ".join(_COMPROVANTES_DB_COLUMNS)
+    placeholders = ", ".join("?" for _ in _RECEIPTS_DB_COLUMNS)
+    cols_sql = ", ".join(_RECEIPTS_DB_COLUMNS)
 
     with sqlite3.connect(db_file) as conn:
         _create_schema(conn)
         conn.executemany(
-            f"INSERT INTO comprovantes ({cols_sql}) VALUES ({placeholders})",
+            f"INSERT INTO receipts ({cols_sql}) VALUES ({placeholders})",
             receipt_records,
         )
         conn.executemany(
-            "INSERT INTO centros_de_custo (codigo, descricao, area_dona, restrito) "
-            "VALUES (?, ?, ?, ?)",
+            "INSERT INTO cost_centers "
+            "(code, description, owner_area, is_restricted, allowed_areas) "
+            "VALUES (?, ?, ?, ?, ?)",
             cc_records,
         )
         conn.executemany(
-            "INSERT INTO solicitantes (email, nome, area, id_slack) "
-            "VALUES (?, ?, ?, ?)",
+            "INSERT INTO requesters (email, name, area, slack_id) VALUES (?, ?, ?, ?)",
             requester_records,
         )
         conn.executemany(
-            "INSERT INTO fornecedores (cnpj, razao_social, centro_custo_padrao) "
+            "INSERT INTO suppliers (cnpj, legal_name, default_cost_center) "
             "VALUES (?, ?, ?)",
             supplier_records,
         )
         conn.executemany(
-            "INSERT INTO pedidos ("
-            "id_pedido, canal, timestamp, solicitante_nome, solicitante_email, "
-            "id_slack, area_informada, area_oficial, area_divergente, texto, is_train"
+            "INSERT INTO requests ("
+            "request_id, channel, timestamp, requester_name, requester_email, "
+            "slack_id, declared_area, official_area, is_area_divergent, body, is_train"
             ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            pedido_records,
+            request_records,
         )
         conn.executemany(
-            "INSERT INTO treino_gabarito (id_pedido, acao, protocolo, arquivo, motivo) "
+            "INSERT INTO train_labels "
+            "(request_id, action, protocol, source_file, reason) "
             "VALUES (?, ?, ?, ?, ?)",
             train_records,
         )
         conn.commit()
 
     return {
-        "comprovantes": len(receipt_records),
-        "centros_de_custo": len(cc_records),
-        "solicitantes": len(requester_records),
-        "fornecedores": len(supplier_records),
-        "pedidos": len(pedido_records),
-        "treino_gabarito": len(train_records),
+        "receipts": len(receipt_records),
+        "cost_centers": len(cc_records),
+        "requesters": len(requester_records),
+        "suppliers": len(supplier_records),
+        "requests": len(request_records),
+        "train_labels": len(train_records),
     }

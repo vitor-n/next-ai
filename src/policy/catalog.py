@@ -14,6 +14,8 @@ from src.etl.normalizer import normalize_cnpj, normalize_cost_center
 from src.requests.models import RequesterIdentity
 
 _WHITESPACE_RE = re.compile(r"\s+")
+_PARENS_RE = re.compile(r"\(([^)]+)\)")
+_AREA_SPLIT_RE = re.compile(r"\s*(?:,|;|\be\b)\s*", re.IGNORECASE)
 
 
 def _normalize_lookup_key(text: str | None) -> str:
@@ -44,6 +46,17 @@ def _parse_restricted_flag(raw_value: str | None) -> bool:
     return normalized.startswith("sim") or normalized in {"true", "1"}
 
 
+def _parse_allowed_areas(raw_value: str | None) -> tuple[str, ...]:
+    """Extrai áreas permitidas da string de restrição (ex.: 'sim (RH e Finanças)')."""
+    if not raw_value or not _parse_restricted_flag(raw_value):
+        return ()
+    match = _PARENS_RE.search(raw_value)
+    if not match:
+        return ()
+    parts = [p.strip() for p in _AREA_SPLIT_RE.split(match.group(1)) if p.strip()]
+    return tuple(parts)
+
+
 class CostCenterRecord(BaseModel):
     """Registro oficial de centro de custo carregado do Excel."""
 
@@ -54,6 +67,7 @@ class CostCenterRecord(BaseModel):
     owner_area: str
     restricted_raw: str
     is_restricted: bool
+    allowed_areas: tuple[str, ...] = ()
 
 
 class SupplierRecord(BaseModel):
@@ -134,6 +148,7 @@ class PolicyCatalog:
                 owner_area=str(row["area_dona"]).strip(),
                 restricted_raw=str(row["restrito"]).strip(),
                 is_restricted=_parse_restricted_flag(str(row["restrito"])),
+                allowed_areas=_parse_allowed_areas(str(row["restrito"])),
             )
             for row in cc_df.iter_rows(named=True)
         ]

@@ -3211,11 +3211,11 @@
     }
   },
   "tables": {
-    "comprovantes": 148158,
-    "centros_de_custo": 54,
-    "solicitantes": 24,
-    "fornecedores": 1805,
-    "pedidos": 8000,
-    "treino_gabarito": 200
+    "receipts": 148158,
+    "cost_centers": 54,
+    "requesters": 24,
+    "suppliers": 1805,
+    "requests": 8000,
+    "train_labels": 200
   }
 }
