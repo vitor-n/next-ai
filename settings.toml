@@ -1,6 +1,6 @@
 raw_dir = "data/raw"
 receipts_raw_dir = "data/raw/comprovantes"
-db_path = "data/processed/comprovantes.db"
+db_path = "data/processed/olx.db"
 cost_centers_path = "data/raw/centros_de_custo.xlsx"
 anomalies_log_path = "docs/anomalias_log.json"
 

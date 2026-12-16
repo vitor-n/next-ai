@@ -1,7 +1,6 @@
 """Orquestração do pipeline ETL: leitura, deduplicação Polars, SQLite e log JSON."""
 
 import json
-import sqlite3
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -11,7 +10,15 @@ import polars as pl
 
 from src.config import PROJECT_ROOT, settings
 from src.etl.adapters import load_cost_center_catalog
+from src.etl.database import load_train_answers, write_unified_sqlite
 from src.etl.parsers import DiscardReason, FormatName, ParseResult, get_parser
+from src.policy.catalog import PolicyCatalog
+from src.requests.loaders import (
+    load_csv_requests,
+    load_email_requests,
+    load_slack_requests,
+)
+from src.requests.models import PaymentRequest
 
 _SUPPORTED_EXTENSIONS = {".txt", ".xml", ".xlsx", ".xls"}
 _EXCLUDED_RAW_DIRS = {"pedidos", "treino"}
@@ -21,18 +28,6 @@ _ALL_DISCARD_REASONS: tuple[DiscardReason, ...] = (
     "empty",
     "no_protocol",
     "malformed_row",
-)
-_DB_COLUMNS: tuple[str, ...] = (
-    "protocol",
-    "payment_date",
-    "amount_cents",
-    "cnpj",
-    "beneficiary_name",
-    "cost_center",
-    "version",
-    "masked_account",
-    "source_file",
-    "quality_flags",
 )
 _RECEIPT_SCHEMA: dict[str, pl.DataType] = {
     "protocol": pl.String(),
@@ -206,43 +201,35 @@ def _deduplicate_frame(df: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
     return winners, dropped
 
 
-def _write_sqlite(winners_df: pl.DataFrame, db_file: Path) -> int:
-    """Recria de forma idempotente a tabela comprovantes e insere o lote."""
-    db_file.parent.mkdir(parents=True, exist_ok=True)
-    records = winners_df.select(_DB_COLUMNS).rows()
-    placeholders = ", ".join("?" for _ in _DB_COLUMNS)
-    cols_sql = ", ".join(_DB_COLUMNS)
+def _load_policy_catalog_safe(cc_path: Path) -> PolicyCatalog | None:
+    """Carrega PolicyCatalog quando todas as abas oficiais estiverem disponíveis."""
+    if not cc_path.exists():
+        return None
+    try:
+        return PolicyCatalog.from_excel(cc_path)
+    except Exception:
+        return None
 
-    with sqlite3.connect(db_file) as conn:
-        conn.execute("DROP TABLE IF EXISTS comprovantes")
-        conn.execute(
-            """
-            CREATE TABLE comprovantes (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                protocol TEXT,
-                payment_date TEXT,
-                amount_cents INTEGER,
-                cnpj TEXT,
-                beneficiary_name TEXT,
-                cost_center TEXT,
-                version INTEGER NOT NULL,
-                masked_account TEXT,
-                source_file TEXT NOT NULL,
-                quality_flags TEXT NOT NULL
-            )
-            """
-        )
-        conn.execute("CREATE INDEX idx_comprovantes_protocol ON comprovantes(protocol)")
-        conn.execute("CREATE INDEX idx_comprovantes_cnpj ON comprovantes(cnpj)")
-        conn.execute(
-            "CREATE INDEX idx_comprovantes_payment_date ON comprovantes(payment_date)"
-        )
-        conn.executemany(
-            f"INSERT INTO comprovantes ({cols_sql}) VALUES ({placeholders})",
-            records,
-        )
-        conn.commit()
-    return len(records)
+
+def _load_available_requests(
+    policy_catalog: PolicyCatalog | None,
+    *,
+    csv_path: Path,
+    slack_path: Path,
+    emails_dir: Path,
+) -> list[PaymentRequest]:
+    """Carrega pedidos disponíveis nos canais existentes ordenados por id_pedido."""
+    if policy_catalog is None:
+        return []
+    requests: list[PaymentRequest] = []
+    if csv_path.is_file():
+        requests.extend(load_csv_requests(policy_catalog, path=csv_path))
+    if slack_path.is_file():
+        requests.extend(load_slack_requests(policy_catalog, path=slack_path))
+    if emails_dir.is_dir() and any(emails_dir.glob("*.eml")):
+        requests.extend(load_email_requests(policy_catalog, directory=emails_dir))
+    requests.sort(key=lambda r: r.request_id)
+    return requests
 
 
 def _summarize_duplicates(
@@ -398,15 +385,51 @@ def run_etl_pipeline(
     db_path: Path | str | None = None,
     cost_centers_path: Path | str | None = None,
     anomalies_log_path: Path | str | None = None,
+    requests_csv_path: Path | str | None = None,
+    requests_slack_path: Path | str | None = None,
+    requests_emails_dir: Path | str | None = None,
+    train_answers_path: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Executa o pipeline completo de ETL, grava no SQLite e gera log de anomalias."""
+    """Executa o pipeline completo de ETL, grava no SQLite unificado e gera log."""
     resolved_raw = _resolve_path(raw_dir, settings.raw_dir)
     resolved_db = _resolve_path(db_path, settings.db_path)
     resolved_cc = _resolve_path(cost_centers_path, settings.cost_centers_path)
     resolved_log = _resolve_path(anomalies_log_path, settings.anomalies_log_path)
     sample_limit = int(settings.log_sample_limit)
 
+    if raw_dir is not None:
+        resolved_csv = (
+            Path(requests_csv_path)
+            if requests_csv_path is not None
+            else resolved_raw / "pedidos" / "pedidos.csv"
+        )
+        resolved_slack = (
+            Path(requests_slack_path)
+            if requests_slack_path is not None
+            else resolved_raw / "pedidos" / "slack_export.json"
+        )
+        resolved_emails = (
+            Path(requests_emails_dir)
+            if requests_emails_dir is not None
+            else resolved_raw / "pedidos" / "emails"
+        )
+        resolved_train = (
+            Path(train_answers_path)
+            if train_answers_path is not None
+            else resolved_raw / "treino" / "respostas_treino.csv"
+        )
+    else:
+        resolved_csv = _resolve_path(requests_csv_path, settings.requests_csv_path)
+        resolved_slack = _resolve_path(
+            requests_slack_path, settings.requests_slack_path
+        )
+        resolved_emails = _resolve_path(
+            requests_emails_dir, settings.requests_emails_dir
+        )
+        resolved_train = _resolve_path(train_answers_path, settings.train_answers_path)
+
     catalog = load_cost_center_catalog(resolved_cc) if resolved_cc.exists() else None
+    policy_catalog = _load_policy_catalog_safe(resolved_cc)
     files = _discover_receipt_files(resolved_raw, resolved_cc)
 
     format_accs: dict[FormatName, _FormatAccumulator] = {
@@ -428,7 +451,23 @@ def run_etl_pipeline(
 
     df = pl.DataFrame(rows, schema=_RECEIPT_SCHEMA)
     winners_df, dropped_df = _deduplicate_frame(df)
-    written_count = _write_sqlite(winners_df, resolved_db)
+
+    requests = _load_available_requests(
+        policy_catalog,
+        csv_path=resolved_csv,
+        slack_path=resolved_slack,
+        emails_dir=resolved_emails,
+    )
+    train_answers = load_train_answers(resolved_train)
+
+    table_counts = write_unified_sqlite(
+        db_file=resolved_db,
+        winners_df=winners_df,
+        policy_catalog=policy_catalog,
+        requests=requests,
+        train_answers=train_answers,
+    )
+    written_count = table_counts["receipts"]
 
     report = _build_anomaly_report(
         format_accs,
@@ -438,6 +477,7 @@ def run_etl_pipeline(
         flag_samples,
         sample_limit,
     )
+    report["tables"] = table_counts
     resolved_log.parent.mkdir(parents=True, exist_ok=True)
     resolved_log.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",

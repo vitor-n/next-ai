@@ -171,4 +171,8 @@ def test_catalog_real_excel_volumes_and_rules() -> None:
     assert len(catalog.requesters) == 24
     assert catalog.is_folha("CC-RH-02") is True
     assert catalog.area_dona("CC-RH-02") == "RH"
+    assert catalog.cost_centers["CC-RH-02"].is_restricted is True
+    assert catalog.cost_centers["CC-RH-02"].allowed_areas == ("RH", "Finanças")
+    assert catalog.cost_centers["CC-MKT-01"].is_restricted is False
+    assert catalog.cost_centers["CC-MKT-01"].allowed_areas == ()
     assert catalog.payroll_allowed_areas == ("RH", "Finanças")

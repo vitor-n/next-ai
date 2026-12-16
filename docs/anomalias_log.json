@@ -3209,5 +3209,13 @@
         }
       ]
     }
+  },
+  "tables": {
+    "receipts": 148158,
+    "cost_centers": 54,
+    "requesters": 24,
+    "suppliers": 1805,
+    "requests": 8000,
+    "train_labels": 200
   }
 }

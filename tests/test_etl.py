@@ -244,7 +244,7 @@ def test_normalizer_beneficiary_and_dto_config() -> None:
     )
     assert normalize_beneficiary_name("   ") is None
     assert settings.raw_dir == "data/raw"
-    assert settings.db_path == "data/processed/comprovantes.db"
+    assert settings.db_path == "data/processed/olx.db"
 
     receipt = PaymentReceipt(
         protocol="PAG-2026-000001",
@@ -826,8 +826,7 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
 
     with sqlite3.connect(db_path) as conn:
         total_db, non_null_protos, distinct_protos = conn.execute(
-            "SELECT COUNT(*), COUNT(protocol), COUNT(DISTINCT protocol) "
-            "FROM comprovantes"
+            "SELECT COUNT(*), COUNT(protocol), COUNT(DISTINCT protocol) FROM receipts"
         ).fetchone()
         assert total_db == 5
         assert non_null_protos == distinct_protos == 4
@@ -835,7 +834,7 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
         types = [
             row[0]
             for row in conn.execute(
-                "SELECT DISTINCT typeof(amount_cents) FROM comprovantes"
+                "SELECT DISTINCT typeof(amount_cents) FROM receipts"
             ).fetchall()
         ]
         assert types == ["integer"]
@@ -844,7 +843,7 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
             row[0]: row
             for row in conn.execute(
                 "SELECT protocol, version, source_file, cost_center, masked_account "
-                "FROM comprovantes WHERE protocol IS NOT NULL"
+                "FROM receipts WHERE protocol IS NOT NULL"
             ).fetchall()
         }
         assert rows_by_proto["PAG-2026-000501"][1:3] == (2, "z_lote.xml")
@@ -942,3 +941,119 @@ def test_deduplicate_prefers_more_complete_record_on_same_version() -> None:
     assert dropped.height == 1
     assert winners.item(0, "source_file") == "Pagamentos_out_24.xlsx"
     assert winners.item(0, "masked_account") == "****6376"
+
+
+def test_unified_olx_db_tables_indexes_and_flags(tmp_path: Path) -> None:
+    """Valida as 6 tabelas, índices, beneficiary_norm, is_train e divergência."""
+    import sqlite3
+
+    from src.etl.pipeline import run_etl_pipeline
+
+    assert str(settings.db_path) == "data/processed/olx.db"
+
+    raw_dir = tmp_path / "raw"
+    (raw_dir / "comprovantes" / "txt").mkdir(parents=True)
+    (raw_dir / "pedidos" / "emails").mkdir(parents=True)
+    (raw_dir / "treino").mkdir(parents=True)
+
+    cc_path = raw_dir / "centros_de_custo.xlsx"
+    _write_minimal_xlsx(
+        cc_path,
+        {
+            "centros_de_custo": [
+                ["codigo", "descricao", "area_dona", "restrito"],
+                ["CC-MKT-01", "Marketing de marca", "Marketing", "não"],
+                ["CC-RH-02", "Folha de pagamento", "RH", "sim (RH e Finanças)"],
+            ],
+            "fornecedores": [
+                ["razao_social", "cnpj", "centro_custo_padrao"],
+                ["Agência Ação Ltda", "99.300.001/0001-00", "CC-MKT-01"],
+            ],
+            "solicitantes": [
+                ["nome", "email", "area", "id_slack"],
+                [
+                    "Camila Rocha",
+                    "camila.rocha@empresa-ficticia.example",
+                    "Marketing",
+                    "U001FICT01",
+                ],
+            ],
+        },
+    )
+    (raw_dir / "comprovantes" / "txt" / "lote.txt").write_text(
+        "protocolo;data;valor;favorecido;cnpj;centro_custo;forma;conta_destino;via\n"
+        "PAG-2026-000100;2026-06-10;R$ 150,00;Agência Ação Ltda;"
+        "99.300.001/0001-00;CC-MKT-01;PIX;341/1234/56789-0;1\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "pedidos" / "pedidos.csv").write_text(
+        "id_pedido,data_hora,solicitante,email,area,texto\n"
+        "PED-0001,2026-11-24 17:34,Camila Rocha,"
+        "camila.rocha@empresa-ficticia.example,Finanças,Preciso do comprovante.\n"
+        "PED-0002,2026-11-25 10:00,Camila Rocha,"
+        "camila.rocha@empresa-ficticia.example,Marketing,Outro pedido.\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "treino" / "respostas_treino.csv").write_text(
+        "id_pedido,acao,protocolo,arquivo,motivo\n"
+        "PED-0001,enviar,PAG-2026-000100,lote.txt,Pagamento único identificado\n",
+        encoding="utf-8",
+    )
+
+    db_path = tmp_path / "processed" / "olx.db"
+    log_path = tmp_path / "docs" / "anomalias_log.json"
+    report = run_etl_pipeline(
+        raw_dir=raw_dir,
+        db_path=db_path,
+        cost_centers_path=cc_path,
+        anomalies_log_path=log_path,
+    )
+    assert report["tables"] == {
+        "receipts": 1,
+        "cost_centers": 2,
+        "requesters": 1,
+        "suppliers": 1,
+        "requests": 2,
+        "train_labels": 1,
+    }
+
+    with sqlite3.connect(db_path) as conn:
+        indexes = {
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='index'"
+            ).fetchall()
+        }
+        assert {
+            "idx_receipts_protocol",
+            "idx_receipts_payment_date",
+            "idx_receipts_cnpj",
+            "idx_receipts_cost_center",
+            "idx_receipts_beneficiary_norm",
+            "idx_suppliers_cnpj",
+            "idx_requests_is_train",
+            "idx_requests_official_area",
+        }.issubset(indexes)
+
+        norm_name = conn.execute(
+            "SELECT beneficiary_norm FROM receipts WHERE protocol='PAG-2026-000100'"
+        ).fetchone()[0]
+        assert norm_name == "agencia acao ltda"
+
+        requests_rows = conn.execute(
+            "SELECT request_id, declared_area, official_area, "
+            "is_area_divergent, is_train "
+            "FROM requests ORDER BY request_id"
+        ).fetchall()
+        assert requests_rows == [
+            ("PED-0001", "Finanças", "Marketing", 1, 1),
+            ("PED-0002", "Marketing", "Marketing", 0, 0),
+        ]
+
+        ccs = conn.execute(
+            "SELECT code, is_restricted, allowed_areas FROM cost_centers ORDER BY code"
+        ).fetchall()
+        assert ccs == [
+            ("CC-MKT-01", 0, None),
+            ("CC-RH-02", 1, '["RH", "Finanças"]'),
+        ]

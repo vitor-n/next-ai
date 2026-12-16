@@ -42,6 +42,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     totals = report["totals"]
     db_target = args.db_path or settings.db_path
     log_target = args.anomalies_log_path or settings.anomalies_log_path
+    tables = report.get("tables", {})
     print(
         "ETL concluído | "
         f"read={totals['read']} | "
@@ -50,6 +51,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"discarded={totals['discarded']} | "
         f"deduplicated={totals['deduplicated']}"
     )
+    if tables:
+        summary = " | ".join(f"{name}={count}" for name, count in tables.items())
+        print(f"Tabelas SQLite: {summary}")
     print(f"SQLite: {db_target} | Log de anomalias: {log_target}")
     return 0
 
