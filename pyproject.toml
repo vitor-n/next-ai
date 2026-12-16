@@ -5,6 +5,7 @@ requires-python = ">=3.11"
 dependencies = [
     "dynaconf>=3.3.5",
     "fastexcel>=0.22.0",
+    "google-genai>=3.10.0",
     "polars>=2.2.0",
     "pydantic>=2.14.4",
 ]
