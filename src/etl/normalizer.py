@@ -144,7 +144,9 @@ def _parse_calendar_date(text: str) -> date | None:
         return epoch + timedelta(days=int(text.split(".")[0]))
     if re.fullmatch(r"\d{8}", text):
         return date(int(text[:4]), int(text[4:6]), int(text[6:8]))
-    if match := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", text):
+    if match := re.fullmatch(
+        r"(\d{4})-(\d{2})-(\d{2})(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?)?", text
+    ):
         y, m, d = (int(g) for g in match.groups())
         return date(y, m, d)
     if match := re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", text):
