@@ -8,6 +8,7 @@ from src.etl.parsers.base import (
     ParseResult,
     ParserStrategy,
     decode_text_bytes,
+    sanitize_log_snippet,
 )
 from src.etl.parsers.excel import ExcelParserStrategy
 from src.etl.parsers.txt import TxtParserStrategy
@@ -43,4 +44,5 @@ __all__ = [
     "XmlParserStrategy",
     "decode_text_bytes",
     "get_parser",
+    "sanitize_log_snippet",
 ]

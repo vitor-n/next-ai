@@ -13,3 +13,4 @@ boleto_min_digits = 40
 boleto_mask = "[BOLETO OMITIDO]"
 account_mask_prefix = "****"
 account_visible_digits = 4
+log_sample_limit = 20

@@ -102,8 +102,10 @@ class TxtParserStrategy(ParserStrategy):
         lines, extra_flags = loaded
         first_non_empty = next((ln for ln in lines if ln.strip()), None)
         if first_non_empty is None:
-            for _ in lines:
-                result.add_discard("empty")
+            for idx in range(1, len(lines) + 1):
+                result.add_discard(
+                    "empty", source_file=path.name, location=f"L{idx}", detail="empty"
+                )
             return result
 
         if ";" in first_non_empty:
@@ -132,21 +134,29 @@ class TxtParserStrategy(ParserStrategy):
         result: ParseResult,
     ) -> None:
         """Processa linhas delimitadas por ';' recuperando separadores ausentes."""
-        for line in lines:
+        for idx, line in enumerate(lines, 1):
+            loc = f"L{idx}"
             stripped = line.strip()
             if not stripped:
-                result.add_discard("empty")
+                result.add_discard("empty", source_file=source_file, location=loc)
                 continue
             if _is_semicolon_header(stripped):
                 continue
             if _is_total_line(stripped):
-                result.add_discard("total_row")
+                result.add_discard(
+                    "total_row", source_file=source_file, location=loc, detail=stripped
+                )
                 continue
             parts = line.split(";")
             if len(parts) != 9:
                 parts = _recover_semicolon_parts(parts)
             if len(parts) != 9:
-                result.add_discard("malformed_row")
+                result.add_discard(
+                    "malformed_row",
+                    source_file=source_file,
+                    location=loc,
+                    detail=f"cols={len(parts)}: {stripped}",
+                )
                 continue
             raw = {
                 "protocol": parts[0],
@@ -160,7 +170,7 @@ class TxtParserStrategy(ParserStrategy):
                 "source_file": source_file,
                 "extra_flags": extra_flags,
             }
-            result.emit_raw(raw, catalog=catalog)
+            result.emit_raw(raw, catalog=catalog, location=loc)
 
     def _parse_pipe(
         self,
@@ -171,21 +181,29 @@ class TxtParserStrategy(ParserStrategy):
         result: ParseResult,
     ) -> None:
         """Processa linhas delimitadas por '|' tratando '||' pós-data."""
-        for line in lines:
+        for idx, line in enumerate(lines, 1):
+            loc = f"L{idx}"
             stripped = line.strip()
             if not stripped:
-                result.add_discard("empty")
+                result.add_discard("empty", source_file=source_file, location=loc)
                 continue
             if stripped.lower().startswith("data|favorecido|"):
                 continue
             if _is_total_line(stripped):
-                result.add_discard("total_row")
+                result.add_discard(
+                    "total_row", source_file=source_file, location=loc, detail=stripped
+                )
                 continue
             parts = line.split("|")
             if len(parts) == 10 and not parts[1].strip():
                 parts = [parts[0], *parts[2:]]
             if len(parts) != 9:
-                result.add_discard("malformed_row")
+                result.add_discard(
+                    "malformed_row",
+                    source_file=source_file,
+                    location=loc,
+                    detail=f"cols={len(parts)}: {stripped}",
+                )
                 continue
             raw = {
                 "payment_date": parts[0],
@@ -199,7 +217,7 @@ class TxtParserStrategy(ParserStrategy):
                 "source_file": source_file,
                 "extra_flags": extra_flags,
             }
-            result.emit_raw(raw, catalog=catalog)
+            result.emit_raw(raw, catalog=catalog, location=loc)
 
     def _parse_fixed_width(
         self,
@@ -210,16 +228,28 @@ class TxtParserStrategy(ParserStrategy):
         result: ParseResult,
     ) -> None:
         """Processa linhas posicionais de 103 caracteres com valor em centavos."""
-        for line in lines:
+        for idx, line in enumerate(lines, 1):
+            loc = f"L{idx}"
             stripped = line.strip()
             if not stripped:
-                result.add_discard("empty")
+                result.add_discard("empty", source_file=source_file, location=loc)
                 continue
             if _is_total_line(stripped):
-                result.add_discard("total_row")
+                result.add_discard(
+                    "total_row", source_file=source_file, location=loc, detail=stripped
+                )
                 continue
             if len(line) != _FIXED_WIDTH_LEN:
-                result.add_discard("malformed_row")
+                detail = (
+                    f"truncated_fixed_width(len={len(line)}, "
+                    f"date={line[:8]!r}, beneficiary={line[35:75].strip()!r})"
+                )
+                result.add_discard(
+                    "malformed_row",
+                    source_file=source_file,
+                    location=loc,
+                    detail=detail,
+                )
                 continue
             raw = {
                 "payment_date": line[0:8],
@@ -234,4 +264,4 @@ class TxtParserStrategy(ParserStrategy):
                 "source_file": source_file,
                 "extra_flags": extra_flags,
             }
-            result.emit_raw(raw, catalog=catalog)
+            result.emit_raw(raw, catalog=catalog, location=loc)

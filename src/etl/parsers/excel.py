@@ -133,13 +133,16 @@ class ExcelParserStrategy(ParserStrategy):
             )
             return
 
-        for row in rows[header_idx + 1 :]:
+        for offset, row in enumerate(rows[header_idx + 1 :], header_idx + 2):
+            loc = f"{sheet_name}:R{offset}"
             if not any(cell is not None and str(cell).strip() for cell in row):
-                result.add_discard("empty")
+                result.add_discard("empty", source_file=source_file, location=loc)
                 continue
             raw_proto = _cell_at(row, col_map, "protocol")
             if _is_excel_total_row(row, raw_proto):
-                result.add_discard("total_row")
+                result.add_discard(
+                    "total_row", source_file=source_file, location=loc, detail="TOTAL"
+                )
                 continue
             raw = {
                 "protocol": raw_proto,
@@ -152,4 +155,4 @@ class ExcelParserStrategy(ParserStrategy):
                 "version": _cell_at(row, col_map, "version"),
                 "source_file": source_file,
             }
-            result.emit_raw(raw, catalog=catalog)
+            result.emit_raw(raw, catalog=catalog, location=loc)

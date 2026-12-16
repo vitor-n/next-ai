@@ -633,3 +633,246 @@ def test_excel_parser_multisheet_apostrophes_aux_and_factory(tmp_path: Path) -> 
     assert res.receipts[1].version == 2
     assert res.receipts[1].masked_account == "[BOLETO OMITIDO]"
     assert res.receipts[1].quality_flags == ["unknown_cost_center"]
+
+
+def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
+    tmp_path: Path,
+) -> None:
+    """Valida deduplicação, idempotência 2x, SQLite, amostras LGPD e CLI main."""
+    import json
+    import re
+    import sqlite3
+
+    from src.etl.pipeline import run_etl_pipeline
+    from src.main import main
+
+    raw_dir = tmp_path / "raw"
+    comp_dir = raw_dir / "comprovantes"
+    (comp_dir / "txt").mkdir(parents=True)
+    (comp_dir / "xml").mkdir(parents=True)
+    (comp_dir / "excel").mkdir(parents=True)
+
+    cc_path = raw_dir / "centros_de_custo.xlsx"
+    _write_minimal_xlsx(
+        cc_path,
+        {
+            "centros_de_custo": [
+                ["codigo", "descricao", "area_dona", "restrito"],
+                ["CC-MKT-01", "Marketing", "Marketing", "não"],
+                ["CC-JUR-01", "Jurídico", "Jurídico", "não"],
+            ],
+            "fornecedores": [
+                ["razao_social", "cnpj", "centro_custo_padrao"],
+                ["Fornecedor Padrão Ltda", "99.300.097/0001-00", "CC-MKT-01"],
+            ],
+        },
+    )
+
+    # Arquivo TXT 'a_lote.txt':
+    # - PAG-2026-000501 v1 (deve perder para v2 em z_lote.xml)
+    # - PAG-2026-000502 v1 (empate v1 com z_lote.xml -> vence 'a_lote.txt' por ordem)
+    # - 1 sem protocolo, 1 malformada, 1 vazia, 1 TOTAL
+    (comp_dir / "txt" / "a_lote.txt").write_text(
+        "\n".join(
+            [
+                "protocolo;data;valor;favorecido;cnpj;centro_custo;forma;conta_destino;via",
+                (
+                    "PAG-2026-000501;2026-06-10;R$ 100,00;Empresa Um;"
+                    "99.300.001/0001-00;CC-JUR-01;PIX;341/1234/56789-0;1"
+                ),
+                (
+                    "PAG-2026-000502;2026-06-10;R$ 200,00;Empresa Dois A;"
+                    "99.300.002/0001-00;CC-JUR-01;PIX;341/1234/98765-4;1"
+                ),
+                (
+                    ";2026-06-10;R$ 50,00;Sem Proto;"
+                    "99.300.003/0001-00;CC-JUR-01;PIX;341/1234/99991-2;1"
+                ),
+                "LINHA;MALFORMADA;341/9999/88887-6",
+                "",
+                "TOTAL;2;300.00",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    # Arquivo XML 'z_lote.xml':
+    # - PAG-2026-000501 v2 (vence sobre v1 de a_lote.txt)
+    # - PAG-2026-000502 v1 (perde empate para a_lote.txt)
+    # - 1 bloco truncado com código de barras longo (testa máscara LGPD no log)
+    (comp_dir / "xml" / "z_lote.xml").write_text(
+        """<?xml version="1.0" encoding="UTF-8"?>
+<Lote ref="1">
+  <Registro protocolo="PAG-2026-000501" data="10/06/2026"
+            vlr="100,00" forma="PIX" via="2">
+    <Fav cnpj="99.300.001/0001-00">Empresa Um 2a Via</Fav>
+    <CC>CC-JUR-01</CC>
+    <Conta b="341" a="1234" c="56789-0"/>
+  </Registro>
+  <Registro protocolo="PAG-2026-000502" data="10/06/2026"
+            vlr="200,00" forma="PIX" via="1">
+    <Fav cnpj="99.300.002/0001-00">Empresa Dois Z</Fav>
+    <CC>CC-JUR-01</CC>
+    <Conta b="341" a="1234" c="98765-4"/>
+  </Registro>
+  <Registro protocolo="PAG-2026-000599" data="10/06/2026" vlr="99,00" forma="Boleto">
+    <CodBarras>82475773039729191538991657720581866905992111214</CodBarras>""",
+        encoding="utf-8",
+    )
+
+    # Arquivo Excel 'm_planilha.xlsx': PAG-2026-000503 v1 com CC inferido
+    _write_minimal_xlsx(
+        comp_dir / "excel" / "m_planilha.xlsx",
+        {
+            "Jun-26'": [
+                [
+                    "protocolo",
+                    "data_pgto",
+                    "vlr",
+                    "razao_social",
+                    "cnpj",
+                    "cc",
+                    "destino",
+                    "via",
+                ],
+                [
+                    "PAG-2026-000503",
+                    46100,
+                    "1234.56",
+                    "Fornecedor Padrão Ltda",
+                    "99.300.097/0001-00",
+                    None,
+                    "237/0875/71537-8",
+                    "1ª via",
+                ],
+            ],
+            "aux": [["ignorar"]],
+        },
+    )
+
+    db_path = tmp_path / "processed" / "comprovantes.db"
+    log_path = tmp_path / "docs" / "anomalias_log.json"
+
+    report_first = run_etl_pipeline(
+        raw_dir=raw_dir,
+        db_path=db_path,
+        cost_centers_path=cc_path,
+        anomalies_log_path=log_path,
+    )
+    exit_code = main(
+        [
+            "--raw-dir",
+            str(raw_dir),
+            "--db-path",
+            str(db_path),
+            "--cost-centers-path",
+            str(cc_path),
+            "--anomalies-log-path",
+            str(log_path),
+        ]
+    )
+    assert exit_code == 0
+    report_second = json.loads(log_path.read_text(encoding="utf-8"))
+    assert report_first == report_second
+
+    totals = report_second["totals"]
+    assert totals == {
+        "read": 10,
+        "valid": 5,
+        "written": 3,
+        "discarded": 5,
+        "deduplicated": 2,
+    }
+    assert (
+        totals["read"]
+        == totals["written"] + totals["discarded"] + totals["deduplicated"]
+    )
+    assert report_second["duplicates"]["by_resolution"] == {
+        "higher_version_won": 1,
+        "same_version_tie_first_won": 1,
+    }
+    assert "flags_by_reason" in report_second
+    assert "flags_by_type" not in report_second
+    assert "flags_by_format" not in report_second
+    assert settings.log_sample_limit == 20
+    assert len(report_second["samples"]["discarded"]["no_protocol"]) == 1
+    assert len(report_second["samples"]["discarded"]["malformed_row"]) == 2
+
+    # Garante que nenhuma conta ou boleto bruto (>4 dígitos) vazou no log JSON
+    raw_log_text = log_path.read_text(encoding="utf-8")
+    assert "56789" not in raw_log_text
+    assert "98765" not in raw_log_text
+    assert "99991" not in raw_log_text
+    assert "88887" not in raw_log_text
+    assert "8247577303" not in raw_log_text
+    assert not re.search(r"\d{15,}", raw_log_text)
+
+    with sqlite3.connect(db_path) as conn:
+        total_db, distinct_db = conn.execute(
+            "SELECT COUNT(*), COUNT(DISTINCT protocol) FROM comprovantes"
+        ).fetchone()
+        assert total_db == distinct_db == 3
+
+        types = [
+            row[0]
+            for row in conn.execute(
+                "SELECT DISTINCT typeof(amount_cents) FROM comprovantes"
+            ).fetchall()
+        ]
+        assert types == ["integer"]
+
+        rows_by_proto = {
+            row[0]: row
+            for row in conn.execute(
+                "SELECT protocol, version, source_file, cost_center, masked_account "
+                "FROM comprovantes"
+            ).fetchall()
+        }
+        assert rows_by_proto["PAG-2026-000501"][1:3] == (2, "z_lote.xml")
+        assert rows_by_proto["PAG-2026-000502"][1:3] == (1, "a_lote.txt")
+        assert rows_by_proto["PAG-2026-000503"][3:5] == ("CC-MKT-01", "****5378")
+
+
+def test_pipeline_empty_dir_and_parser_error_paths(tmp_path: Path) -> None:
+    """Cobre diretório vazio e tratamento de file_errors nos parsers."""
+    from src.etl.parsers import (
+        ExcelParserStrategy,
+        TxtParserStrategy,
+        XmlParserStrategy,
+    )
+    from src.etl.pipeline import run_etl_pipeline
+
+    empty_raw = tmp_path / "empty_raw"
+    empty_raw.mkdir()
+    db_path = tmp_path / "empty.db"
+    log_path = tmp_path / "empty_log.json"
+
+    report = run_etl_pipeline(
+        raw_dir=empty_raw,
+        db_path=db_path,
+        cost_centers_path=tmp_path / "inexistente.xlsx",
+        anomalies_log_path=log_path,
+    )
+    assert report["totals"] == {
+        "read": 0,
+        "valid": 0,
+        "written": 0,
+        "discarded": 0,
+        "deduplicated": 0,
+    }
+
+    bad_txt = tmp_path / "bin.txt"
+    bad_txt.write_bytes(b"\x00\x01\x02")
+    assert len(TxtParserStrategy().parse(bad_txt).file_errors) == 1
+
+    unknown_txt = tmp_path / "unknown.txt"
+    unknown_txt.write_text("texto livre sem layout valido", encoding="utf-8")
+    assert len(TxtParserStrategy().parse(unknown_txt).file_errors) == 1
+
+    bad_xml = tmp_path / "bad.xml"
+    bad_xml.write_text("<<<nao eh xml>>>", encoding="utf-8")
+    assert len(XmlParserStrategy().parse(bad_xml).file_errors) == 1
+
+    bad_xlsx = tmp_path / "bad.xlsx"
+    bad_xlsx.write_bytes(b"not a zip file")
+    assert len(ExcelParserStrategy().parse(bad_xlsx).file_errors) == 1

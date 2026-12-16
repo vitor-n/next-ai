@@ -130,14 +130,17 @@ class XmlParserStrategy(ParserStrategy):
             )
             return result
 
-        for child in root:
-            self._emit_element(child, path.name, extra_flags, catalog, result)
+        for idx, child in enumerate(root, 1):
+            self._emit_element(
+                child, path.name, f"node_{idx}", extra_flags, catalog, result
+            )
         return result
 
     @staticmethod
     def _emit_element(
         element: ET.Element,
         source_file: str,
+        location: str,
         extra_flags: Sequence[str],
         catalog: CostCenterCatalog | None,
         result: ParseResult,
@@ -147,11 +150,13 @@ class XmlParserStrategy(ParserStrategy):
             result.emit_raw(
                 _extract_xml_v1(element, source_file, extra_flags),
                 catalog=catalog,
+                location=location,
             )
         elif element.tag == "Registro":
             result.emit_raw(
                 _extract_xml_v2(element, source_file, extra_flags),
                 catalog=catalog,
+                location=location,
             )
 
     def _parse_blocks_fallback(
@@ -170,16 +175,36 @@ class XmlParserStrategy(ParserStrategy):
             return
 
         cursor = 0
-        for match in matches:
-            for _ in _XML_OPEN_RECORD_RE.findall(sanitized[cursor : match.start()]):
-                result.add_discard("malformed_row")
+        for idx, match in enumerate(matches, 1):
+            gap = sanitized[cursor : match.start()]
+            for frag in _XML_OPEN_RECORD_RE.finditer(gap):
+                result.add_discard(
+                    "malformed_row",
+                    source_file=source_file,
+                    location=f"gap_before_block_{idx}",
+                    detail=gap[frag.start() :],
+                )
             cursor = match.end()
+            block_str = match.group(0)
             try:
-                element = ET.fromstring(match.group(0))
+                element = ET.fromstring(block_str)
             except ET.ParseError:
-                result.add_discard("malformed_row")
+                result.add_discard(
+                    "malformed_row",
+                    source_file=source_file,
+                    location=f"block_{idx}",
+                    detail=block_str,
+                )
                 continue
-            self._emit_element(element, source_file, extra_flags, catalog, result)
+            self._emit_element(
+                element, source_file, f"block_{idx}", extra_flags, catalog, result
+            )
 
-        for _ in _XML_OPEN_RECORD_RE.findall(sanitized[cursor:]):
-            result.add_discard("malformed_row")
+        tail = sanitized[cursor:]
+        for frag in _XML_OPEN_RECORD_RE.finditer(tail):
+            result.add_discard(
+                "malformed_row",
+                source_file=source_file,
+                location="eof_truncated",
+                detail=tail[frag.start() :],
+            )
