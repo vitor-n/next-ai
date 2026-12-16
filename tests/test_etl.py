@@ -244,7 +244,7 @@ def test_normalizer_beneficiary_and_dto_config() -> None:
     )
     assert normalize_beneficiary_name("   ") is None
     assert settings.raw_dir == "data/raw"
-    assert settings.db_path == "data/processed/comprovantes.db"
+    assert settings.db_path == "data/processed/olx.db"
 
     receipt = PaymentReceipt(
         protocol="PAG-2026-000001",
@@ -942,3 +942,109 @@ def test_deduplicate_prefers_more_complete_record_on_same_version() -> None:
     assert dropped.height == 1
     assert winners.item(0, "source_file") == "Pagamentos_out_24.xlsx"
     assert winners.item(0, "masked_account") == "****6376"
+
+
+def test_unified_olx_db_tables_indexes_and_flags(tmp_path: Path) -> None:
+    """Valida as 6 tabelas, índices, beneficiary_norm, is_train e divergência."""
+    import sqlite3
+
+    from src.etl.pipeline import run_etl_pipeline
+
+    assert str(settings.db_path) == "data/processed/olx.db"
+
+    raw_dir = tmp_path / "raw"
+    (raw_dir / "comprovantes" / "txt").mkdir(parents=True)
+    (raw_dir / "pedidos" / "emails").mkdir(parents=True)
+    (raw_dir / "treino").mkdir(parents=True)
+
+    cc_path = raw_dir / "centros_de_custo.xlsx"
+    _write_minimal_xlsx(
+        cc_path,
+        {
+            "centros_de_custo": [
+                ["codigo", "descricao", "area_dona", "restrito"],
+                ["CC-MKT-01", "Marketing de marca", "Marketing", "não"],
+                ["CC-RH-02", "Folha de pagamento", "RH", "sim (RH e Finanças)"],
+            ],
+            "fornecedores": [
+                ["razao_social", "cnpj", "centro_custo_padrao"],
+                ["Agência Ação Ltda", "99.300.001/0001-00", "CC-MKT-01"],
+            ],
+            "solicitantes": [
+                ["nome", "email", "area", "id_slack"],
+                [
+                    "Camila Rocha",
+                    "camila.rocha@empresa-ficticia.example",
+                    "Marketing",
+                    "U001FICT01",
+                ],
+            ],
+        },
+    )
+    (raw_dir / "comprovantes" / "txt" / "lote.txt").write_text(
+        "protocolo;data;valor;favorecido;cnpj;centro_custo;forma;conta_destino;via\n"
+        "PAG-2026-000100;2026-06-10;R$ 150,00;Agência Ação Ltda;"
+        "99.300.001/0001-00;CC-MKT-01;PIX;341/1234/56789-0;1\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "pedidos" / "pedidos.csv").write_text(
+        "id_pedido,data_hora,solicitante,email,area,texto\n"
+        "PED-0001,2026-11-24 17:34,Camila Rocha,"
+        "camila.rocha@empresa-ficticia.example,Finanças,Preciso do comprovante.\n"
+        "PED-0002,2026-11-25 10:00,Camila Rocha,"
+        "camila.rocha@empresa-ficticia.example,Marketing,Outro pedido.\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "treino" / "respostas_treino.csv").write_text(
+        "id_pedido,acao,protocolo,arquivo,motivo\n"
+        "PED-0001,enviar,PAG-2026-000100,lote.txt,Pagamento único identificado\n",
+        encoding="utf-8",
+    )
+
+    db_path = tmp_path / "processed" / "olx.db"
+    log_path = tmp_path / "docs" / "anomalias_log.json"
+    report = run_etl_pipeline(
+        raw_dir=raw_dir,
+        db_path=db_path,
+        cost_centers_path=cc_path,
+        anomalies_log_path=log_path,
+    )
+    assert report["tables"] == {
+        "comprovantes": 1,
+        "centros_de_custo": 2,
+        "solicitantes": 1,
+        "fornecedores": 1,
+        "pedidos": 2,
+        "treino_gabarito": 1,
+    }
+
+    with sqlite3.connect(db_path) as conn:
+        indexes = {
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='index'"
+            ).fetchall()
+        }
+        assert {
+            "idx_comprovantes_protocol",
+            "idx_comprovantes_payment_date",
+            "idx_comprovantes_cnpj",
+            "idx_comprovantes_cost_center",
+            "idx_comprovantes_beneficiary_norm",
+            "idx_pedidos_is_train",
+            "idx_pedidos_area_oficial",
+        }.issubset(indexes)
+
+        norm_name = conn.execute(
+            "SELECT beneficiary_norm FROM comprovantes WHERE protocol='PAG-2026-000100'"
+        ).fetchone()[0]
+        assert norm_name == "agencia acao ltda"
+
+        pedidos = conn.execute(
+            "SELECT id_pedido, area_informada, area_oficial, area_divergente, is_train "
+            "FROM pedidos ORDER BY id_pedido"
+        ).fetchall()
+        assert pedidos == [
+            ("PED-0001", "Finanças", "Marketing", 1, 1),
+            ("PED-0002", "Marketing", "Marketing", 0, 0),
+        ]

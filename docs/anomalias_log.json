@@ -3209,5 +3209,13 @@
         }
       ]
     }
+  },
+  "tables": {
+    "comprovantes": 148158,
+    "centros_de_custo": 54,
+    "solicitantes": 24,
+    "fornecedores": 1805,
+    "pedidos": 8000,
+    "treino_gabarito": 200
   }
 }
