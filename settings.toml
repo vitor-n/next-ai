@@ -25,3 +25,14 @@ llm_cache_path = "data/processed/llm_cache.sqlite"
 default_timezone_offset_hours = -3
 payroll_cost_center = "CC-RH-02"
 payroll_allowed_areas = ["RH", "Finanças"]
+
+google_cloud_location = "global"
+gemini_model = "gemini-3.5-flash-lite"
+
+[extraction]
+provider = "vertexai"
+model_name = "gemini-3.5-flash-lite"
+prompt_version = "v1"
+temperature = 0.0
+max_concurrency = 8
+timeout_seconds = 30

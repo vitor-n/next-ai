@@ -7,7 +7,8 @@ from dynaconf import Dynaconf
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 settings = Dynaconf(
-    envvar_prefix="OLX_CASE",
+    envvar_prefix=False,
     root_path=str(PROJECT_ROOT),
     settings_files=["settings.toml", ".secrets.toml"],
+    load_dotenv=True,
 )
