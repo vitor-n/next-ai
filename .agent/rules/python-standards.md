@@ -4,10 +4,12 @@ trigger: always_on
 
 # Padrões de Código e Arquitetura Python
 
-## Formatação e Estilo
-- Todo código Python escrito ou alterado deve seguir a formatação do **Black**.
-- Sempre que criar ou modificar arquivos `.py`, execute `black <arquivo>` antes de finalizar a tarefa.
+## Formatação, Linting e Tipagem
+- Todo código Python escrito ou alterado deve seguir o padrão **Black** utilizando o **Ruff**. Não utilize Black, Flake8 ou isort separadamente.
 - Use type hints explícitos e docstrings concisas em funções públicas.
+- Antes de finalizar qualquer tarefa ou realizar commits, execute obrigatoriamente:
+  `uv run ruff check --fix . && uv run ruff format . && uv run pyright`
+- Nenhum arquivo deve ser entregue com avisos pendentes de lint, formatação ou erros de tipagem.
 
 ## Idioma e Nomenclatura
 - **Código:** Escreva nomes de arquivos, classes, funções e variáveis em **inglês**.

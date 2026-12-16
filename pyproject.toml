@@ -1,0 +1,29 @@
+[project]
+name = "next-ai"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "dynaconf>=3.3.5",
+    "fastexcel>=0.22.0",
+    "polars>=2.2.0",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "FURB"]

@@ -1,0 +1,2704 @@
+{
+  "totals": {
+    "read": 150211,
+    "valid": 149044,
+    "written": 147204,
+    "discarded": 1167,
+    "deduplicated": 1840
+  },
+  "by_format": {
+    "txt": {
+      "files": 50,
+      "read": 50113,
+      "valid": 49657,
+      "written": 48941,
+      "deduplicated": 716,
+      "discarded": 456,
+      "discarded_by_reason": {
+        "total_row": 16,
+        "empty": 98,
+        "no_protocol": 278,
+        "malformed_row": 64
+      },
+      "flags_by_reason": {
+        "encoding_latin1": 7960,
+        "invalid_cnpj": 856,
+        "invalid_date": 557,
+        "cost_center_inferred": 550,
+        "unknown_cost_center": 485,
+        "invalid_amount": 410,
+        "non_2026_year": 147,
+        "negative_amount": 138,
+        "zero_amount": 104,
+        "missing_cost_center": 10
+      },
+      "file_errors": []
+    },
+    "xml": {
+      "files": 100,
+      "read": 49993,
+      "valid": 49676,
+      "written": 48929,
+      "deduplicated": 747,
+      "discarded": 317,
+      "discarded_by_reason": {
+        "total_row": 0,
+        "empty": 0,
+        "no_protocol": 311,
+        "malformed_row": 6
+      },
+      "flags_by_reason": {
+        "invalid_cnpj": 785,
+        "invalid_date": 598,
+        "unknown_cost_center": 517,
+        "cost_center_inferred": 484,
+        "invalid_amount": 362,
+        "non_2026_year": 168,
+        "negative_amount": 155,
+        "zero_amount": 102,
+        "missing_cost_center": 8
+      },
+      "file_errors": []
+    },
+    "excel": {
+      "files": 25,
+      "read": 50105,
+      "valid": 49711,
+      "written": 49334,
+      "deduplicated": 377,
+      "discarded": 394,
+      "discarded_by_reason": {
+        "total_row": 32,
+        "empty": 65,
+        "no_protocol": 297,
+        "malformed_row": 0
+      },
+      "flags_by_reason": {
+        "invalid_cnpj": 845,
+        "invalid_date": 619,
+        "cost_center_inferred": 489,
+        "unknown_cost_center": 469,
+        "invalid_amount": 366,
+        "negative_amount": 157,
+        "non_2026_year": 146,
+        "zero_amount": 117,
+        "missing_cost_center": 14
+      },
+      "file_errors": []
+    }
+  },
+  "discarded_by_reason": {
+    "total_row": 48,
+    "empty": 163,
+    "no_protocol": 886,
+    "malformed_row": 70
+  },
+  "flags_by_reason": {
+    "encoding_latin1": 7960,
+    "invalid_cnpj": 2486,
+    "invalid_date": 1774,
+    "cost_center_inferred": 1523,
+    "unknown_cost_center": 1471,
+    "invalid_amount": 1138,
+    "non_2026_year": 461,
+    "negative_amount": 450,
+    "zero_amount": 323,
+    "missing_cost_center": 32
+  },
+  "written_flags_by_reason": {
+    "encoding_latin1": 7868,
+    "invalid_cnpj": 2452,
+    "invalid_date": 1754,
+    "cost_center_inferred": 1506,
+    "unknown_cost_center": 1455,
+    "invalid_amount": 1129,
+    "non_2026_year": 457,
+    "negative_amount": 446,
+    "zero_amount": 321,
+    "missing_cost_center": 32
+  },
+  "file_errors": [],
+  "duplicates": {
+    "total_removed": 1840,
+    "distinct_protocols": 1840,
+    "by_resolution": {
+      "higher_version_won": 500,
+      "same_version_tie_first_won": 1340
+    },
+    "records": [
+      {
+        "protocol": "PAG-2026-000013",
+        "kept_version": 1,
+        "kept_source_file": "pagamentos_001.txt",
+        "dropped_version": 1,
+        "dropped_source_file": "pagamentos_001.txt",
+        "dropped_format": "txt",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000107",
+        "kept_version": 1,
+        "kept_source_file": "remessa_0101_0501.xml",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000147",
+        "kept_version": 1,
+        "kept_source_file": "remessa_0101_0501.xml",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000222",
+        "kept_version": 2,
+        "kept_source_file": "remessa_0101_0501.xml",
+        "dropped_version": 1,
+        "dropped_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_format": "excel",
+        "resolution": "higher_version_won"
+      },
+      {
+        "protocol": "PAG-2026-000250",
+        "kept_version": 1,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "pagamentos_001.txt",
+        "dropped_format": "txt",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000254",
+        "kept_version": 1,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_format": "excel",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000327",
+        "kept_version": 1,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_format": "excel",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000367",
+        "kept_version": 1,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_format": "excel",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000583",
+        "kept_version": 1,
+        "kept_source_file": "pagamentos_001.txt",
+        "dropped_version": 1,
+        "dropped_source_file": "pagamentos_001.txt",
+        "dropped_format": "txt",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000660",
+        "kept_version": 2,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "higher_version_won"
+      },
+      {
+        "protocol": "PAG-2026-000683",
+        "kept_version": 1,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_format": "excel",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000706",
+        "kept_version": 2,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "pagamentos_001.txt",
+        "dropped_format": "txt",
+        "resolution": "higher_version_won"
+      },
+      {
+        "protocol": "PAG-2026-000914",
+        "kept_version": 1,
+        "kept_source_file": "pagamentos_001.txt",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000921",
+        "kept_version": 1,
+        "kept_source_file": "remessa_0101_0501.xml",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-000977",
+        "kept_version": 1,
+        "kept_source_file": "remessa_0101_0501.xml",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-001004",
+        "kept_version": 1,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "pagamentos_001.txt",
+        "dropped_format": "txt",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-001124",
+        "kept_version": 1,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-001371",
+        "kept_version": 2,
+        "kept_source_file": "Pagamentos_jan_01.xlsx",
+        "dropped_version": 1,
+        "dropped_source_file": "remessa_0101_0501.xml",
+        "dropped_format": "xml",
+        "resolution": "higher_version_won"
+      },
+      {
+        "protocol": "PAG-2026-001522",
+        "kept_version": 1,
+        "kept_source_file": "pagamentos_001.txt",
+        "dropped_version": 1,
+        "dropped_source_file": "pagamentos_001.txt",
+        "dropped_format": "txt",
+        "resolution": "same_version_tie_first_won"
+      },
+      {
+        "protocol": "PAG-2026-001596",
+        "kept_version": 1,
+        "kept_source_file": "pagamentos_001.txt",
+        "dropped_version": 1,
+        "dropped_source_file": "pagamentos_001.txt",
+        "dropped_format": "txt",
+        "resolution": "same_version_tie_first_won"
+      }
+    ]
+  },
+  "samples": {
+    "discarded": {
+      "total_row": [
+        {
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "location": "L1001",
+          "detail": "TOTAL|1000|8687295.26"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26:R1004",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L1001",
+          "detail": "99999999TOTAL 000001000"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26':R1004",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "extrato_202603_12.txt",
+          "location": "L1001",
+          "detail": "TOTAL|1000|10944561.72"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v16.xlsx",
+          "location": "Jul-26:R2002",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "extrato_202605_22.txt",
+          "location": "L1001",
+          "detail": "99999999TOTAL 000001000"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v19.xlsx",
+          "location": "Ago-26:R2005",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "extrato_202606_26.txt",
+          "location": "L1014",
+          "detail": "TOTAL;1000;7610109.88"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v4.xlsx",
+          "location": "Fev-26:R1006",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "extrato_202610_50.txt",
+          "location": "L1000",
+          "detail": "TOTAL|999|11601384.22"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v4.xlsx",
+          "location": "Fev-26':R1005",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "pagamentos_008.txt",
+          "location": "L1002",
+          "detail": "TOTAL;1000;8509998.63"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26:R674",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "pagamentos_009.txt",
+          "location": "L1001",
+          "detail": "TOTAL|1000|9095146.74"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26':R676",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "pagamentos_015.txt",
+          "location": "L1009",
+          "detail": "99999999TOTAL 000001000"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26'':R675",
+          "detail": "TOTAL"
+        },
+        {
+          "format": "txt",
+          "source_file": "pagamentos_020.txt",
+          "location": "L1009",
+          "detail": "TOTAL|1000|8701607.91"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 03-2026 (cópia).xlsx",
+          "location": "Mar-26:R669",
+          "detail": "TOTAL"
+        }
+      ],
+      "empty": [
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L27",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26:R16",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L50",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26:R480",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L132",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26':R451",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L178",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26':R491",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L305",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26':R507",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L558",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26':R535",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L599",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26'':R66",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L697",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26'':R306",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L763",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "location": "Fev-26'':R656",
+          "detail": "empty"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "location": "L1005",
+          "detail": "empty"
+        },
+        {
+          "format": "excel",
+          "source_file": "Pagamentos 06-2026 (cópia).xlsx",
+          "location": "Jun-26:R733",
+          "detail": "empty"
+        }
+      ],
+      "no_protocol": [
+        {
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "location": "L76",
+          "detail": "date=2026-07-02, beneficiary='Eixo Telecom ME', masked_account='****2747'"
+        },
+        {
+          "format": "xml",
+          "source_file": "export_banco_003.xml",
+          "location": "node_110",
+          "detail": "date=2026-01-07, beneficiary='Trilha Gráfica EPP', masked_account='****9730'"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26:R90",
+          "detail": "date=2026-04-21, beneficiary='Macedo & Araújo Produções EPP', masked_account='****9055'"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "location": "L155",
+          "detail": "date=2026-07-02, beneficiary='Pinheiro & Macedo Telecom EPP', masked_account='[BOLETO OMITIDO]'"
+        },
+        {
+          "format": "xml",
+          "source_file": "export_banco_003.xml",
+          "location": "node_175",
+          "detail": "date=2026-01-08, beneficiary='Cedro Consultoria EPP', masked_account='****7373'"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26:R191",
+          "detail": "date=2026-04-21, beneficiary='Tupã Telecom S.A.', masked_account='****4308'"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "location": "L419",
+          "detail": "date=2026-07-03, beneficiary='Ribeiro & Silva Materiais Ltda', masked_account='****1021'"
+        },
+        {
+          "format": "xml",
+          "source_file": "export_banco_003.xml",
+          "location": "node_489",
+          "detail": "date=2026-01-09, beneficiary='Nexo Soluções EPP', masked_account='[BOLETO OMITIDO]'"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26:R261",
+          "detail": "date=2026-04-22, beneficiary='Cerrado Serviços Ltda', masked_account='****4603'"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "location": "L653",
+          "detail": "date=2026-07-06, beneficiary='Pampa Engenharia ME', masked_account='****7156'"
+        },
+        {
+          "format": "xml",
+          "source_file": "export_banco_005.xml",
+          "location": "node_163",
+          "detail": "date=2026-01-14, beneficiary='Estrela Telecom Ltda', masked_account='****5105'"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26:R347",
+          "detail": "date=2026-04-22, beneficiary='Orbital Soluções S.A.', masked_account='****3698'"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "location": "L654",
+          "detail": "date=2026-07-06, beneficiary='Pampa Engenharia ME', masked_account='****7156'"
+        },
+        {
+          "format": "xml",
+          "source_file": "export_banco_007.xml",
+          "location": "node_12",
+          "detail": "date=2026-01-19, beneficiary='Trilha Gráfica EPP', masked_account='****9730'"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26:R463",
+          "detail": "date=2026-04-23, beneficiary='Bússola Comércio Ltda', masked_account='****2135'"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "location": "L400",
+          "detail": "date=2026-06-10, beneficiary='Nexo Engenharia ME', masked_account='[BOLETO OMITIDO]'"
+        },
+        {
+          "format": "xml",
+          "source_file": "export_banco_007.xml",
+          "location": "node_201",
+          "detail": "date=2026-01-20, beneficiary='Raiz Suprimentos ME', masked_account='****9844'"
+        },
+        {
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "location": "Abr-26:R788",
+          "detail": "date=2026-04-24, beneficiary='Macedo & Araújo Comunicação EPP', masked_account='****8541'"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "location": "L453",
+          "detail": "date=2026-06-10, beneficiary='Sertão Assessoria Ltda', masked_account='****8898'"
+        },
+        {
+          "format": "xml",
+          "source_file": "export_banco_007.xml",
+          "location": "node_397",
+          "detail": "date=2026-01-21, beneficiary='Pulsar Telecom EPP', masked_account='****4904'"
+        }
+      ],
+      "malformed_row": [
+        {
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "location": "L368",
+          "detail": "truncated_fixed_width(len=61, date='20261015', beneficiary='RIBEIRO & BASOS REPRESENTA')"
+        },
+        {
+          "format": "xml",
+          "source_file": "pagamentos_jul_71.xml",
+          "location": "eof_truncated",
+          "detail": "<Registro protocolo=\"PAG-"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "location": "L603",
+          "detail": "truncated_fixed_width(len=92, date='20261016', beneficiary='RAIZ CONSULTORIA')"
+        },
+        {
+          "format": "xml",
+          "source_file": "remessa_0705_1105.xml",
+          "location": "eof_truncated",
+          "detail": "<Registro protocolo=\"PAG-2026-063465\" data=\"11/05"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "location": "L810",
+          "detail": "truncated_fixed_width(len=91, date='20261019', beneficiary='ORBITAL COMERCIO EPP')"
+        },
+        {
+          "format": "xml",
+          "source_file": "remessa_1206_1606.xml",
+          "location": "block_189",
+          "detail": "<Registro protocolo=\"PAG-2026-080352\" data=\"15/06/2026\" vlr=\"1859,87\" forma=\"TED\"><Fav cnpj=\"99.301.076/0001-00\">Cavalcanti &amp; Macedo Materiais EPP<CC>CC-RH-"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L80",
+          "detail": "truncated_fixed_width(len=80, date='20260120', beneficiary='PULSAR TELECOM EPP')"
+        },
+        {
+          "format": "xml",
+          "source_file": "remessa_2403_2703.xml",
+          "location": "eof_truncated",
+          "detail": "<pagamento> <protocolo>PAG-2026-041597"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L96",
+          "detail": "truncated_fixed_width(len=74, date='20260120', beneficiary='SAFIRA MATERIAIS EPP')"
+        },
+        {
+          "format": "xml",
+          "source_file": "retorno_0056.xml",
+          "location": "block_120",
+          "detail": "<pagamento> <protocolo>PAG-2026-081542</protocolo> <dataPagamento>16/06/26</dataPagamento> <valor moeda=\"BRL\">R$ 14.126,56</valor> <tipo>Pix <favorecido><nome>T"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L170",
+          "detail": "truncated_fixed_width(len=84, date='20260121', beneficiary='BASTOS & CAVALCANTI TELECOM ME')"
+        },
+        {
+          "format": "xml",
+          "source_file": "retorno_0056.xml",
+          "location": "block_222",
+          "detail": "<pagamento> <protocolo>PAG-2026-081832</protocolo> <dataPagamento>17/06/26</dataPagamento> <valor moeda=\"BRL\">R$ 15.909,47 <tipo>Transferência PIX</tipo> <favor"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L253",
+          "detail": "truncated_fixed_width(len=72, date='20260121', beneficiary='MARE SERVICOS EPP')"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L266",
+          "detail": "truncated_fixed_width(len=73, date='20260121', beneficiary='NEXO REPRESENTACOES EPP')"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L297",
+          "detail": "truncated_fixed_width(len=90, date='20260121', beneficiary='PINHEIRO & BARBOSA COMUNICACAO ME')"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L318",
+          "detail": "truncated_fixed_width(len=90, date='20260121', beneficiary='PRUMO ASSESSORIA LTDA')"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "location": "L667",
+          "detail": "truncated_fixed_width(len=69, date='20260123', beneficiary='CERRADO SERVICOS LTDA')"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "location": "L63",
+          "detail": "truncated_fixed_width(len=85, date='20260925', beneficiary='NEXO COMUNICACAO LTDA')"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "location": "L166",
+          "detail": "truncated_fixed_width(len=64, date='20260926', beneficiary='PRUMO MANUTENCAO LTDA')"
+        },
+        {
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "location": "L333",
+          "detail": "truncated_fixed_width(len=89, date='20260928', beneficiary='SERTAO COMUNICACAO LTDA')"
+        }
+      ]
+    },
+    "flagged_receipts": {
+      "invalid_cnpj": [
+        {
+          "protocol": "PAG-2026-089186",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****7651",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089261",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6569",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089328",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6654",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089419",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****7363",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090369",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****8024",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090383",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5231",
+          "quality_flags": [
+            "invalid_cnpj",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090553",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****9794",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090577",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****3396",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090922",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5576",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091299",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****0739",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091514",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091616",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6442",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091873",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****8475",
+          "quality_flags": [
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077349",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5602",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078239",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5995",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078281",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078331",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****3601",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078403",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8404",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078605",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****3860",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078797",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****4030",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj"
+          ]
+        }
+      ],
+      "invalid_amount": [
+        {
+          "protocol": "PAG-2026-089360",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****0761",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089522",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****4512",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089958",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5061",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090602",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****3606",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090795",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090979",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6155",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091336",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****2008",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091528",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6916",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091690",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****9181",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091713",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****0745",
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077456",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077757",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9055",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077824",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****4956",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078258",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8318",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079168",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079243",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****0031",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079394",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****3692",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079412",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079561",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5995",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-139473",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "invalid_amount"
+          ]
+        }
+      ],
+      "invalid_date": [
+        {
+          "protocol": "PAG-2026-089367",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****4479",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089439",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****1570",
+          "quality_flags": [
+            "invalid_date",
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089471",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089638",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****7714",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089638",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****7714",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089789",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****3164",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090418",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6697",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090515",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****1703",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090876",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****8112",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091095",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6643",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091119",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****9255",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091497",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091796",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****7088",
+          "quality_flags": [
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091850",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****1475",
+          "quality_flags": [
+            "invalid_date",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077437",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9919",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078314",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8941",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078419",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****2153",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078778",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9779",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079029",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9522",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_date"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079383",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_date"
+          ]
+        }
+      ],
+      "cost_center_inferred": [
+        {
+          "protocol": "PAG-2026-089412",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****9055",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089484",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****2490",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089500",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****4734",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-089709",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****8250",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090165",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5378",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090500",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5606",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090785",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****1777",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091175",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091386",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****8801",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091516",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5711",
+          "quality_flags": [
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077488",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5242",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077812",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****1985",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079157",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8452",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079217",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****0299",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079540",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****6011",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079580",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****6805",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079639",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****2263",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079809",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****1389",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079819",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****3898",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-080062",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****2590",
+          "quality_flags": [
+            "encoding_latin1",
+            "cost_center_inferred"
+          ]
+        }
+      ],
+      "zero_amount": [
+        {
+          "protocol": "PAG-2026-089439",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****1570",
+          "quality_flags": [
+            "invalid_date",
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090123",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****8923",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091966",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6462",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078659",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8436",
+          "quality_flags": [
+            "encoding_latin1",
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079656",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5971",
+          "quality_flags": [
+            "encoding_latin1",
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-140914",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-141462",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-010522",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-053388",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****7575",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-054635",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****9321",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-055704",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****5378",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-131180",
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-131564",
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-131963",
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-132021",
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-132926",
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-053369",
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "masked_account": "****0533",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-053531",
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "masked_account": "****1816",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-053889",
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-054191",
+          "format": "excel",
+          "source_file": "Controle de pagamentos v10.xlsx",
+          "masked_account": "****0761",
+          "quality_flags": [
+            "zero_amount"
+          ]
+        }
+      ],
+      "negative_amount": [
+        {
+          "protocol": "PAG-2026-089804",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5789",
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091477",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****6550",
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078154",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5525",
+          "quality_flags": [
+            "encoding_latin1",
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079017",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****7914",
+          "quality_flags": [
+            "encoding_latin1",
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079448",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-139318",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-140213",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-140696",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-141058",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-010388",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-010539",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-011393",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-011907",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-011932",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-053451",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****4394",
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-053989",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****6104",
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-054719",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****0176",
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-055401",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****0739",
+          "quality_flags": [
+            "negative_amount"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-130718",
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-130798",
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "negative_amount",
+            "unknown_cost_center"
+          ]
+        }
+      ],
+      "non_2026_year": [
+        {
+          "protocol": "PAG-2026-089899",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090319",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****8375",
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090668",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091351",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****4603",
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077844",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9181",
+          "quality_flags": [
+            "encoding_latin1",
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078353",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****1859",
+          "quality_flags": [
+            "encoding_latin1",
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-080023",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****1011",
+          "quality_flags": [
+            "encoding_latin1",
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-139307",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-139567",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-139945",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-140542",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-010055",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-010829",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-010997",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-011427",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-011666",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-011888",
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-099099",
+          "format": "txt",
+          "source_file": "CNAB_2007.txt",
+          "masked_account": "****1351",
+          "quality_flags": [
+            "encoding_latin1",
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-099143",
+          "format": "txt",
+          "source_file": "CNAB_2007.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "non_2026_year"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-053521",
+          "format": "txt",
+          "source_file": "CNAB_2104.txt",
+          "masked_account": "****7530",
+          "quality_flags": [
+            "non_2026_year"
+          ]
+        }
+      ],
+      "unknown_cost_center": [
+        {
+          "protocol": "PAG-2026-090383",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5231",
+          "quality_flags": [
+            "invalid_cnpj",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090707",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-090956",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091081",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****5443",
+          "quality_flags": [
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091109",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091316",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-091850",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****1475",
+          "quality_flags": [
+            "invalid_date",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077764",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****6519",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077859",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077950",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****6376",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078523",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****7825",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078786",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9394",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-078977",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****7121",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079178",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****2640",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079221",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****1209",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079239",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****2293",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079287",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****2107",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079366",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****0656",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079530",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****3899",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079874",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5378",
+          "quality_flags": [
+            "encoding_latin1",
+            "unknown_cost_center"
+          ]
+        }
+      ],
+      "missing_cost_center": [
+        {
+          "protocol": "PAG-2026-090967",
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-079300",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-141298",
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-104117",
+          "format": "excel",
+          "source_file": "Controle de pagamentos v18.xlsx",
+          "masked_account": "****1597",
+          "quality_flags": [
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-112059",
+          "format": "excel",
+          "source_file": "Controle de pagamentos v19.xlsx",
+          "masked_account": "****3583",
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-025166",
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-025955",
+          "format": "excel",
+          "source_file": "Pagamentos 02-2026 (cópia).xlsx",
+          "masked_account": "****4030",
+          "quality_flags": [
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-029737",
+          "format": "excel",
+          "source_file": "Pagamentos 03-2026 (cópia).xlsx",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-051395",
+          "format": "excel",
+          "source_file": "Pagamentos 04-2026 (cópia).xlsx",
+          "masked_account": "****7301",
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-003399",
+          "format": "excel",
+          "source_file": "Pagamentos_jan_01.xlsx",
+          "masked_account": "****2400",
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-137201",
+          "format": "excel",
+          "source_file": "Pagamentos_out_24.xlsx",
+          "masked_account": "****2453",
+          "quality_flags": [
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-011415",
+          "format": "excel",
+          "source_file": "conciliacao_02.xlsx",
+          "masked_account": "****5648",
+          "quality_flags": [
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-036243",
+          "format": "excel",
+          "source_file": "conciliacao_07.xlsx",
+          "masked_account": "****3053",
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-145136",
+          "format": "excel",
+          "source_file": "conciliacao_25.xlsx",
+          "masked_account": "****3674",
+          "quality_flags": [
+            "invalid_date",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-132509",
+          "format": "xml",
+          "source_file": "export_banco_090.xml",
+          "masked_account": "****7914",
+          "quality_flags": [
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-133580",
+          "format": "xml",
+          "source_file": "export_banco_091.xml",
+          "masked_account": "****8003",
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-021086",
+          "format": "txt",
+          "source_file": "pagamentos_008.txt",
+          "masked_account": "****6872",
+          "quality_flags": [
+            "encoding_latin1",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-108074",
+          "format": "txt",
+          "source_file": "pagamentos_037.txt",
+          "masked_account": "****5575",
+          "quality_flags": [
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-130387",
+          "format": "txt",
+          "source_file": "pagamentos_044.txt",
+          "masked_account": "****6658",
+          "quality_flags": [
+            "invalid_date",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-072540",
+          "format": "xml",
+          "source_file": "pagamentos_mai_50.xml",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "invalid_date",
+            "missing_cost_center"
+          ]
+        }
+      ],
+      "encoding_latin1": [
+        {
+          "protocol": "PAG-2026-077239",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5072",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077241",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077242",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077243",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9087",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077245",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****9087",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077248",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077252",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8100",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077254",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****7591",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077257",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8809",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077264",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****7690",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077266",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8358",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077272",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****0810",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077276",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077285",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****7818",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077287",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5762",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077291",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****0211",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077293",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5430",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077297",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****0728",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077299",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****0728",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-077309",
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****5334",
+          "quality_flags": [
+            "encoding_latin1"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+raw_dir = "data/raw"
+receipts_raw_dir = "data/raw/comprovantes"
+db_path = "data/processed/comprovantes.db"
+cost_centers_path = "data/raw/centros_de_custo.xlsx"
+anomalies_log_path = "docs/anomalias_log.json"
+
+expected_year = 2026
+excel_epoch = "1899-12-30"
+excel_skip_sheets = ["aux"]
+
+cnpj_length = 14
+boleto_min_digits = 40
+boleto_mask = "[BOLETO OMITIDO]"
+account_mask_prefix = "****"
+account_visible_digits = 4
+log_sample_limit = 20
