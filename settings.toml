@@ -36,3 +36,15 @@ prompt_version = "v1"
 temperature = 0.0
 max_concurrency = 8
 timeout_seconds = 30
+
+[matching]
+supplier_fuzzy_threshold = 90.0
+token_subset_fallback_score = 88.0
+approx_amount_tolerance_pct = 0.12
+date_relaxation_days = 3
+date_relaxation_min_beneficiary_score = 90.0
+payroll_keywords = ["folha", "holerite", "salario", "salarios"]
+score_weight_beneficiary = 0.45
+score_weight_amount = 0.35
+score_weight_date = 0.20
+max_candidates_persisted = 50
