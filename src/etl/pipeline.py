@@ -150,7 +150,7 @@ def _ingest_result(
 
 
 def _deduplicate_frame(df: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
-    """Deduplica por protocol priorizando maior version, source_file e linha."""
+    """Deduplica por protocol priorizando maior version e completude de campos."""
     if df.height == 0:
         empty_ranked = df.with_columns(
             pl.lit(0, dtype=pl.Int64).alias("_dup_rank"),
@@ -159,22 +159,50 @@ def _deduplicate_frame(df: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
         )
         return empty_ranked, empty_ranked
 
-    sorted_df = df.sort(
-        by=["protocol", "version", "source_file", "_row_order"],
-        descending=[False, True, False, False],
+    with_proto = df.filter(pl.col("protocol").is_not_null())
+    without_proto = df.filter(pl.col("protocol").is_null()).with_columns(
+        pl.lit(0, dtype=pl.Int64).alias("_dup_rank"),
+        pl.col("version").alias("_kept_version"),
+        pl.col("source_file").alias("_kept_source_file"),
+    )
+
+    if with_proto.height == 0:
+        empty_dropped = without_proto.head(0)
+        return without_proto.sort(by=["source_file", "_row_order"]), empty_dropped
+
+    completeness_expr = pl.sum_horizontal(
+        pl.col(col).is_not_null().cast(pl.Int64)
+        for col in (
+            "payment_date",
+            "amount_cents",
+            "cnpj",
+            "beneficiary_name",
+            "cost_center",
+            "masked_account",
+        )
+    )
+    scored_df = with_proto.with_columns(
+        completeness_expr.alias("_completeness"),
+    )
+    sorted_df = scored_df.sort(
+        by=["protocol", "version", "_completeness", "source_file", "_row_order"],
+        descending=[False, True, True, False, False],
         maintain_order=True,
     )
-    ranked_df = sorted_df.with_columns(
+    ranked_df = sorted_df.drop("_completeness").with_columns(
         pl.int_range(pl.len()).over("protocol").alias("_dup_rank"),
         pl.col("version").first().over("protocol").alias("_kept_version"),
         pl.col("source_file").first().over("protocol").alias("_kept_source_file"),
     )
-    winners = ranked_df.filter(pl.col("_dup_rank") == 0).sort(
-        by=["source_file", "_row_order"]
-    )
+    proto_winners = ranked_df.filter(pl.col("_dup_rank") == 0)
     dropped = ranked_df.filter(pl.col("_dup_rank") > 0).sort(
         by=["protocol", "_dup_rank"]
     )
+    winners = (
+        pl.concat([proto_winners, without_proto], how="vertical")
+        if without_proto.height > 0
+        else proto_winners
+    ).sort(by=["source_file", "_row_order"])
     return winners, dropped
 
 
@@ -190,7 +218,8 @@ def _write_sqlite(winners_df: pl.DataFrame, db_file: Path) -> int:
         conn.execute(
             """
             CREATE TABLE comprovantes (
-                protocol TEXT PRIMARY KEY,
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                protocol TEXT,
                 payment_date TEXT,
                 amount_cents INTEGER,
                 cnpj TEXT,

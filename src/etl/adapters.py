@@ -94,11 +94,11 @@ def adapt_raw_receipt(
 ) -> PaymentReceipt | None:
     """Converte dicionário bruto em PaymentReceipt mascarando conta na borda.
 
-    Retorna None caso o registro não possua protocolo recuperável.
+    Preserva registros sem protocolo quando há campos identificáveis, sinalizando
+    `missing_protocol`. Retorna None apenas se não houver nenhum dado útil.
     """
     protocol = normalize_protocol(raw.get("protocol"))
-    if protocol is None:
-        return None
+    protocol_flags: list[str] = ["missing_protocol"] if protocol is None else []
 
     masked_account = normalize_masked_account(
         raw.get("account"),
@@ -113,6 +113,17 @@ def adapt_raw_receipt(
         in_cents=bool(raw.get("amount_in_cents", False)),
     )
     cnpj, cnpj_flags = normalize_cnpj(raw.get("cnpj"))
+    beneficiary_name = normalize_beneficiary_name(raw.get("beneficiary_name"))
+
+    if (
+        protocol is None
+        and parsed_date is None
+        and amount is None
+        and cnpj is None
+        and beneficiary_name is None
+    ):
+        return None
+
     cost_center, cc_flags = normalize_cost_center(
         raw.get("cost_center"),
         cnpj=cnpj,
@@ -121,7 +132,7 @@ def adapt_raw_receipt(
     )
     extra_flags: Sequence[str] = raw.get("extra_flags") or ()
     quality_flags = _dedupe_flags(
-        extra_flags, date_flags, amount_flags, cnpj_flags, cc_flags
+        extra_flags, protocol_flags, date_flags, amount_flags, cnpj_flags, cc_flags
     )
 
     return PaymentReceipt(
@@ -129,7 +140,7 @@ def adapt_raw_receipt(
         payment_date=parsed_date,
         amount=amount,
         cnpj=cnpj,
-        beneficiary_name=normalize_beneficiary_name(raw.get("beneficiary_name")),
+        beneficiary_name=beneficiary_name,
         cost_center=cost_center,
         version=normalize_version(raw.get("version")),
         masked_account=masked_account,

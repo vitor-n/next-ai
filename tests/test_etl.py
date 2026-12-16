@@ -304,11 +304,11 @@ def test_txt_parser_semicolon_recovery_and_latin1(tmp_path: Path) -> None:
     catalog = CostCenterCatalog(valid_cost_centers=frozenset({"CC-MKT-01"}))
     res = TxtParserStrategy().parse(txt_file, catalog=catalog)
 
-    assert len(res.receipts) == 5
+    assert len(res.receipts) == 6
     assert res.discarded_by_reason == {
         "empty": 1,
         "total_row": 1,
-        "no_protocol": 1,
+        "no_protocol": 0,
         "malformed_row": 1,
     }
     assert res.read_count == 9
@@ -318,6 +318,9 @@ def test_txt_parser_semicolon_recovery_and_latin1(tmp_path: Path) -> None:
     assert res.receipts[2].masked_account == "[BOLETO OMITIDO]"
     assert res.receipts[3].beneficiary_name == "Empresa D"
     assert res.receipts[4].cnpj == "99300005000100"
+    assert res.receipts[5].protocol is None
+    assert res.receipts[5].beneficiary_name == "Sem Protocolo"
+    assert "missing_protocol" in res.receipts[5].quality_flags
 
 
 def test_txt_parser_pipe_and_fixed_width(tmp_path: Path) -> None:
@@ -361,13 +364,18 @@ def test_txt_parser_pipe_and_fixed_width(tmp_path: Path) -> None:
     assert len(fw_row) == 103
     fw_file = tmp_path / "fw.txt"
     fw_file.write_text(
-        "\n".join([fw_row, fw_row[:75], "99999999TOTAL 000000001"]),
+        "\n".join([fw_row, fw_row[:75], fw_row[:20], "99999999TOTAL 000000001"]),
         encoding="utf-8",
     )
     fw_res = TxtParserStrategy().parse(fw_file)
-    assert len(fw_res.receipts) == 1
+    assert len(fw_res.receipts) == 2
     assert fw_res.receipts[0].protocol == "PAG-2026-041372"
     assert fw_res.receipts[0].amount == Decimal("4061.02")
+    assert fw_res.receipts[1].protocol is None
+    assert fw_res.receipts[1].amount == Decimal("4061.02")
+    assert fw_res.receipts[1].cnpj == "99300615000100"
+    assert "truncated_fixed_width" in fw_res.receipts[1].quality_flags
+    assert "missing_protocol" in fw_res.receipts[1].quality_flags
     assert fw_res.discarded_by_reason["malformed_row"] == 1
     assert fw_res.discarded_by_reason["total_row"] == 1
 
@@ -399,20 +407,25 @@ def test_xml_parser_v1_v2_sanitization_and_block_fallback(tmp_path: Path) -> Non
     <Fav cnpj="99.300.983/0001-00">Tag Fav Sem Fechar<CC>CC-FAC-06</CC>
     <CodBarras>92295380832658631834329404454948176036056715174</CodBarras>
   </Registro>
-  <Registro protocolo="PAG-2026-000103" data="11/05"""
+  <Registro protocolo="PAG-2026-000103" data="11/05
+  <Registro protocolo="PAG-"""
     xml_file = tmp_path / "lote_misto_truncado.xml"
     xml_file.write_text(xml_content, encoding="utf-8")
 
     res = XmlParserStrategy().parse(xml_file)
-    assert len(res.receipts) == 2
+    assert len(res.receipts) == 4
     assert res.file_errors == []
-    assert res.discarded_by_reason["malformed_row"] == 2
-    assert res.read_count == 4
+    assert res.discarded_by_reason["malformed_row"] == 1
+    assert res.read_count == 5
     assert res.receipts[0].beneficiary_name == "Silva & Araújo Ltda"
     assert res.receipts[0].version == 2
     assert res.receipts[0].masked_account == "****2265"
     assert res.receipts[1].cost_center == "CC-FAC-06"
     assert res.receipts[1].masked_account == "****3219"
+    assert res.receipts[2].protocol == "PAG-2026-000102"
+    assert "truncated_xml_block" in res.receipts[2].quality_flags
+    assert res.receipts[3].protocol == "PAG-2026-000103"
+    assert "truncated_xml_block" in res.receipts[3].quality_flags
 
 
 def _write_minimal_xlsx(
@@ -617,11 +630,11 @@ def test_excel_parser_multisheet_apostrophes_aux_and_factory(tmp_path: Path) -> 
         get_parser("c.csv")
 
     res = parser.parse(xlsx_file, catalog=catalog)
-    assert len(res.receipts) == 2
+    assert len(res.receipts) == 3
     assert res.discarded_by_reason == {
         "empty": 1,
         "total_row": 1,
-        "no_protocol": 1,
+        "no_protocol": 0,
         "malformed_row": 0,
     }
     assert res.read_count == 5
@@ -630,9 +643,12 @@ def test_excel_parser_multisheet_apostrophes_aux_and_factory(tmp_path: Path) -> 
     assert res.receipts[0].cost_center == "CC-MKT-01"
     assert res.receipts[0].quality_flags == ["cost_center_inferred"]
     assert res.receipts[0].masked_account == "****5378"
-    assert res.receipts[1].version == 2
-    assert res.receipts[1].masked_account == "[BOLETO OMITIDO]"
-    assert res.receipts[1].quality_flags == ["unknown_cost_center"]
+    assert res.receipts[1].protocol is None
+    assert res.receipts[1].beneficiary_name == "Sem Protocolo"
+    assert "missing_protocol" in res.receipts[1].quality_flags
+    assert res.receipts[2].version == 2
+    assert res.receipts[2].masked_account == "[BOLETO OMITIDO]"
+    assert res.receipts[2].quality_flags == ["unknown_cost_center"]
 
 
 def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
@@ -778,9 +794,9 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
     totals = report_second["totals"]
     assert totals == {
         "read": 10,
-        "valid": 5,
-        "written": 3,
-        "discarded": 5,
+        "valid": 7,
+        "written": 5,
+        "discarded": 3,
         "deduplicated": 2,
     }
     assert (
@@ -795,8 +811,9 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
     assert "flags_by_type" not in report_second
     assert "flags_by_format" not in report_second
     assert settings.log_sample_limit == 20
-    assert len(report_second["samples"]["discarded"]["no_protocol"]) == 1
-    assert len(report_second["samples"]["discarded"]["malformed_row"]) == 2
+    assert report_second["written_flags_by_reason"]["missing_protocol"] == 1
+    assert report_second["written_flags_by_reason"]["truncated_xml_block"] == 1
+    assert len(report_second["samples"]["discarded"]["malformed_row"]) == 1
 
     # Garante que nenhuma conta ou boleto bruto (>4 dígitos) vazou no log JSON
     raw_log_text = log_path.read_text(encoding="utf-8")
@@ -808,10 +825,12 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
     assert not re.search(r"\d{15,}", raw_log_text)
 
     with sqlite3.connect(db_path) as conn:
-        total_db, distinct_db = conn.execute(
-            "SELECT COUNT(*), COUNT(DISTINCT protocol) FROM comprovantes"
+        total_db, non_null_protos, distinct_protos = conn.execute(
+            "SELECT COUNT(*), COUNT(protocol), COUNT(DISTINCT protocol) "
+            "FROM comprovantes"
         ).fetchone()
-        assert total_db == distinct_db == 3
+        assert total_db == 5
+        assert non_null_protos == distinct_protos == 4
 
         types = [
             row[0]
@@ -825,12 +844,13 @@ def test_pipeline_integration_dedup_idempotency_sqlite_and_cli(
             row[0]: row
             for row in conn.execute(
                 "SELECT protocol, version, source_file, cost_center, masked_account "
-                "FROM comprovantes"
+                "FROM comprovantes WHERE protocol IS NOT NULL"
             ).fetchall()
         }
         assert rows_by_proto["PAG-2026-000501"][1:3] == (2, "z_lote.xml")
         assert rows_by_proto["PAG-2026-000502"][1:3] == (1, "a_lote.txt")
         assert rows_by_proto["PAG-2026-000503"][3:5] == ("CC-MKT-01", "****5378")
+        assert rows_by_proto["PAG-2026-000599"][2] == "z_lote.xml"
 
 
 def test_pipeline_empty_dir_and_parser_error_paths(tmp_path: Path) -> None:
@@ -876,3 +896,49 @@ def test_pipeline_empty_dir_and_parser_error_paths(tmp_path: Path) -> None:
     bad_xlsx = tmp_path / "bad.xlsx"
     bad_xlsx.write_bytes(b"not a zip file")
     assert len(ExcelParserStrategy().parse(bad_xlsx).file_errors) == 1
+
+
+def test_deduplicate_prefers_more_complete_record_on_same_version() -> None:
+    """No empate de mesma versão, vence o registro com mais campos preenchidos."""
+    import polars as pl
+
+    from src.etl.pipeline import _RECEIPT_SCHEMA, _deduplicate_frame
+
+    df = pl.DataFrame(
+        [
+            {
+                "protocol": "PAG-2026-000777",
+                "payment_date": "2026-10-14",
+                "amount_cents": 229090,
+                "cnpj": "99300169000100",
+                "beneficiary_name": "RAIZ CONSULTORIA S.A.",
+                "cost_center": "CC-COM-04",
+                "version": 1,
+                "masked_account": None,
+                "source_file": "CNAB_1410.txt",
+                "quality_flags": "[]",
+                "_format": "txt",
+                "_row_order": 0,
+            },
+            {
+                "protocol": "PAG-2026-000777",
+                "payment_date": "2026-10-14",
+                "amount_cents": 229090,
+                "cnpj": "99300169000100",
+                "beneficiary_name": "Raiz Consultoria S.A.",
+                "cost_center": "CC-COM-04",
+                "version": 1,
+                "masked_account": "****6376",
+                "source_file": "Pagamentos_out_24.xlsx",
+                "quality_flags": "[]",
+                "_format": "excel",
+                "_row_order": 1,
+            },
+        ],
+        schema=_RECEIPT_SCHEMA,
+    )
+    winners, dropped = _deduplicate_frame(df)
+    assert winners.height == 1
+    assert dropped.height == 1
+    assert winners.item(0, "source_file") == "Pagamentos_out_24.xlsx"
+    assert winners.item(0, "masked_account") == "****6376"

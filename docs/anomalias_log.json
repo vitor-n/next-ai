@@ -1,86 +1,92 @@
 {
   "totals": {
     "read": 150211,
-    "valid": 149044,
-    "written": 147204,
-    "discarded": 1167,
-    "deduplicated": 1840
+    "valid": 149999,
+    "written": 148158,
+    "discarded": 212,
+    "deduplicated": 1841
   },
   "by_format": {
     "txt": {
       "files": 50,
       "read": 50113,
-      "valid": 49657,
-      "written": 48941,
-      "deduplicated": 716,
-      "discarded": 456,
+      "valid": 49999,
+      "written": 49226,
+      "deduplicated": 773,
+      "discarded": 114,
       "discarded_by_reason": {
         "total_row": 16,
         "empty": 98,
-        "no_protocol": 278,
-        "malformed_row": 64
+        "no_protocol": 0,
+        "malformed_row": 0
       },
       "flags_by_reason": {
-        "encoding_latin1": 7960,
-        "invalid_cnpj": 856,
-        "invalid_date": 557,
-        "cost_center_inferred": 550,
-        "unknown_cost_center": 485,
-        "invalid_amount": 410,
+        "encoding_latin1": 8000,
+        "invalid_cnpj": 859,
+        "cost_center_inferred": 594,
+        "invalid_date": 562,
+        "unknown_cost_center": 486,
+        "invalid_amount": 415,
+        "missing_protocol": 342,
         "non_2026_year": 147,
-        "negative_amount": 138,
+        "negative_amount": 140,
         "zero_amount": 104,
-        "missing_cost_center": 10
+        "truncated_fixed_width": 64,
+        "truncated_beneficiary": 27,
+        "missing_cost_center": 12
       },
       "file_errors": []
     },
     "xml": {
       "files": 100,
       "read": 49993,
-      "valid": 49676,
-      "written": 48929,
-      "deduplicated": 747,
-      "discarded": 317,
+      "valid": 49992,
+      "written": 49273,
+      "deduplicated": 719,
+      "discarded": 1,
       "discarded_by_reason": {
         "total_row": 0,
         "empty": 0,
-        "no_protocol": 311,
-        "malformed_row": 6
+        "no_protocol": 0,
+        "malformed_row": 1
       },
       "flags_by_reason": {
-        "invalid_cnpj": 785,
-        "invalid_date": 598,
-        "unknown_cost_center": 517,
-        "cost_center_inferred": 484,
-        "invalid_amount": 362,
-        "non_2026_year": 168,
+        "invalid_cnpj": 793,
+        "invalid_date": 605,
+        "unknown_cost_center": 519,
+        "cost_center_inferred": 485,
+        "invalid_amount": 365,
+        "missing_protocol": 311,
+        "non_2026_year": 169,
         "negative_amount": 155,
         "zero_amount": 102,
-        "missing_cost_center": 8
+        "missing_cost_center": 10,
+        "truncated_xml_block": 5
       },
       "file_errors": []
     },
     "excel": {
       "files": 25,
       "read": 50105,
-      "valid": 49711,
-      "written": 49334,
-      "deduplicated": 377,
-      "discarded": 394,
+      "valid": 50008,
+      "written": 49659,
+      "deduplicated": 349,
+      "discarded": 97,
       "discarded_by_reason": {
         "total_row": 32,
         "empty": 65,
-        "no_protocol": 297,
+        "no_protocol": 0,
         "malformed_row": 0
       },
       "flags_by_reason": {
-        "invalid_cnpj": 845,
-        "invalid_date": 619,
-        "cost_center_inferred": 489,
-        "unknown_cost_center": 469,
-        "invalid_amount": 366,
-        "negative_amount": 157,
-        "non_2026_year": 146,
+        "invalid_cnpj": 850,
+        "invalid_date": 624,
+        "cost_center_inferred": 493,
+        "unknown_cost_center": 474,
+        "invalid_amount": 368,
+        "missing_protocol": 297,
+        "negative_amount": 159,
+        "non_2026_year": 149,
         "zero_amount": 117,
         "missing_cost_center": 14
       },
@@ -90,40 +96,48 @@
   "discarded_by_reason": {
     "total_row": 48,
     "empty": 163,
-    "no_protocol": 886,
-    "malformed_row": 70
+    "no_protocol": 0,
+    "malformed_row": 1
   },
   "flags_by_reason": {
-    "encoding_latin1": 7960,
-    "invalid_cnpj": 2486,
-    "invalid_date": 1774,
-    "cost_center_inferred": 1523,
-    "unknown_cost_center": 1471,
-    "invalid_amount": 1138,
-    "non_2026_year": 461,
-    "negative_amount": 450,
+    "encoding_latin1": 8000,
+    "invalid_cnpj": 2502,
+    "invalid_date": 1791,
+    "cost_center_inferred": 1572,
+    "unknown_cost_center": 1479,
+    "invalid_amount": 1148,
+    "missing_protocol": 950,
+    "non_2026_year": 465,
+    "negative_amount": 454,
     "zero_amount": 323,
-    "missing_cost_center": 32
+    "truncated_fixed_width": 64,
+    "missing_cost_center": 36,
+    "truncated_beneficiary": 27,
+    "truncated_xml_block": 5
   },
   "written_flags_by_reason": {
-    "encoding_latin1": 7868,
-    "invalid_cnpj": 2452,
-    "invalid_date": 1754,
-    "cost_center_inferred": 1506,
-    "unknown_cost_center": 1455,
-    "invalid_amount": 1129,
-    "non_2026_year": 457,
-    "negative_amount": 446,
+    "encoding_latin1": 7908,
+    "invalid_cnpj": 2467,
+    "invalid_date": 1771,
+    "cost_center_inferred": 1555,
+    "unknown_cost_center": 1463,
+    "invalid_amount": 1139,
+    "missing_protocol": 950,
+    "non_2026_year": 461,
+    "negative_amount": 450,
     "zero_amount": 321,
-    "missing_cost_center": 32
+    "truncated_fixed_width": 64,
+    "missing_cost_center": 36,
+    "truncated_beneficiary": 27,
+    "truncated_xml_block": 4
   },
   "file_errors": [],
   "duplicates": {
-    "total_removed": 1840,
-    "distinct_protocols": 1840,
+    "total_removed": 1841,
+    "distinct_protocols": 1841,
     "by_resolution": {
       "higher_version_won": 500,
-      "same_version_tie_first_won": 1340
+      "same_version_tie_first_won": 1341
     },
     "records": [
       {
@@ -554,248 +568,13 @@
           "detail": "empty"
         }
       ],
-      "no_protocol": [
-        {
-          "format": "txt",
-          "source_file": "CNAB_0207.txt",
-          "location": "L76",
-          "detail": "date=2026-07-02, beneficiary='Eixo Telecom ME', masked_account='****2747'"
-        },
-        {
-          "format": "xml",
-          "source_file": "export_banco_003.xml",
-          "location": "node_110",
-          "detail": "date=2026-01-07, beneficiary='Trilha Gráfica EPP', masked_account='****9730'"
-        },
-        {
-          "format": "excel",
-          "source_file": "Controle de pagamentos v10.xlsx",
-          "location": "Abr-26:R90",
-          "detail": "date=2026-04-21, beneficiary='Macedo & Araújo Produções EPP', masked_account='****9055'"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_0207.txt",
-          "location": "L155",
-          "detail": "date=2026-07-02, beneficiary='Pinheiro & Macedo Telecom EPP', masked_account='[BOLETO OMITIDO]'"
-        },
-        {
-          "format": "xml",
-          "source_file": "export_banco_003.xml",
-          "location": "node_175",
-          "detail": "date=2026-01-08, beneficiary='Cedro Consultoria EPP', masked_account='****7373'"
-        },
-        {
-          "format": "excel",
-          "source_file": "Controle de pagamentos v10.xlsx",
-          "location": "Abr-26:R191",
-          "detail": "date=2026-04-21, beneficiary='Tupã Telecom S.A.', masked_account='****4308'"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_0207.txt",
-          "location": "L419",
-          "detail": "date=2026-07-03, beneficiary='Ribeiro & Silva Materiais Ltda', masked_account='****1021'"
-        },
-        {
-          "format": "xml",
-          "source_file": "export_banco_003.xml",
-          "location": "node_489",
-          "detail": "date=2026-01-09, beneficiary='Nexo Soluções EPP', masked_account='[BOLETO OMITIDO]'"
-        },
-        {
-          "format": "excel",
-          "source_file": "Controle de pagamentos v10.xlsx",
-          "location": "Abr-26:R261",
-          "detail": "date=2026-04-22, beneficiary='Cerrado Serviços Ltda', masked_account='****4603'"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_0207.txt",
-          "location": "L653",
-          "detail": "date=2026-07-06, beneficiary='Pampa Engenharia ME', masked_account='****7156'"
-        },
-        {
-          "format": "xml",
-          "source_file": "export_banco_005.xml",
-          "location": "node_163",
-          "detail": "date=2026-01-14, beneficiary='Estrela Telecom Ltda', masked_account='****5105'"
-        },
-        {
-          "format": "excel",
-          "source_file": "Controle de pagamentos v10.xlsx",
-          "location": "Abr-26:R347",
-          "detail": "date=2026-04-22, beneficiary='Orbital Soluções S.A.', masked_account='****3698'"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_0207.txt",
-          "location": "L654",
-          "detail": "date=2026-07-06, beneficiary='Pampa Engenharia ME', masked_account='****7156'"
-        },
-        {
-          "format": "xml",
-          "source_file": "export_banco_007.xml",
-          "location": "node_12",
-          "detail": "date=2026-01-19, beneficiary='Trilha Gráfica EPP', masked_account='****9730'"
-        },
-        {
-          "format": "excel",
-          "source_file": "Controle de pagamentos v10.xlsx",
-          "location": "Abr-26:R463",
-          "detail": "date=2026-04-23, beneficiary='Bússola Comércio Ltda', masked_account='****2135'"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_0806.txt",
-          "location": "L400",
-          "detail": "date=2026-06-10, beneficiary='Nexo Engenharia ME', masked_account='[BOLETO OMITIDO]'"
-        },
-        {
-          "format": "xml",
-          "source_file": "export_banco_007.xml",
-          "location": "node_201",
-          "detail": "date=2026-01-20, beneficiary='Raiz Suprimentos ME', masked_account='****9844'"
-        },
-        {
-          "format": "excel",
-          "source_file": "Controle de pagamentos v10.xlsx",
-          "location": "Abr-26:R788",
-          "detail": "date=2026-04-24, beneficiary='Macedo & Araújo Comunicação EPP', masked_account='****8541'"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_0806.txt",
-          "location": "L453",
-          "detail": "date=2026-06-10, beneficiary='Sertão Assessoria Ltda', masked_account='****8898'"
-        },
-        {
-          "format": "xml",
-          "source_file": "export_banco_007.xml",
-          "location": "node_397",
-          "detail": "date=2026-01-21, beneficiary='Pulsar Telecom EPP', masked_account='****4904'"
-        }
-      ],
+      "no_protocol": [],
       "malformed_row": [
-        {
-          "format": "txt",
-          "source_file": "CNAB_1410.txt",
-          "location": "L368",
-          "detail": "truncated_fixed_width(len=61, date='20261015', beneficiary='RIBEIRO & BASOS REPRESENTA')"
-        },
         {
           "format": "xml",
           "source_file": "pagamentos_jul_71.xml",
           "location": "eof_truncated",
           "detail": "<Registro protocolo=\"PAG-"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_1410.txt",
-          "location": "L603",
-          "detail": "truncated_fixed_width(len=92, date='20261016', beneficiary='RAIZ CONSULTORIA')"
-        },
-        {
-          "format": "xml",
-          "source_file": "remessa_0705_1105.xml",
-          "location": "eof_truncated",
-          "detail": "<Registro protocolo=\"PAG-2026-063465\" data=\"11/05"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_1410.txt",
-          "location": "L810",
-          "detail": "truncated_fixed_width(len=91, date='20261019', beneficiary='ORBITAL COMERCIO EPP')"
-        },
-        {
-          "format": "xml",
-          "source_file": "remessa_1206_1606.xml",
-          "location": "block_189",
-          "detail": "<Registro protocolo=\"PAG-2026-080352\" data=\"15/06/2026\" vlr=\"1859,87\" forma=\"TED\"><Fav cnpj=\"99.301.076/0001-00\">Cavalcanti &amp; Macedo Materiais EPP<CC>CC-RH-"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L80",
-          "detail": "truncated_fixed_width(len=80, date='20260120', beneficiary='PULSAR TELECOM EPP')"
-        },
-        {
-          "format": "xml",
-          "source_file": "remessa_2403_2703.xml",
-          "location": "eof_truncated",
-          "detail": "<pagamento> <protocolo>PAG-2026-041597"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L96",
-          "detail": "truncated_fixed_width(len=74, date='20260120', beneficiary='SAFIRA MATERIAIS EPP')"
-        },
-        {
-          "format": "xml",
-          "source_file": "retorno_0056.xml",
-          "location": "block_120",
-          "detail": "<pagamento> <protocolo>PAG-2026-081542</protocolo> <dataPagamento>16/06/26</dataPagamento> <valor moeda=\"BRL\">R$ 14.126,56</valor> <tipo>Pix <favorecido><nome>T"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L170",
-          "detail": "truncated_fixed_width(len=84, date='20260121', beneficiary='BASTOS & CAVALCANTI TELECOM ME')"
-        },
-        {
-          "format": "xml",
-          "source_file": "retorno_0056.xml",
-          "location": "block_222",
-          "detail": "<pagamento> <protocolo>PAG-2026-081832</protocolo> <dataPagamento>17/06/26</dataPagamento> <valor moeda=\"BRL\">R$ 15.909,47 <tipo>Transferência PIX</tipo> <favor"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L253",
-          "detail": "truncated_fixed_width(len=72, date='20260121', beneficiary='MARE SERVICOS EPP')"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L266",
-          "detail": "truncated_fixed_width(len=73, date='20260121', beneficiary='NEXO REPRESENTACOES EPP')"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L297",
-          "detail": "truncated_fixed_width(len=90, date='20260121', beneficiary='PINHEIRO & BARBOSA COMUNICACAO ME')"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L318",
-          "detail": "truncated_fixed_width(len=90, date='20260121', beneficiary='PRUMO ASSESSORIA LTDA')"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2001.txt",
-          "location": "L667",
-          "detail": "truncated_fixed_width(len=69, date='20260123', beneficiary='CERRADO SERVICOS LTDA')"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2509.txt",
-          "location": "L63",
-          "detail": "truncated_fixed_width(len=85, date='20260925', beneficiary='NEXO COMUNICACAO LTDA')"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2509.txt",
-          "location": "L166",
-          "detail": "truncated_fixed_width(len=64, date='20260926', beneficiary='PRUMO MANUTENCAO LTDA')"
-        },
-        {
-          "format": "txt",
-          "source_file": "CNAB_2509.txt",
-          "location": "L333",
-          "detail": "truncated_fixed_width(len=89, date='20260928', beneficiary='SERTAO COMUNICACAO LTDA')"
         }
       ]
     },
@@ -987,6 +766,208 @@
           "quality_flags": [
             "encoding_latin1",
             "invalid_cnpj"
+          ]
+        }
+      ],
+      "missing_protocol": [
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****2747",
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****1021",
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****7156",
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0207.txt",
+          "masked_account": "****7156",
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "****8898",
+          "quality_flags": [
+            "encoding_latin1",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_0806.txt",
+          "masked_account": "[BOLETO OMITIDO]",
+          "quality_flags": [
+            "encoding_latin1",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "invalid_cnpj",
+            "missing_cost_center"
           ]
         }
       ],
@@ -2350,6 +2331,19 @@
           ]
         },
         {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
           "protocol": "PAG-2026-104117",
           "format": "excel",
           "source_file": "Controle de pagamentos v18.xlsx",
@@ -2503,16 +2497,6 @@
           "quality_flags": [
             "invalid_date",
             "invalid_cnpj",
-            "missing_cost_center"
-          ]
-        },
-        {
-          "protocol": "PAG-2026-072540",
-          "format": "xml",
-          "source_file": "pagamentos_mai_50.xml",
-          "masked_account": "[BOLETO OMITIDO]",
-          "quality_flags": [
-            "invalid_date",
             "missing_cost_center"
           ]
         }
@@ -2696,6 +2680,531 @@
           "masked_account": "****5334",
           "quality_flags": [
             "encoding_latin1"
+          ]
+        }
+      ],
+      "truncated_fixed_width": [
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "extrato_202605_22.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "extrato_202605_22.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "missing_protocol"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "extrato_202605_22.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "pagamentos_015.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        }
+      ],
+      "truncated_beneficiary": [
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_1410.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2001.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "CNAB_2509.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "extrato_202605_22.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "extrato_202605_22.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "pagamentos_015.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "pagamentos_046.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_25.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_25.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_25.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_25.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_25.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_25.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_38.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_38.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        },
+        {
+          "protocol": null,
+          "format": "txt",
+          "source_file": "saida_banco_38.txt",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_fixed_width",
+            "truncated_beneficiary",
+            "missing_protocol",
+            "cost_center_inferred"
+          ]
+        }
+      ],
+      "truncated_xml_block": [
+        {
+          "protocol": "PAG-2026-063465",
+          "format": "xml",
+          "source_file": "remessa_0705_1105.xml",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_xml_block",
+            "invalid_date",
+            "invalid_amount",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-080352",
+          "format": "xml",
+          "source_file": "remessa_1206_1606.xml",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_xml_block"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-041597",
+          "format": "xml",
+          "source_file": "remessa_2403_2703.xml",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_xml_block",
+            "invalid_date",
+            "invalid_amount",
+            "invalid_cnpj",
+            "missing_cost_center"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-081542",
+          "format": "xml",
+          "source_file": "retorno_0056.xml",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_xml_block"
+          ]
+        },
+        {
+          "protocol": "PAG-2026-081832",
+          "format": "xml",
+          "source_file": "retorno_0056.xml",
+          "masked_account": null,
+          "quality_flags": [
+            "truncated_xml_block"
           ]
         }
       ]

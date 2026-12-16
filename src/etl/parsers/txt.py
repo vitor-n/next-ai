@@ -13,6 +13,7 @@ from src.etl.parsers.base import (
 )
 
 _FIXED_WIDTH_LEN = 103
+_FIXED_WIDTH_MIN_RECOVERABLE_LEN = 35
 _GLUED_PROTO_DATE_RE = re.compile(r"^(PAG-?\d{4}-?\d{6})(.+)$", re.IGNORECASE)
 _GLUED_DATE_AMOUNT_RE = re.compile(
     r"^(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{2,4}|\d{1,2}-[a-zA-ZçÇ]{3}-\d{4}|\d{8})"
@@ -239,7 +240,10 @@ class TxtParserStrategy(ParserStrategy):
                     "total_row", source_file=source_file, location=loc, detail=stripped
                 )
                 continue
-            if len(line) != _FIXED_WIDTH_LEN:
+            if (
+                len(line) < _FIXED_WIDTH_MIN_RECOVERABLE_LEN
+                or len(line) > _FIXED_WIDTH_LEN
+            ):
                 detail = (
                     f"truncated_fixed_width(len={len(line)}, "
                     f"date={line[:8]!r}, beneficiary={line[35:75].strip()!r})"
@@ -251,17 +255,22 @@ class TxtParserStrategy(ParserStrategy):
                     detail=detail,
                 )
                 continue
+            row_flags = list(extra_flags)
+            if len(line) < _FIXED_WIDTH_LEN:
+                row_flags.append("truncated_fixed_width")
+                if len(line) < 75:
+                    row_flags.append("truncated_beneficiary")
             raw = {
                 "payment_date": line[0:8],
                 "amount": line[8:21],
                 "amount_in_cents": True,
                 "cnpj": line[21:35],
                 "beneficiary_name": line[35:75],
-                "cost_center": line[75:85],
-                "protocol": line[85:99],
-                "version": line[102:103],
+                "cost_center": line[75:85] if len(line) >= 85 else None,
+                "protocol": line[85:99] if len(line) >= 99 else None,
+                "version": line[102:103] if len(line) >= _FIXED_WIDTH_LEN else "1",
                 "account": None,
                 "source_file": source_file,
-                "extra_flags": extra_flags,
+                "extra_flags": row_flags,
             }
             result.emit_raw(raw, catalog=catalog, location=loc)
