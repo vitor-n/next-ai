@@ -11,7 +11,7 @@ class PaymentReceipt(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    protocol: str
+    protocol: str | None = None
     payment_date: date | None = None
     amount: Decimal | None = None
     cnpj: str | None = None

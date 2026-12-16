@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from src.etl.adapters import CostCenterCatalog
+from src.etl.normalizer import normalize_protocol
 from src.etl.parsers.base import (
     FormatName,
     ParseResult,
@@ -21,6 +22,73 @@ _XML_BLOCK_RE = re.compile(
     re.DOTALL,
 )
 _XML_OPEN_RECORD_RE = re.compile(r"<(?:Registro|pagamento)\b")
+_V2_PROTO_RE = re.compile(r'\bprotocolo="([^"]+)"')
+_V2_DATE_RE = re.compile(r'\bdata="([^"]+)"')
+_V2_AMOUNT_RE = re.compile(r'\bvlr="([^"]+)"')
+_V2_VIA_RE = re.compile(r'\bvia="([^"]+)"')
+_V2_CNPJ_RE = re.compile(r'<Fav\b[^>]*\bcnpj="([^"]+)"')
+_V2_FAV_RE = re.compile(r"<Fav\b[^>]*>([^<]+)")
+_V2_CC_RE = re.compile(r"<CC>([^<]+)</CC>")
+
+_V1_PROTO_RE = re.compile(r"<protocolo>([^<]+)")
+_V1_DATE_RE = re.compile(r"<dataPagamento>([^<]+)</dataPagamento>")
+_V1_AMOUNT_RE = re.compile(r"<valor\b[^>]*>([^<]+)")
+_V1_NOME_RE = re.compile(r"<nome>([^<]+)</nome>")
+_V1_CNPJ_RE = re.compile(r"<cnpj>([^<]+)</cnpj>")
+_V1_CC_RE = re.compile(r"<centroCusto>([^<]+)</centroCusto>")
+
+
+def _first_group(pattern: re.Pattern[str], text: str) -> str | None:
+    """Retorna o primeiro grupo capturado pela regex ou None."""
+    match = pattern.search(text)
+    return match.group(1).strip() if match else None
+
+
+def _recover_truncated_xml_fragment(
+    fragment: str,
+    source_file: str,
+    extra_flags: Sequence[str],
+) -> dict[str, Any] | None:
+    """Extrai campos íntegros de fragmentos XML truncados por regex."""
+    stripped = fragment.lstrip()
+    if stripped.startswith("<Registro"):
+        protocol = normalize_protocol(_first_group(_V2_PROTO_RE, stripped))
+        payment_date = _first_group(_V2_DATE_RE, stripped)
+        amount = _first_group(_V2_AMOUNT_RE, stripped)
+        cnpj = _first_group(_V2_CNPJ_RE, stripped)
+        beneficiary = _first_group(_V2_FAV_RE, stripped)
+        cost_center = _first_group(_V2_CC_RE, stripped)
+        version = _first_group(_V2_VIA_RE, stripped) or "1"
+    elif stripped.startswith("<pagamento"):
+        protocol = normalize_protocol(_first_group(_V1_PROTO_RE, stripped))
+        payment_date = _first_group(_V1_DATE_RE, stripped)
+        amount = _first_group(_V1_AMOUNT_RE, stripped)
+        cnpj = _first_group(_V1_CNPJ_RE, stripped)
+        beneficiary = _first_group(_V1_NOME_RE, stripped)
+        cost_center = _first_group(_V1_CC_RE, stripped)
+        version = 2 if "<segundaVia" in stripped else 1
+    else:
+        return None
+
+    has_identity = protocol is not None or (
+        payment_date is not None and amount is not None and cnpj is not None
+    )
+    if not has_identity:
+        return None
+
+    return {
+        "protocol": protocol,
+        "payment_date": payment_date,
+        "amount": amount,
+        "beneficiary_name": beneficiary,
+        "cnpj": cnpj,
+        "cost_center": cost_center,
+        "account": None,
+        "is_boleto": False,
+        "version": version,
+        "source_file": source_file,
+        "extra_flags": [*extra_flags, "truncated_xml_block"],
+    }
 
 
 def _sanitize_xml_text(text: str) -> str:
@@ -177,23 +245,26 @@ class XmlParserStrategy(ParserStrategy):
         cursor = 0
         for idx, match in enumerate(matches, 1):
             gap = sanitized[cursor : match.start()]
-            for frag in _XML_OPEN_RECORD_RE.finditer(gap):
-                result.add_discard(
-                    "malformed_row",
-                    source_file=source_file,
-                    location=f"gap_before_block_{idx}",
-                    detail=gap[frag.start() :],
-                )
+            self._handle_corrupted_fragments(
+                gap,
+                source_file=source_file,
+                location=f"gap_before_block_{idx}",
+                extra_flags=extra_flags,
+                catalog=catalog,
+                result=result,
+            )
             cursor = match.end()
             block_str = match.group(0)
             try:
                 element = ET.fromstring(block_str)
             except ET.ParseError:
-                result.add_discard(
-                    "malformed_row",
+                self._handle_corrupted_fragments(
+                    block_str,
                     source_file=source_file,
                     location=f"block_{idx}",
-                    detail=block_str,
+                    extra_flags=extra_flags,
+                    catalog=catalog,
+                    result=result,
                 )
                 continue
             self._emit_element(
@@ -201,10 +272,39 @@ class XmlParserStrategy(ParserStrategy):
             )
 
         tail = sanitized[cursor:]
-        for frag in _XML_OPEN_RECORD_RE.finditer(tail):
-            result.add_discard(
-                "malformed_row",
-                source_file=source_file,
-                location="eof_truncated",
-                detail=tail[frag.start() :],
+        self._handle_corrupted_fragments(
+            tail,
+            source_file=source_file,
+            location="eof_truncated",
+            extra_flags=extra_flags,
+            catalog=catalog,
+            result=result,
+        )
+
+    @staticmethod
+    def _handle_corrupted_fragments(
+        text: str,
+        *,
+        source_file: str,
+        location: str,
+        extra_flags: Sequence[str],
+        catalog: CostCenterCatalog | None,
+        result: ParseResult,
+    ) -> None:
+        """Tenta recuperar campos úteis de fragmentos XML truncados."""
+        starts = [m.start() for m in _XML_OPEN_RECORD_RE.finditer(text)]
+        for i, start in enumerate(starts):
+            end = starts[i + 1] if i + 1 < len(starts) else len(text)
+            fragment = text[start:end]
+            recovered = _recover_truncated_xml_fragment(
+                fragment, source_file, extra_flags
             )
+            if recovered is not None:
+                result.emit_raw(recovered, catalog=catalog, location=location)
+            else:
+                result.add_discard(
+                    "malformed_row",
+                    source_file=source_file,
+                    location=location,
+                    detail=fragment,
+                )
