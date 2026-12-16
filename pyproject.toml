@@ -8,6 +8,7 @@ dependencies = [
     "google-genai>=3.10.0",
     "polars>=2.2.0",
     "pydantic>=2.14.4",
+    "rapidfuzz>=3.14.7",
 ]
 
 [dependency-groups]
