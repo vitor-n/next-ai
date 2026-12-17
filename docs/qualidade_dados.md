@@ -26,7 +26,7 @@ Origem: `docs/anomalias_log.json` e contagem direta nas tabelas de `data/process
 Contagens de flags abaixo referem-se aos registros gravados em `receipts` (`written_flags_by_reason` em `docs/anomalias_log.json`).
 
 ### 3.1 Descartes estruturais e deduplicação (Fase 1)
-- **Linhas vazias (`163`), linhas de totalização (`48`) e XML malformado (`1`):** descartados nos parsers (`src/etl/parsers/`) porque não representam pagamentos; o descarte é isolado por registro sem interromper o arquivo.
+- **Linhas vazias (`163`), linhas de totalização (`48`) e XML malformado (`1`, fragmento truncado no EOF de `pagamentos_jul_71.xml`: `<Registro protocolo="PAG-`):** descartados nos parsers (`src/etl/parsers/`) porque não representam pagamentos; o descarte é isolado por registro sem interromper o arquivo.
 - **Duplicatas / 2ª via por protocolo (`1.841`):** resolvidas em `_deduplicate_frame` (`src/etl/pipeline.py`), priorizando maior `version` (`500` casos) e desempatando por completude de campos e nome do arquivo (`1.341`), evitando falsa ambiguidade na busca.
 
 ### 3.2 Normalizações tratadas no ETL e na busca
