@@ -57,7 +57,7 @@ flowchart LR
 
 ```text
 data/raw/
-├── centros_de_custo.xlsx   # + cadastros oficiais (solicitantes e fornecedores)
+├── centros_de_custo.xlsx   # abas de centros de custo, fornecedores e solicitantes
 ├── comprovantes/           # arquivos TXT, XML e Excel
 ├── pedidos/                # pedidos.csv, slack_export.json e emails/
 └── treino/                 # respostas_treino.csv

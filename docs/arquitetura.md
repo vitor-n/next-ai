@@ -280,15 +280,13 @@ A Regra 4 (mascaramento bancário e omissão de boleto) é aplicada no ETL, chec
 
 ## 7. Evolução para produção
 
-No case, a execução permaneceu local por **parcimônia** e reprodutibilidade: custo zero de nuvem (SQLite, Polars e camada gratuita do GCP) e foco total na corretude das regras e da qualidade de dados. Em produção, a arquitetura manteria o mesmo núcleo determinístico *fail-closed*, evoluindo apenas a infraestrutura:
+No case, a execução permaneceu local por parcimônia e reprodutibilidade: custo zero de nuvem (SQLite, Polars e camada gratuita do GCP) e foco na corretude das regras e da qualidade de dados. Em produção, a arquitetura manteria o mesmo núcleo determinístico *fail-closed*, evoluindo a infraestrutura de forma gradual:
 
-| Camada | No case (local) | Em produção (AWS) | Motivo |
+| Camada | No case (local) | Em produção (visão alvo) | Motivo |
 | :--- | :--- | :--- | :--- |
-| **Canais e filas** | Arquivos estáticos (CSV, JSON, `.eml`) | Webhooks Slack + SES/SNS → **Amazon SQS** (com *DLQ*) | Atendimento em tempo real, absorção de picos e reprocessamento seguro |
-| **Execução** | Scripts Python locais | Workers assíncronos (ECS/Fargate ou Lambda) | Escala horizontal e isolamento de falhas entre fases |
-| **Banco e busca** | SQLite (`olx.db`) + busca em memória | **Amazon RDS (PostgreSQL)** com `pg_trgm` + *aliases* em `suppliers` | Escrita concorrente multiusuário e busca parcial escalável |
-| **Comprovantes** | Pasta local `data/raw/` | **Amazon S3** com criptografia KMS e links pré-assinados | Controle de acesso auditável sem trafegar anexos brutos |
-| **LLM (Fase 3)** | Vertex AI (`gemini-3.5-flash-lite`) | **Amazon Bedrock** em rede privada (IAM/VPC, sem retenção) | Conformidade LGPD corporativa e faturamento unificado |
-| **Operação e *HITL*** | Logs locais e CSV | Painel para fila do financeiro (`escalar`/`edge_case`), alertas e *golden set* cego | Revisão humana assistida e monitoramento contínuo de regressão |
+| **Canais e execução** | Arquivos estáticos e scripts locais | Conectores em tempo real (Slack/e-mail) via fila de mensagens e workers assíncronos | Absorve picos, isola falhas e garante reprocessamento sem perda |
+| **Banco e busca** | SQLite (`olx.db`) + busca em memória | Banco relacional gerenciado + tabela de *aliases*/nomes fantasia em `suppliers` | Escrita concorrente multiusuário e maior recall em nomes parciais |
+| **LLM** | Vertex AI (`gemini-3.5-flash-lite`) | **Amazon Bedrock** (em ambiente corporativo como **SageMaker Unified Studio**) | Governança de acesso, conformidade LGPD e faturamento unificado |
+| **Auditoria e *HITL*** | Logs locais e CSV | Fila operacional do financeiro (`escalar`/`edge_case`), consultas analíticas (ex.: **Amazon Athena**) e *golden set* cego | Rastreabilidade histórica, monitoramento de deriva e validação contínua |
 
 Um LLM também poderia atuar como apoio apenas em casos ambíguos dentro do conjunto já autorizado — sempre com veto determinístico de permissão e privacidade, e somente após ablação medida sobre amostras rotuladas de produção.

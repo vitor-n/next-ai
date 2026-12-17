@@ -4,7 +4,7 @@ Detalhes de arquitetura e uso de IA estão em [arquitetura.md](arquitetura.md) e
 
 ## 1. Resumo
 
-O desembolso de API foi **R$ 0,00** (camada gratuita, ~R$ 50 em créditos com testes); a preço de tabela, as 8.000 chamadas finais somam **US$ 7,23** (**R$ 41,73**, PTAX 16/12/2026: R$ 5,7691) — **US$ 0,000904/pedido** (US$ 0,90/mil), latência média **1.502 ms/request**. Cenários de 1.000 a 100.000 pedidos/mês projetam US$ 0,90 a US$ 90,41/mês no padrão (metade em Flex/Batch).
+O desembolso com API durante o case foi R$ 0,00 (camada gratuita, ~R$ 50 em créditos com testes); a preço de tabela, as 8.000 chamadas finais somam **US$ 7,23** (**R$ 41,73**, PTAX 16/12/2026: R$ 5,7691) — **US$ 0,000904/pedido** (US$ 0,90/mil), latência média **1.502 ms/request**. Cenários de 500 a 100.000 pedidos/mês projetam US$ 0,45 a US$ 90,41/mês no padrão (metade em Flex/Batch).
 
 ## 2. Custo do exercício
 
