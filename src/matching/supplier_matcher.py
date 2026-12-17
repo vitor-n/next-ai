@@ -14,6 +14,16 @@ from src.matching.normalizer import (
 )
 from src.matching.schema import MatchingConfig
 
+_LEGAL_SUFFIX_RE = re.compile(
+    r"(?:\s+(?:ltda\.?|me|epp|s\.?a\.?|eireli|s/s|s\.?s\.?))+$",
+    re.IGNORECASE,
+)
+
+
+def _strip_legal_suffix(normalized_name: str) -> str:
+    """Remove sufixos societários comuns no fim da razão social normalizada."""
+    return _LEGAL_SUFFIX_RE.sub("", normalized_name).strip()
+
 
 class SupplierMatcher:
     """Identifica pedidos de folha ou recupera `beneficiary_norm` por similaridade."""
@@ -31,6 +41,11 @@ class SupplierMatcher:
         self._vocab_tokens: list[tuple[str, set[str]]] = [
             (entry, extract_alnum_tokens(entry)) for entry in unique_vocab
         ]
+        self._by_stripped_root: dict[str, list[str]] = {}
+        for entry in unique_vocab:
+            root = _strip_legal_suffix(entry)
+            if root:
+                self._by_stripped_root.setdefault(root, []).append(entry)
 
         normalized_keywords = [
             kw
@@ -81,6 +96,12 @@ class SupplierMatcher:
         matched: dict[str, float] = {}
         if normalized_query in self._vocab_set:
             matched[normalized_query] = 100.0
+
+        stripped_query = _strip_legal_suffix(normalized_query)
+        if stripped_query and len(stripped_query) >= 4:
+            for entry in self._by_stripped_root.get(stripped_query, ()):
+                if entry != normalized_query:
+                    matched[entry] = max(matched.get(entry, 0.0), 95.0)
 
         fuzzy_hits = process.extract(
             normalized_query,

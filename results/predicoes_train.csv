@@ -93,7 +93,7 @@ PED-2011,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na 
 Encaminhei sua solicitação ao time financeiro, que retornará em breve."
 PED-2019,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
 Encaminhei sua solicitação ao time financeiro, que retornará em breve."
-PED-2146,pedir_informacao,PAG-2026-106740 | PAG-2026-110750 | PAG-2026-110751 | PAG-2026-114872 | PAG-2026-116205 | PAG-2026-117477,"",Regra 3: 6 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+PED-2146,pedir_informacao,PAG-2026-106070 | PAG-2026-106740 | PAG-2026-110750 | PAG-2026-110751 | PAG-2026-114872 | PAG-2026-116205 | ...,"",Regra 3: 7 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
 Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
 PED-2169,enviar,PAG-2026-068745,tesouraria_2005_2705.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-02.,"Olá! Segue o comprovante do pagamento para MOURA & PINHEIRO TECNOLOGIA S.A., realizado em 21/05/2026, no valor de R$ 1.664,53.
 Qualquer dúvida, fico à disposição."
