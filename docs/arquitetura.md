@@ -6,7 +6,7 @@ Este documento registra escolhas técnicas, alternativas descartadas e revisão 
 
 O LLM atua apenas na leitura de texto livre; busca, permissão, decisão e privacidade são código determinístico. Essa escolha combina **parcimônia** e controle de risco: o roteamento segue um conjunto fixo e bem delimitado de regras em fluxo linear, dispensando *tool calling* dinâmico (que só adicionaria custo, latência e não determinismo sem ganho funcional). Assim, cada decisão gera uma trava **explicável e auditável** (`rule_applied`, `decision_line`, `reason_code`, `evidence_json`) que impede o pior erro do case — enviar comprovante sem permissão.
 
-O contrato Pydantic da Fase 3 (`ExtractedEntities`, em `src/extraction/models.py`) restringe o LLM a **7 campos**: `beneficiary_names`, `amount_cents`, `is_amount_approximate`, `exact_date`, `date_range_start`, `date_range_end` e `is_out_of_scope`.
+O contrato Pydantic da Fase 3 (`ExtractedEntities`, em `src/extraction/models.py`) restringe o LLM a **7 campos**: `beneficiary_names`, `amount_cents`, `is_amount_approximate`, `exact_date`, `date_range_start`, `date_range_end` e `is_out_of_scope`. Na base sintética atual, regex de valor/data combinada a *dictionary matching* em `suppliers` ou um NER leve resolveria parte das extrações; o LLM foi adotado na Fase 3 para absorver typos, datas relativas (ex.: `"ontem"`) e variações de pedidos humanos reais em produção — mantendo um pré-filtro determinístico/NER leve como otimização natural em escala ([custos_producao.md](custos_producao.md)).
 
 ```mermaid
 flowchart LR
