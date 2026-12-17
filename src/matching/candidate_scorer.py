@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -27,6 +28,46 @@ class _ScoredRow:
     beneficiary_score: float
     amount_score: float
     date_score: float
+
+
+_BR_SHORT_DATE_RE = re.compile(r"\b(\d{2})/(\d{2})(?:/(\d{4}))?\b")
+_MIL_AMOUNT_RE = re.compile(
+    r"(?:r\$\s*)?(\d+(?:[.,]\d+)?)\s*mil\b",
+    re.IGNORECASE,
+)
+
+
+def _reconcile_br_exact_date(exact_date: str | None, body: str) -> str | None:
+    """Corrige inversão americana `MM/DD` quando o texto PT-BR traz `DD/MM`."""
+    if not exact_date:
+        return exact_date
+    for d_str, m_str, y_str in _BR_SHORT_DATE_RE.findall(body):
+        dd, mm = int(d_str), int(m_str)
+        yy = int(y_str) if y_str else 2026
+        if 1 <= dd <= 12 and 1 <= mm <= 12 and dd != mm:
+            us_iso = f"{yy:04d}-{dd:02d}-{mm:02d}"
+            br_iso = f"{yy:04d}-{mm:02d}-{dd:02d}"
+            if exact_date == us_iso:
+                return br_iso
+    return exact_date
+
+
+def _reconcile_mil_amount_cents(
+    amount_cents: int | None,
+    body: str,
+) -> int | None:
+    """Corrige erro de escala 1000x em valores aproximados no formato `'0,1 mil'`."""
+    if amount_cents is None or amount_cents <= 0:
+        return amount_cents
+    for raw_num in _MIL_AMOUNT_RE.findall(body):
+        try:
+            numeric = float(raw_num.replace(",", "."))
+        except ValueError:
+            continue
+        expected_cents = round(numeric * 100_000)
+        if expected_cents > 0 and abs(expected_cents - amount_cents * 1000) <= 1:
+            return expected_cents
+    return amount_cents
 
 
 def _parse_iso_date(raw: str | None) -> date | None:
@@ -348,17 +389,20 @@ class CandidateScorer:
                         initial_pool.append((rec, score))
             max_benef_score = max(matched_scores.values(), default=0.0)
 
+        reconciled_date = _reconcile_br_exact_date(extracted.exact_date, body)
+        reconciled_amount = _reconcile_mil_amount_cents(extracted.amount_cents, body)
+
         amount_pool, amount_mode = self._filter_by_amount(
             initial_pool,
-            amount_cents=extracted.amount_cents,
+            amount_cents=reconciled_amount,
             is_approximate=extracted.is_amount_approximate,
         )
         date_pool, date_mode = self._filter_by_date(
             amount_pool,
-            exact_date=extracted.exact_date,
+            exact_date=reconciled_date,
             date_range_start=extracted.date_range_start,
             date_range_end=extracted.date_range_end,
-            has_amount=extracted.amount_cents is not None,
+            has_amount=reconciled_amount is not None,
             max_beneficiary_score=max_benef_score,
         )
 

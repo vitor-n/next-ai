@@ -595,3 +595,94 @@ def test_matching_pipeline_idempotent_persistence_and_diagnostics(
         ]
     )
     assert exit_code == 0
+
+
+def test_reconcile_br_date_mil_scale_and_legal_suffix() -> None:
+    """Valida correção determinística de DD/MM, escala '0,1 mil' e sufixo societário."""
+    receipts = [
+        ReceiptRow(
+            id=1,
+            protocol="PAG-2026-002084",
+            payment_date="2026-01-06",
+            amount_cents=475112,
+            beneficiary_name="Barbosa & Moura Engenharia Ltda",
+            beneficiary_norm="barbosa & moura engenharia ltda",
+            cost_center="CC-FIN-05",
+            version=1,
+            source_file="lote_01.txt",
+        ),
+        ReceiptRow(
+            id=2,
+            protocol="PAG-2026-117646",
+            payment_date="2026-08-31",
+            amount_cents=5872089,
+            beneficiary_name="BENEFÍCIOS VIVA LTDA",
+            beneficiary_norm="beneficios viva ltda",
+            cost_center="CC-RH-01",
+            version=1,
+            source_file="lote_02.txt",
+        ),
+        ReceiptRow(
+            id=3,
+            protocol="PAG-2026-099999",
+            payment_date="2026-09-22",
+            amount_cents=10450,
+            beneficiary_name="Coleta Produções EPP",
+            beneficiary_norm="coleta producoes epp",
+            cost_center="CC-MKT-01",
+            version=1,
+            source_file="lote_03.txt",
+        ),
+    ]
+    vocab = [r.beneficiary_norm for r in receipts if r.beneficiary_norm]
+    matcher = SupplierMatcher(vocab, config=MatchingConfig())
+    scorer = CandidateScorer(
+        receipts=receipts,
+        cost_center_areas={
+            "CC-FIN-05": "Finanças",
+            "CC-RH-01": "RH",
+            "CC-MKT-01": "Marketing",
+        },
+        supplier_matcher=matcher,
+        config=MatchingConfig(),
+    )
+
+    # 1. Inversão DD/MM -> MM/DD: texto traz '06/01', LLM extraiu '2026-06-01'
+    sig1, cands1, cnt1 = scorer.score_request(
+        extracted=ExtractedEntities(
+            beneficiary_names=["Barbosa & Moura Engenharia Ltda"],
+            amount_cents=475112,
+            is_amount_approximate=False,
+            exact_date="2026-06-01",
+        ),
+        body="Podem me enviar o pix para Barbosa & Moura Engenharia Ltda do 06/01?",
+    )
+    assert cnt1 == 1
+    assert cands1[0].protocol == "PAG-2026-002084"
+    assert sig1.date_filter_mode == "exact"
+
+    # 2. Sufixo societário ausente na query ('Benefícios Viva' -> '... ltda')
+    _, cands2, cnt2 = scorer.score_request(
+        extracted=ExtractedEntities(
+            beneficiary_names=["Benefícios Viva"],
+            amount_cents=5872089,
+            is_amount_approximate=False,
+            exact_date="2026-08-31",
+        ),
+        body="Preciso do comprovante para a Benefícios Viva de 31/08.",
+    )
+    assert cnt2 == 1
+    assert cands2[0].protocol == "PAG-2026-117646"
+
+    # 3. Escala '0,1 mil' extraída como 10 centavos -> corrigida para 10000
+    _, cands3, cnt3 = scorer.score_request(
+        extracted=ExtractedEntities(
+            beneficiary_names=["Coleta Produções EPP"],
+            amount_cents=10,
+            is_amount_approximate=True,
+            exact_date="2026-09-22",
+        ),
+        body="Comprovante da Coleta Produções EPP em 2026-09-22? Cerca de R$ 0,1 mil.",
+    )
+    assert cnt3 == 1
+    assert cands3[0].protocol == "PAG-2026-099999"
