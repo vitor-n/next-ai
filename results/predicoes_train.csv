@@ -1,0 +1,401 @@
+id_pedido,acao,protocolo,arquivo,justificativa,resposta_rascunho
+PED-0003,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-0045,enviar,PAG-2026-110726,Controle de pagamentos v19.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-01.,"Olá! Segue o comprovante do pagamento para Vanguarda Treinamentos S.A., realizado em 14/08/2026, no valor de R$ 756,90.
+Qualquer dúvida, fico à disposição."
+PED-0279,enviar,PAG-2026-009387,conciliacao_02.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-07. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Ribeiro & Macedo Tecnologia EPP, realizado em 20/01/2026, no valor de R$ 5.926,66.
+Qualquer dúvida, fico à disposição."
+PED-0444,enviar,PAG-2026-054965,CNAB_2104.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Facilities) do centro de custo CC-FAC-02.,"Olá! Segue o comprovante do pagamento para Maré Consultoria EPP, realizado em 23/04/2026, no valor de R$ 1.889,77.
+Qualquer dúvida, fico à disposição."
+PED-0471,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-0522,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-0590,enviar,PAG-2026-045819,export_banco_031.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-04.,"Olá! Segue o comprovante do pagamento para Rota Representações Ltda, realizado em 04/04/2026, no valor de R$ 7.569,90.
+Qualquer dúvida, fico à disposição."
+PED-0592,pedir_informacao,PAG-2026-028852 | PAG-2026-028853 | PAG-2026-032303 | PAG-2026-032987 | PAG-2026-032988 | PAG-2026-033650 | ...,"",Regra 3: 9 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-0602,enviar,PAG-2026-064712,pagamentos_mai_44.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-05.,"Olá! Segue o comprovante do pagamento para Pampa Engenharia ME, realizado em 13/05/2026, no valor de R$ 8.181,30.
+Qualquer dúvida, fico à disposição."
+PED-0622,pedir_informacao,PAG-2026-060521 | PAG-2026-069334 | PAG-2026-070069,"",Regra 3: 4 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-0641,pedir_informacao,PAG-2026-133407 | PAG-2026-134102 | PAG-2026-139640 | PAG-2026-145135 | PAG-2026-147878,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-0673,enviar,PAG-2026-059966,pagamentos_021.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-06. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Orbital Produções S.A., realizado em 04/05/2026, no valor de R$ 2.207,83.
+Qualquer dúvida, fico à disposição."
+PED-0787,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-0809,enviar,PAG-2026-134686,pagamentos_046.txt,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área Finanças.,"Olá! Segue o comprovante do pagamento para FOLHA DE PAGAMENTO - COLABORADORES, realizado em 05/10/2026, no valor de R$ 1.572.281,03.
+Qualquer dúvida, fico à disposição."
+PED-0882,enviar,PAG-2026-006511,tesouraria_1301_2001.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-04.,"Olá! Segue o comprovante do pagamento para Orbital Manutenção Ltda, realizado em 14/01/2026, no valor de R$ 24.388,43.
+Qualquer dúvida, fico à disposição."
+PED-0925,enviar,PAG-2026-003297,export_banco_003.xml,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-05.,"Olá! Segue o comprovante do pagamento para Tavares & Silva Construções Ltda, realizado em 07/01/2026, no valor de R$ 2.370,38.
+Qualquer dúvida, fico à disposição."
+PED-0989,enviar,PAG-2026-018298,retorno_0013.xml,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-04.,"Olá! Segue o comprovante do pagamento para Topázio Telecom Ltda, realizado em 06/02/2026, no valor de R$ 964,88.
+Qualquer dúvida, fico à disposição."
+PED-1085,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-1100,enviar,PAG-2026-056703,pagamentos_020.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Facilities) do centro de custo CC-FAC-04.,"Olá! Segue o comprovante do pagamento para Tavares & Silva Tecnologia S.A., realizado em 27/04/2026, no valor de R$ 3.635,30.
+Qualquer dúvida, fico à disposição."
+PED-1120,escalar,PAG-2026-063162,remessa_0705_1105.xml,Regra 2: solicitante da área Jurídico; o centro de custo CC-COM-07 pertence à área Comercial; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-1225,escalar,PAG-2026-034374,Pagamentos 03-2026 (cópia).xlsx,Regra 2: solicitante da área Jurídico; o centro de custo CC-FIN-02 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-1263,enviar,PAG-2026-110395,Controle de pagamentos v19.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-01.,"Olá! Segue o comprovante do pagamento para Lacerda & Barbosa Engenharia Ltda, realizado em 14/08/2026, no valor de R$ 1.995,91.
+Qualquer dúvida, fico à disposição."
+PED-1272,enviar,PAG-2026-090505,Controle de pagamentos v16.xlsx,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área RH.,"Olá! Segue o comprovante do pagamento para Folha de pagamento - Colaboradores, realizado em 05/07/2026, no valor de R$ 1.292.830,71.
+Qualquer dúvida, fico à disposição."
+PED-1277,enviar,PAG-2026-047347,relatorio_tesouraria_8.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-08.,"Olá! Segue o comprovante do pagamento para Estrela Telecom Ltda, realizado em 08/04/2026, no valor de R$ 15.562,02.
+Qualquer dúvida, fico à disposição."
+PED-1305,enviar,PAG-2026-098684,CNAB_2007.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-04.,"Olá! Segue o comprovante do pagamento para Alvorada Tecnologia Ltda, realizado em 22/07/2026, no valor de R$ 10.786,64.
+Qualquer dúvida, fico à disposição."
+PED-1369,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-1402,enviar,PAG-2026-063663,Pagamentos_mai_11.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-01.,"Olá! Segue o comprovante do pagamento para Alvorada Construções ME, realizado em 12/05/2026, no valor de R$ 3.820,18.
+Qualquer dúvida, fico à disposição."
+PED-1484,enviar,PAG-2026-063571,Pagamentos_mai_11.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-03.,"Olá! Segue o comprovante do pagamento para Souza & Lacerda Tecnologia S.A., realizado em 11/05/2026, no valor de R$ 2.223,16.
+Qualquer dúvida, fico à disposição."
+PED-1509,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-1530,enviar,PAG-2026-104015,pagamentos_036.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-02.,"Olá! Segue o comprovante do pagamento para Carvalho & Pinheiro Logística EPP, realizado em 01/08/2026, no valor de R$ 1.316,58.
+Qualquer dúvida, fico à disposição."
+PED-1585,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-1651,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-1684,pedir_informacao,PAG-2026-094857 | PAG-2026-097654 | PAG-2026-100980 | PAG-2026-101644 | PAG-2026-101645,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-1691,escalar,PAG-2026-141469,Pagamentos_out_24.xlsx,Regra 2: solicitante da área Tech; o centro de custo CC-FAC-05 pertence à área Facilities; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-1710,enviar,PAG-2026-055093,CNAB_2104.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-01.,"Olá! Segue o comprovante do pagamento para Praça Logística S.A., realizado em 23/04/2026, no valor de R$ 612,43.
+Qualquer dúvida, fico à disposição."
+PED-1716,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-1789,enviar,PAG-2026-133756,pagamentos_046.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-06.,"Olá! Segue o comprovante do pagamento para BRISA REPRESENTACOES ME, realizado em 02/10/2026, no valor de R$ 25.125,66.
+Qualquer dúvida, fico à disposição."
+PED-1858,enviar,PAG-2026-006663,conciliacao_02.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-02.,"Olá! Segue o comprovante do pagamento para Savana Soluções S.A., realizado em 14/01/2026, no valor de R$ 1.412,09.
+Qualquer dúvida, fico à disposição."
+PED-1872,pedir_informacao,PAG-2026-075694 | PAG-2026-083311 | PAG-2026-084077 | PAG-2026-086100 | PAG-2026-087500,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-1883,enviar,PAG-2026-083095,Pagamentos 06-2026 (cópia)_2.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-01.,"Olá! Segue o comprovante do pagamento para Cerrado Manutenção ME, realizado em 19/06/2026, no valor de R$ 6.421,10.
+Qualquer dúvida, fico à disposição."
+PED-1906,enviar,PAG-2026-116122,saida_banco_40.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-04.,"Olá! Segue o comprovante do pagamento para SILVA & FONTES COMUNICACAO EPP, realizado em 26/08/2026, no valor de R$ 1.794,97.
+Qualquer dúvida, fico à disposição."
+PED-1912,enviar,PAG-2026-058594,pagamentos_020.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-04.,"Olá! Segue o comprovante do pagamento para Ribeiro & Moura Soluções EPP, realizado em 30/04/2026, no valor de R$ 3.791,10.
+Qualquer dúvida, fico à disposição."
+PED-1928,enviar,PAG-2026-114845,remessa_2108_2508.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-05.,"Olá! Segue o comprovante do pagamento para Vanguarda Tecnologia Ltda, realizado em 24/08/2026, no valor de R$ 875,88.
+Qualquer dúvida, fico à disposição."
+PED-1961,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-2006,escalar,PAG-2026-134686,pagamentos_046.txt,Regra 1: comprovante de folha (CC-RH-02) restrito a RH e Finanças; solicitante é da área Marketing; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-2011,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-2019,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-2146,pedir_informacao,PAG-2026-106740 | PAG-2026-110750 | PAG-2026-110751 | PAG-2026-114872 | PAG-2026-116205 | PAG-2026-117477,"",Regra 3: 6 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-2169,enviar,PAG-2026-068745,tesouraria_2005_2705.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-02.,"Olá! Segue o comprovante do pagamento para MOURA & PINHEIRO TECNOLOGIA S.A., realizado em 21/05/2026, no valor de R$ 1.664,53.
+Qualquer dúvida, fico à disposição."
+PED-2172,pedir_informacao,PAG-2026-106039 | PAG-2026-106040 | PAG-2026-108796 | PAG-2026-117453 | PAG-2026-117454,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-2211,enviar,PAG-2026-121924,Pagamentos 09-2026 (cópia).xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-04.,"Olá! Segue o comprovante do pagamento para Mirante Gráfica S.A., realizado em 08/09/2026, no valor de R$ 18.500,68.
+Qualquer dúvida, fico à disposição."
+PED-2224,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-2286,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-2341,escalar,PAG-2026-062568,remessa_0705_1105.xml,Regra 2: solicitante da área RH; o centro de custo CC-FIN-05 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-2462,enviar,PAG-2026-142255,remessa_1610_2010.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-03.,"Olá! Segue o comprovante do pagamento para Mirante Gráfica ME, realizado em 20/10/2026, no valor de R$ 6.713,95.
+Qualquer dúvida, fico à disposição."
+PED-2555,pedir_informacao,PAG-2026-029414 | PAG-2026-043125,"",Regra 3: 2 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-2625,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-2761,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-2804,escalar,PAG-2026-038312,conciliacao_07.xlsx,Regra 2: solicitante da área Marketing; o centro de custo CC-RH-03 pertence à área RH; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-2849,enviar,PAG-2026-055482,retorno_0038.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-06.,"Olá! Segue o comprovante do pagamento para Costa & Araújo Suprimentos ME, realizado em 24/04/2026, no valor de R$ 6.748,44.
+Qualquer dúvida, fico à disposição."
+PED-2976,pedir_informacao,PAG-2026-031235 | PAG-2026-033339 | PAG-2026-035311 | PAG-2026-043591,"",Regra 3: 4 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-2993,enviar,PAG-2026-117760,Pagamentos_ago_20.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-05.,"Olá! Segue o comprovante do pagamento para Compasso Materiais ME, realizado em 31/08/2026, no valor de R$ 1.717,81.
+Qualquer dúvida, fico à disposição."
+PED-3003,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-3231,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-3244,enviar,PAG-2026-035694,remessa_1603_1803.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-03. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Eixo Consultoria S.A., realizado em 16/03/2026, no valor de R$ 2.970,02.
+Qualquer dúvida, fico à disposição."
+PED-3306,pedir_informacao,PAG-2026-135266 | PAG-2026-139988 | PAG-2026-141394 | PAG-2026-142756 | PAG-2026-144866,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-3328,enviar,PAG-2026-105942,Controle de pagamentos v18.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-07.,"Olá! Segue o comprovante do pagamento para Serra Materiais Ltda, realizado em 05/08/2026, no valor de R$ 8.405,36.
+Qualquer dúvida, fico à disposição."
+PED-3361,escalar,PAG-2026-048960,Pagamentos 04-2026 (cópia).xlsx,Regra 2: solicitante da área Jurídico; o centro de custo CC-FIN-02 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-3366,pedir_informacao,PAG-2026-029319 | PAG-2026-041587 | PAG-2026-042342,"",Regra 3: 3 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-3368,enviar,PAG-2026-052124,pagamentos_abr_36.xml,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-01.,"Olá! Segue o comprovante do pagamento para Jacarandá Consultoria Ltda, realizado em 17/04/2026, no valor de R$ 7.251,17.
+Qualquer dúvida, fico à disposição."
+PED-3379,enviar,PAG-2026-007672,tesouraria_1301_2001.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-06.,"Olá! Segue o comprovante do pagamento para Eixo Engenharia S.A., realizado em 16/01/2026, no valor de R$ 1.859,11.
+Qualquer dúvida, fico à disposição."
+PED-3382,pedir_informacao,PAG-2026-120803 | PAG-2026-125610,"",Regra 3: 2 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-3453,escalar,PAG-2026-106019,pagamentos_036.txt,Regra 2: solicitante da área Jurídico; o centro de custo CC-FIN-05 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-3533,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-3731,pedir_informacao,PAG-2026-029779 | PAG-2026-032101 | PAG-2026-035247 | PAG-2026-036658 | PAG-2026-037331 | PAG-2026-038856 | ...,"",Regra 3: 10 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-3762,escalar,PAG-2026-059236,Pagamentos_mai_11.xlsx,Regra 2: solicitante da área Produtos; o centro de custo CC-FIN-01 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-3803,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-3814,enviar,PAG-2026-085842,saida_banco_29.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-07.,"Olá! Segue o comprovante do pagamento para Carvalho & Moura Representações Ltda, realizado em 25/06/2026, no valor de R$ 33.879,28.
+Qualquer dúvida, fico à disposição."
+PED-3871,enviar,PAG-2026-013197,Controle de pagamentos v3.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-08.,"Olá! Segue o comprovante do pagamento para Estrela Telecom Ltda, realizado em 28/01/2026, no valor de R$ 4.550,56.
+Qualquer dúvida, fico à disposição."
+PED-3879,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-3908,enviar,PAG-2026-007623,conciliacao_02.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-03.,"Olá! Segue o comprovante do pagamento para Cometa Suprimentos ME, realizado em 16/01/2026, no valor de R$ 10.373,00.
+Qualquer dúvida, fico à disposição."
+PED-3999,enviar,PAG-2026-081183,Pagamentos 06-2026 (cópia).xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-05.,"Olá! Segue o comprovante do pagamento para Fontes & Carvalho Transportes Ltda, realizado em 16/06/2026, no valor de R$ 8.001,34.
+Qualquer dúvida, fico à disposição."
+PED-4031,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-4065,enviar,PAG-2026-092683,Controle de pagamentos v16.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-03. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Cometa Suprimentos ME, realizado em 09/07/2026, no valor de R$ 4.917,95.
+Qualquer dúvida, fico à disposição."
+PED-4106,enviar,PAG-2026-071997,saida_banco_25.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-05. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para EIXO MATERIAIS EPP, realizado em 28/05/2026, no valor de R$ 3.087,76.
+Qualquer dúvida, fico à disposição."
+PED-4130,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-4171,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-4179,pedir_informacao,PAG-2026-121267 | PAG-2026-122615 | PAG-2026-126671 | PAG-2026-128657,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-4186,enviar,PAG-2026-059526,lote_202605_41.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-08.,"Olá! Segue o comprovante do pagamento para Alvorada Logística Ltda, realizado em 04/05/2026, no valor de R$ 12.629,59.
+Qualquer dúvida, fico à disposição."
+PED-4203,escalar,PAG-2026-105592,Controle de pagamentos v18.xlsx,Regra 2: solicitante da área Produtos; o centro de custo CC-MKT-07 pertence à área Marketing; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-4235,pedir_informacao,PAG-2026-017480 | PAG-2026-025684 | PAG-2026-028352,"",Regra 3: 3 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-4270,enviar,PAG-2026-131539,Pagamentos_set_23.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-08.,"Olá! Segue o comprovante do pagamento para Silva & Costa Representações Ltda, realizado em 28/09/2026, no valor de R$ 1.778,17.
+Qualquer dúvida, fico à disposição."
+PED-4426,enviar,PAG-2026-143097,saida_banco_49.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Facilities) do centro de custo CC-FAC-01. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Pulsar Treinamentos ME, realizado em 21/10/2026, no valor de R$ 6.953,61.
+Qualquer dúvida, fico à disposição."
+PED-4454,enviar,PAG-2026-033427,retorno_0023.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-08.,"Olá! Segue o comprovante do pagamento para Vanguarda Treinamentos Ltda, realizado em 10/03/2026, no valor de R$ 6.262,24.
+Qualquer dúvida, fico à disposição."
+PED-4521,enviar,PAG-2026-143113,saida_banco_49.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-06.,"Olá! Segue o comprovante do pagamento para Raiz Materiais S.A., realizado em 21/10/2026, no valor de R$ 22.977,31.
+Qualquer dúvida, fico à disposição."
+PED-4560,pedir_informacao,PAG-2026-002926 | PAG-2026-009766,"",Regra 3: 2 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-4600,escalar,PAG-2026-044911,tesouraria_0104_0804.txt,Regra 2: solicitante da área Comercial; o centro de custo CC-PRD-01 pertence à área Produtos; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-4622,escalar,PAG-2026-081974,retorno_0056.xml,Regra 2: solicitante da área Jurídico; o centro de custo CC-FIN-04 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-4665,escalar,PAG-2026-033468,extrato_202603_12.txt,Regra 2: solicitante da área Marketing; o centro de custo CC-FAC-04 pertence à área Facilities; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-4770,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-4776,enviar,PAG-2026-132193,Pagamentos_set_23.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-02.,"Olá! Segue o comprovante do pagamento para Souza & Carvalho Suprimentos S.A., realizado em 29/09/2026, no valor de R$ 2.614,46.
+Qualquer dúvida, fico à disposição."
+PED-4779,enviar,PAG-2026-118678,retorno_0081.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-01.,"Olá! Segue o comprovante do pagamento para Pioneira Gráfica Ltda, realizado em 01/09/2026, no valor de R$ 5.408,99.
+Qualquer dúvida, fico à disposição."
+PED-4815,enviar,PAG-2026-105641,Controle de pagamentos v18.xlsx,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área Finanças.,"Olá! Segue o comprovante do pagamento para Folha de pagamento - Colaboradores, realizado em 05/08/2026, no valor de R$ 1.297.055,35.
+Qualquer dúvida, fico à disposição."
+PED-4849,escalar,PAG-2026-091220,Controle de pagamentos v16.xlsx,Regra 2: solicitante da área Jurídico; o centro de custo CC-FIN-05 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-4904,enviar,PAG-2026-048281,Pagamentos 04-2026 (cópia).xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-06.,"Olá! Segue o comprovante do pagamento para Prumo Construções S.A., realizado em 09/04/2026, no valor de R$ 273,16.
+Qualquer dúvida, fico à disposição."
+PED-4923,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-4988,pedir_informacao,PAG-2026-018487 | PAG-2026-021825 | PAG-2026-021935 | PAG-2026-022585 | PAG-2026-022586 | PAG-2026-023959 | ...,"",Regra 3: 9 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-5024,enviar,PAG-2026-010753,CNAB_2001.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-01.,"Olá! Segue o comprovante do pagamento para SAVANA TELECOM ME, realizado em 22/01/2026, no valor de R$ 8.490,66.
+Qualquer dúvida, fico à disposição."
+PED-5032,enviar,PAG-2026-079889,remessa_1206_1606.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-02.,"Olá! Segue o comprovante do pagamento para Pampa Produções Ltda, realizado em 12/06/2026, no valor de R$ 4.901,86.
+Qualquer dúvida, fico à disposição."
+PED-5084,escalar,PAG-2026-120861,saida_banco_41.txt,Regra 1: comprovante de folha (CC-RH-02) restrito a RH e Finanças; solicitante é da área Comercial; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5103,enviar,PAG-2026-117121,saida_banco_40.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-08.,"Olá! Segue o comprovante do pagamento para JACARANDA CONSTRUCOES LTDA, realizado em 28/08/2026, no valor de R$ 46.810,76.
+Qualquer dúvida, fico à disposição."
+PED-5122,escalar,PAG-2026-122333,pagamentos_set_83.xml,Regra 2: solicitante da área Produtos; o centro de custo CC-JUR-04 pertence à área Jurídico; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5125,escalar,PAG-2026-047334,relatorio_tesouraria_8.xlsx,Regra 2: solicitante da área Tech; o centro de custo CC-FAC-06 pertence à área Facilities; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5137,escalar,PAG-2026-017613,tesouraria_3001_0602.txt,Regra 2: solicitante da área Marketing; o centro de custo CC-FIN-01 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5217,enviar,PAG-2026-115320,tesouraria_1908_2608.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Facilities) do centro de custo CC-FAC-05.,"Olá! Segue o comprovante do pagamento para Pinheiro & Nogueira Serviços ME, realizado em 25/08/2026, no valor de R$ 10.441,74.
+Qualquer dúvida, fico à disposição."
+PED-5221,enviar,PAG-2026-029010,extrato_202602_10.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-08.,"Olá! Segue o comprovante do pagamento para Moura & Tavares Suprimentos EPP, realizado em 02/03/2026, no valor de R$ 3.516,38.
+Qualquer dúvida, fico à disposição."
+PED-5227,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-5286,enviar,PAG-2026-144558,saida_banco_49.txt,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-03.,"Olá! Segue o comprovante do pagamento para Tavares & Araújo Gráfica EPP, realizado em 23/10/2026, no valor de R$ 3.421,76.
+Qualquer dúvida, fico à disposição."
+PED-5307,pedir_informacao,PAG-2026-133239 | PAG-2026-133240 | PAG-2026-133241 | PAG-2026-134721 | PAG-2026-134722 | PAG-2026-135400 | ...,"",Regra 3: 20 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-5338,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-5380,escalar,PAG-2026-013825,pagamentos_jan_10.xml,Regra 2: solicitante da área Tech; o centro de custo CC-FIN-06 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5423,enviar,PAG-2026-034360,Pagamentos 03-2026 (cópia).xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-03.,"Olá! Segue o comprovante do pagamento para Ipê Comércio S.A., realizado em 12/03/2026, no valor de R$ 263,69.
+Qualquer dúvida, fico à disposição."
+PED-5431,pedir_informacao,PAG-2026-045378 | PAG-2026-048095 | PAG-2026-049441 | PAG-2026-053538 | PAG-2026-054229 | PAG-2026-054230 | ...,"",Regra 3: 7 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-5459,enviar,PAG-2026-067792,retorno_0046.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-02.,"Olá! Segue o comprovante do pagamento para Brisa Suprimentos Ltda, realizado em 20/05/2026, no valor de R$ 53.139,20.
+Qualquer dúvida, fico à disposição."
+PED-5470,escalar,PAG-2026-125564,export_banco_085.xml,Regra 2: solicitante da área Produtos; o centro de custo CC-FIN-04 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5481,enviar,PAG-2026-100663,CNAB_2007.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-08.,"Olá! Segue o comprovante do pagamento para Brisa Comunicação Ltda, realizado em 26/07/2026, no valor de R$ 2.610,76.
+Qualquer dúvida, fico à disposição."
+PED-5484,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-5543,escalar,PAG-2026-128012,pagamentos_set_87.xml,Regra 2: solicitante da área Produtos; o centro de custo CC-COM-07 pertence à área Comercial; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5597,enviar,PAG-2026-004891,pagamentos_jan_4.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-01.,"Olá! Segue o comprovante do pagamento para Cais Construções S.A., realizado em 12/01/2026, no valor de R$ 1.209,05.
+Qualquer dúvida, fico à disposição."
+PED-5605,enviar,PAG-2026-056564,Controle de pagamentos v10.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-04.,"Olá! Segue o comprovante do pagamento para Praça Consultoria Ltda, realizado em 27/04/2026, no valor de R$ 3.024,69.
+Qualquer dúvida, fico à disposição."
+PED-5607,enviar,PAG-2026-064865,pagamentos_mai_44.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-05.,"Olá! Segue o comprovante do pagamento para Souza & Fontes Tecnologia Ltda, realizado em 13/05/2026, no valor de R$ 6.528,25.
+Qualquer dúvida, fico à disposição."
+PED-5616,enviar,PAG-2026-028606,extrato_202602_10.txt,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-04. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Nexo Representações EPP, realizado em 28/02/2026, no valor de R$ 12.925,54.
+Qualquer dúvida, fico à disposição."
+PED-5617,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-5624,enviar,PAG-2026-079391,CNAB_0806.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-04.,"Olá! Segue o comprovante do pagamento para Souza & Moura Assessoria Ltda, realizado em 11/06/2026, no valor de R$ 34.845,05.
+Qualquer dúvida, fico à disposição."
+PED-5657,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-5666,enviar,PAG-2026-145085,saida_banco_49.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-01.,"Olá! Segue o comprovante do pagamento para Moura & Ribeiro Manutenção S.A., realizado em 26/10/2026, no valor de R$ 24.845,33.
+Qualquer dúvida, fico à disposição."
+PED-5685,enviar,PAG-2026-068709,relatorio_tesouraria_12.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-04.,"Olá! Segue o comprovante do pagamento para Maré Gráfica Ltda, realizado em 21/05/2026, no valor de R$ 1.889,37.
+Qualquer dúvida, fico à disposição."
+PED-5721,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-5763,enviar,PAG-2026-137428,saida_banco_47.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-02.,"Olá! Segue o comprovante do pagamento para Granito Comércio EPP, realizado em 09/10/2026, no valor de R$ 3.508,66.
+Qualquer dúvida, fico à disposição."
+PED-5773,escalar,PAG-2026-093939,Controle de pagamentos v16.xlsx,Regra 2: solicitante da área Facilities; o centro de custo CC-RH-01 pertence à área RH; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-5838,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-5893,enviar,PAG-2026-073253,pagamentos_mai_50.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-06.,"Olá! Segue o comprovante do pagamento para Pioneira Suprimentos Ltda, realizado em 31/05/2026, no valor de R$ 1.094,32.
+Qualquer dúvida, fico à disposição."
+PED-5906,enviar,PAG-2026-146333,lote_202610_99.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Jurídico) do centro de custo CC-JUR-02.,"Olá! Segue o comprovante do pagamento para Esquadro Telecom ME, realizado em 28/10/2026, no valor de R$ 6.063,21.
+Qualquer dúvida, fico à disposição."
+PED-5959,enviar,PAG-2026-145936,extrato_202610_50.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-01.,"Olá! Segue o comprovante do pagamento para Safira Materiais S.A., realizado em 27/10/2026, no valor de R$ 19.502,33.
+Qualquer dúvida, fico à disposição."
+PED-6000,enviar,PAG-2026-134686,pagamentos_046.txt,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área RH.,"Olá! Segue o comprovante do pagamento para FOLHA DE PAGAMENTO - COLABORADORES, realizado em 05/10/2026, no valor de R$ 1.572.281,03.
+Qualquer dúvida, fico à disposição."
+PED-6021,enviar,PAG-2026-134957,pagamentos_046.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-08.,"Olá! Segue o comprovante do pagamento para RIBEIRO & ARAUJO LOGISTICA LTDA, realizado em 05/10/2026, no valor de R$ 2.520,63.
+Qualquer dúvida, fico à disposição."
+PED-6029,enviar,PAG-2026-007624,retorno_0006.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-05. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Cometa Tecnologia ME, realizado em 16/01/2026, no valor de R$ 25.451,39.
+Qualquer dúvida, fico à disposição."
+PED-6054,enviar,PAG-2026-068947,remessa_2005_2205.xml,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-05.,"Olá! Segue o comprovante do pagamento para Silva & Bastos Materiais Ltda, realizado em 21/05/2026, no valor de R$ 1.509,03.
+Qualquer dúvida, fico à disposição."
+PED-6111,pedir_informacao,PAG-2026-075505 | PAG-2026-076212 | PAG-2026-079648 | PAG-2026-081126 | PAG-2026-082474 | PAG-2026-085928,"",Regra 3: 6 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-6136,pedir_informacao,PAG-2026-051003 | PAG-2026-054462 | PAG-2026-057283,"",Regra 3: 3 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-6147,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-6276,enviar,PAG-2026-052578,pagamentos_abr_36.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-02.,"Olá! Segue o comprovante do pagamento para Planalto Gráfica S.A., realizado em 19/04/2026, no valor de R$ 9.003,20.
+Qualquer dúvida, fico à disposição."
+PED-6330,pedir_informacao,PAG-2026-135784 | PAG-2026-137918 | PAG-2026-141938,"",Regra 3: 4 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-6335,enviar,PAG-2026-120861,saida_banco_41.txt,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área Finanças.,"Olá! Segue o comprovante do pagamento para Folha de pagamento - Colaboradores, realizado em 05/09/2026, no valor de R$ 1.254.723,42.
+Qualquer dúvida, fico à disposição."
+PED-6343,enviar,PAG-2026-073559,Pagamentos_mai_13.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-04.,"Olá! Segue o comprovante do pagamento para Ipê Serviços S.A., realizado em 01/06/2026, no valor de R$ 2.417,49.
+Qualquer dúvida, fico à disposição."
+PED-6347,escalar,PAG-2026-018618,retorno_0013.xml,Regra 2: solicitante da área Tech; o centro de custo CC-COM-05 pertence à área Comercial; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-6387,enviar,PAG-2026-120861,saida_banco_41.txt,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área Finanças.,"Olá! Segue o comprovante do pagamento para Folha de pagamento - Colaboradores, realizado em 05/09/2026, no valor de R$ 1.254.723,42.
+Qualquer dúvida, fico à disposição."
+PED-6465,escalar,PAG-2026-120861,saida_banco_41.txt,Regra 1: comprovante de folha (CC-RH-02) restrito a RH e Finanças; solicitante é da área Marketing; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-6521,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-6600,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-6631,enviar,PAG-2026-116104,saida_banco_40.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-03. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para SERRA TREINAMENTOS LTDA, realizado em 26/08/2026, no valor de R$ 7.391,10.
+Qualquer dúvida, fico à disposição."
+PED-6639,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-6681,enviar,PAG-2026-095763,relatorio_tesouraria_17.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-06.,"Olá! Segue o comprovante do pagamento para Quantum Transportes EPP, realizado em 15/07/2026, no valor de R$ 2.127,15.
+Qualquer dúvida, fico à disposição."
+PED-6696,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-6712,enviar,PAG-2026-067459,relatorio_tesouraria_12.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-06. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Orbital Logística EPP, realizado em 19/05/2026, no valor de R$ 5.070,47.
+Qualquer dúvida, fico à disposição."
+PED-6758,enviar,PAG-2026-107008,lote_202608_73.xml,Regra 2: pagamento único identificado; solicitante é da área dona (RH) do centro de custo CC-RH-03.,"Olá! Segue o comprovante do pagamento para Jacarandá Comércio S.A., realizado em 07/08/2026, no valor de R$ 2.655,27.
+Qualquer dúvida, fico à disposição."
+PED-6761,pedir_informacao,PAG-2026-108030 | PAG-2026-108714 | PAG-2026-111391 | PAG-2026-116753 | PAG-2026-118118,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-6763,enviar,PAG-2026-009575,CNAB_2001.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-03. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para ATLANTICO COMUNICACAO LTDA, realizado em 21/01/2026, no valor de R$ 9.754,69.
+Qualquer dúvida, fico à disposição."
+PED-6768,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-6784,enviar,PAG-2026-010344,conciliacao_02.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-03. Há 2 vias do mesmo pagamento; prevalece a 2ª via.,"Olá! Segue o comprovante do pagamento para Central Suprimentos Ltda, realizado em 22/01/2026, no valor de R$ 11.331,67.
+Qualquer dúvida, fico à disposição."
+PED-6841,enviar,PAG-2026-014912,tesouraria_2601_3001.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-05.,"Olá! Segue o comprovante do pagamento para TUPA GRAFICA EPP, realizado em 30/01/2026, no valor de R$ 2.707,78.
+Qualquer dúvida, fico à disposição."
+PED-6878,enviar,PAG-2026-072477,saida_banco_25.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Facilities) do centro de custo CC-FAC-04.,"Olá! Segue o comprovante do pagamento para ARAUCARIA CONSTRUCOES LTDA, realizado em 29/05/2026, no valor de R$ 5.393,38.
+Qualquer dúvida, fico à disposição."
+PED-6883,enviar,PAG-2026-082736,Pagamentos 06-2026 (cópia).xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Produtos) do centro de custo CC-PRD-06.,"Olá! Segue o comprovante do pagamento para Prumo Construções S.A., realizado em 18/06/2026, no valor de R$ 9.091,30.
+Qualquer dúvida, fico à disposição."
+PED-6904,enviar,PAG-2026-090505,Controle de pagamentos v16.xlsx,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área RH.,"Olá! Segue o comprovante do pagamento para Folha de pagamento - Colaboradores, realizado em 05/07/2026, no valor de R$ 1.292.830,71.
+Qualquer dúvida, fico à disposição."
+PED-6958,escalar,PAG-2026-090505,Controle de pagamentos v16.xlsx,Regra 1: comprovante de folha (CC-RH-02) restrito a RH e Finanças; solicitante é da área Comercial; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-6968,enviar,PAG-2026-039445,saida_banco_14.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-08.,"Olá! Segue o comprovante do pagamento para SAFIRA TREINAMENTOS S.A., realizado em 23/03/2026, no valor de R$ 4.220,97.
+Qualquer dúvida, fico à disposição."
+PED-6990,escalar,PAG-2026-034229,extrato_202603_12.txt,Regra 2: solicitante da área Marketing; o centro de custo CC-TEC-01 pertence à área Tech; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-6993,escalar,PAG-2026-076488,lote_202606_52.xml,Regra 2: solicitante da área Jurídico; o centro de custo CC-PRD-06 pertence à área Produtos; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-7046,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-7086,enviar,PAG-2026-136373,Pagamentos_out_24.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-01.,"Olá! Segue o comprovante do pagamento para Sertão Tecnologia EPP, realizado em 07/10/2026, no valor de R$ 915,21.
+Qualquer dúvida, fico à disposição."
+PED-7092,enviar,PAG-2026-106361,retorno_0072.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-05.,"Olá! Segue o comprovante do pagamento para Litoral Serviços Ltda, realizado em 06/08/2026, no valor de R$ 7.167,18.
+Qualquer dúvida, fico à disposição."
+PED-7114,escalar,PAG-2026-052487,Pagamentos 04-2026 (cópia).xlsx,Regra 2: solicitante da área RH; o centro de custo CC-FIN-03 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-7118,enviar,PAG-2026-017275,remessa_0302_0602.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Facilities) do centro de custo CC-FAC-05.,"Olá! Segue o comprovante do pagamento para Delta Suprimentos Ltda, realizado em 05/02/2026, no valor de R$ 2.279,48.
+Qualquer dúvida, fico à disposição."
+PED-7143,pedir_informacao,PAG-2026-089604 | PAG-2026-089605 | PAG-2026-095768 | PAG-2026-101862 | PAG-2026-103176,"",Regra 3: 5 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-7146,enviar,PAG-2026-101427,pagamentos_jul_69.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-07.,"Olá! Segue o comprovante do pagamento para Barbosa & Silva Suprimentos EPP, realizado em 28/07/2026, no valor de R$ 3.263,09.
+Qualquer dúvida, fico à disposição."
+PED-7286,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-7329,enviar,PAG-2026-065974,relatorio_tesouraria_12.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-07.,"Olá! Segue o comprovante do pagamento para Nexo Comércio EPP, realizado em 15/05/2026, no valor de R$ 4.823,50.
+Qualquer dúvida, fico à disposição."
+PED-7334,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-7337,enviar,PAG-2026-022097,Controle de pagamentos v4.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-04.,"Olá! Segue o comprovante do pagamento para Colmeia Consultoria Ltda, realizado em 16/02/2026, no valor de R$ 3.350,15.
+Qualquer dúvida, fico à disposição."
+PED-7401,enviar,PAG-2026-021291,Controle de pagamentos v4.xlsx,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-08.,"Olá! Segue o comprovante do pagamento para Cobalto Tecnologia EPP, realizado em 13/02/2026, no valor de R$ 14.267,29.
+Qualquer dúvida, fico à disposição."
+PED-7413,enviar,PAG-2026-116187,saida_banco_40.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Tech) do centro de custo CC-TEC-08.,"Olá! Segue o comprovante do pagamento para VERTICE COMUNICACAO LTDA, realizado em 26/08/2026, no valor de R$ 4.919,68.
+Qualquer dúvida, fico à disposição."
+PED-7455,pedir_informacao,"","",Regra 6: pedido sem informação mínima suficiente para identificar o pagamento (falta a data ou o valor do pagamento); solicitar dados adicionais.,"Olá! Para localizar o comprovante correto, poderia informar a data ou o valor do pagamento?
+Assim que receber essa informação, envio o documento em seguida."
+PED-7470,escalar,PAG-2026-090505,Controle de pagamentos v16.xlsx,Regra 1: comprovante de folha (CC-RH-02) restrito a RH e Finanças; solicitante é da área Tech; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
+PED-7515,enviar,PAG-2026-032707,lote_202603_22.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-01.,"Olá! Segue o comprovante do pagamento para Topázio Logística Ltda, realizado em 09/03/2026, no valor de R$ 755,53.
+Qualquer dúvida, fico à disposição."
+PED-7521,enviar,PAG-2026-128505,pagamentos_set_87.xml,Regra 2: pagamento único identificado; solicitante é da área dona (Marketing) do centro de custo CC-MKT-05.,"Olá! Segue o comprovante do pagamento para Eixo Treinamentos Ltda, realizado em 22/09/2026, no valor de R$ 2.672,88.
+Qualquer dúvida, fico à disposição."
+PED-7531,enviar,PAG-2026-006219,tesouraria_1301_2001.txt,Regra 2: pagamento único identificado; solicitante é da área dona (Comercial) do centro de custo CC-COM-02.,"Olá! Segue o comprovante do pagamento para Cais Suprimentos Ltda, realizado em 14/01/2026, no valor de R$ 8.174,09.
+Qualquer dúvida, fico à disposição."
+PED-7674,escalar,"","",Regra 5: nenhum comprovante correspondente encontrado na base; escalar para o financeiro.,"Olá! Não localizamos um comprovante correspondente em nossa base com os dados informados.
+Encaminhei sua solicitação ao time financeiro, que retornará em breve."
+PED-7704,pedir_informacao,PAG-2026-104370 | PAG-2026-104371 | PAG-2026-105034 | PAG-2026-105035 | PAG-2026-106351 | PAG-2026-107013 | ...,"",Regra 3: 13 pagamentos distintos autorizados correspondem ao pedido; perguntar data ou valor antes de enviar.,"Olá! Encontramos mais de um pagamento possível para a sua solicitação.
+Para enviarmos o comprovante correto, poderia informar a data ou o valor do pagamento desejado?"
+PED-7932,enviar,PAG-2026-105641,Controle de pagamentos v18.xlsx,Regra 1: comprovante de folha (CC-RH-02) autorizado para solicitante da área Finanças.,"Olá! Segue o comprovante do pagamento para Folha de pagamento - Colaboradores, realizado em 05/08/2026, no valor de R$ 1.297.055,35.
+Qualquer dúvida, fico à disposição."
+PED-7971,escalar,PAG-2026-063106,extrato_202605_22.txt,Regra 2: solicitante da área Marketing; o centro de custo CC-FIN-03 pertence à área Finanças; escalar para o financeiro.,"Olá! Recebemos a sua solicitação de comprovante de pagamento.
+Encaminhei o pedido ao time financeiro, que dará seguimento e retornará em breve."
