@@ -225,8 +225,12 @@ class DecisionRouter:
         auth_candidate = cand_map.get(auth_verdict.receipt_id)
         auth_payload = _build_authorized_candidate_payload(auth_verdict, auth_candidate)
 
-        # Linha 6: 1 autorizado, 0 bloqueados, integrity_ok -> enviar
-        if verdict.unauthorized_count == 0 and auth_verdict.integrity_ok:
+        # Linha 6: 1 autorizado, 0 bloqueados, íntegro e privacidade OK -> enviar
+        if (
+            verdict.unauthorized_count == 0
+            and auth_verdict.integrity_ok
+            and auth_verdict.bank_privacy_ok
+        ):
             return RequestDecision(
                 id_pedido=match.id_pedido,
                 split=match.split,
@@ -248,8 +252,12 @@ class DecisionRouter:
                 v.authorization_rule == "COST_CENTER_UNRESOLVED"
                 for v in blocked_verdicts
             )
-            # Linha 7: bloqueados só por CC desconhecido e íntegro -> enviar (edge)
-            if all_blocked_unknown_cc and auth_verdict.integrity_ok:
+            # Linha 7: bloqueados só por CC desconhecido, íntegro e LGPD OK -> enviar
+            if (
+                all_blocked_unknown_cc
+                and auth_verdict.integrity_ok
+                and auth_verdict.bank_privacy_ok
+            ):
                 return RequestDecision(
                     id_pedido=match.id_pedido,
                     split=match.split,
@@ -286,7 +294,8 @@ class DecisionRouter:
                     },
                 )
 
-        # Linha 9: authorized_count == 1 e integrity_ok == False -> escalar
+        # Linha 9: authorized_count == 1 com falha de integridade ou LGPD -> escalar
+        privacy_failed = not auth_verdict.bank_privacy_ok
         return RequestDecision(
             id_pedido=match.id_pedido,
             split=match.split,
@@ -294,12 +303,15 @@ class DecisionRouter:
             protocolo=auth_verdict.protocol,
             arquivo=auth_verdict.source_file,
             decision_line=9,
-            rule_applied="—",
-            reason_code="integrity_issue",
+            rule_applied="4" if privacy_failed else "—",
+            reason_code="bank_privacy_violation"
+            if privacy_failed
+            else "integrity_issue",
             edge_case=False,
             evidence={
                 "selected_candidate": auth_payload,
                 "critical_quality_flags": auth_verdict.critical_quality_flags,
                 "has_via_conflict": auth_verdict.has_via_conflict,
+                "bank_privacy_ok": auth_verdict.bank_privacy_ok,
             },
         )
