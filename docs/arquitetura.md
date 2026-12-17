@@ -278,6 +278,17 @@ A Regra 4 (mascaramento bancário e omissão de boleto) é aplicada no ETL, chec
 - **Protocolos omitidos no treino:** em 5 de 25 `pedir_informacao` ambíguos do treino, a busca omitiu parte dos protocolos esperados sem alterar a ação.
 - **Dependência de LLM externo:** a Fase 3 depende do `gemini-3.5-flash-lite` (Vertex AI), mitigada pelo cache em `request_extractions`; metadados cadastrais não são enviados, mas `body` nos 2.000 e-mails inclui assinatura com nome fictício e área.
 
-## 7. Evolução
+## 7. Evolução para produção
 
-Em produção, um LLM poderia atuar na decisão apenas em casos ambíguos dentro do conjunto já autorizado, sempre com veto determinístico de permissão e privacidade. Para isso, seriam necessárias validação em amostras rotuladas de produção e uma ablação medida comparando acurácia, custo e taxa de erro contra o roteamento atual.
+No case, a execução permaneceu local por **parcimônia** e reprodutibilidade: custo zero de nuvem (SQLite, Polars e camada gratuita do GCP) e foco total na corretude das regras e da qualidade de dados. Em produção, a arquitetura manteria o mesmo núcleo determinístico *fail-closed*, evoluindo apenas a infraestrutura:
+
+| Camada | No case (local) | Em produção (AWS) | Motivo |
+| :--- | :--- | :--- | :--- |
+| **Canais e filas** | Arquivos estáticos (CSV, JSON, `.eml`) | Webhooks Slack + SES/SNS → **Amazon SQS** (com *DLQ*) | Atendimento em tempo real, absorção de picos e reprocessamento seguro |
+| **Execução** | Scripts Python locais | Workers assíncronos (ECS/Fargate ou Lambda) | Escala horizontal e isolamento de falhas entre fases |
+| **Banco e busca** | SQLite (`olx.db`) + busca em memória | **Amazon RDS (PostgreSQL)** com `pg_trgm` + *aliases* em `suppliers` | Escrita concorrente multiusuário e busca parcial escalável |
+| **Comprovantes** | Pasta local `data/raw/` | **Amazon S3** com criptografia KMS e links pré-assinados | Controle de acesso auditável sem trafegar anexos brutos |
+| **LLM (Fase 3)** | Vertex AI (`gemini-3.5-flash-lite`) | **Amazon Bedrock** em rede privada (IAM/VPC, sem retenção) | Conformidade LGPD corporativa e faturamento unificado |
+| **Operação e *HITL*** | Logs locais e CSV | Painel para fila do financeiro (`escalar`/`edge_case`), alertas e *golden set* cego | Revisão humana assistida e monitoramento contínuo de regressão |
+
+Um LLM também poderia atuar como apoio apenas em casos ambíguos dentro do conjunto já autorizado — sempre com veto determinístico de permissão e privacidade, e somente após ablação medida sobre amostras rotuladas de produção.
