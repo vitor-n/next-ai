@@ -40,7 +40,7 @@ flowchart LR
 | :--- | :--- |
 | **`train` (200)** | `acao` 200/200; `arquivo` 130/130; `protocolo` 150/155; `false enviar` = 0 |
 | **`eval` (7.800)** | 3.894 `enviar` (49,92%); 1.952 `pedir_informacao` (25,03%); 1.954 `escalar` (25,05%); 0 violações de permissão/privacidade/LGPD |
-| **Código** | `174` testes passando (`uv run pytest -q`); `ruff` e `pyright` com 0 erros |
+| **Código** | `175` testes passando (`uv run pytest -q`); `ruff` e `pyright` com 0 erros |
 | **Custo (Fase 3)** | R$ 0,00 na camada gratuita (US$ 7,23 / R$ 41,73 a tabela em 8.000 chamadas; latência média 1.502 ms) |
 
 ## Como executar
@@ -70,7 +70,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pyright
 ```text
 .
 ├── src/            # Pipeline em 7 fases (etl, requests, extraction, matching, policy, decision, response)
-├── tests/          # Suíte com 174 testes
+├── tests/          # Suíte com 175 testes
 ├── docs/           # Documentação técnica, specs das fases e anomalias_log.json
 ├── results/        # predicoes.csv (eval) e predicoes_train.csv (train)
 ├── settings.toml   # Configurações Dynaconf
@@ -83,7 +83,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pyright
 - Pipeline modular em 7 fases com persistência idempotente em SQLite (`olx.db`).
 - Extração estruturada via LLM na Fase 3 com cache em `request_extractions`.
 - Regras determinísticas *fail-closed* de permissão, integridade e LGPD.
-- Geração de `results/predicoes.csv` e `results/predicoes_train.csv`, coberta por 174 testes (`pytest`, `ruff`, `pyright`).
+- Geração de `results/predicoes.csv` e `results/predicoes_train.csv`, coberta por 175 testes (`pytest`, `ruff`, `pyright`).
 
 **Fora de escopo:**
 - Deploy em nuvem e conectores em tempo real para Slack e e-mail (execução local).

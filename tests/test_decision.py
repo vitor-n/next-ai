@@ -72,6 +72,7 @@ def _make_candidate(
     source_file: str = "lote_001.txt",
     quality_flags: list[str] | None = None,
     has_via_conflict: bool = False,
+    masked_account: str = "****1234",
     composite_score: float = 100.0,
 ) -> CandidateReceipt:
     """Constrói candidato de comprovante para testes."""
@@ -88,7 +89,7 @@ def _make_candidate(
         version=1,
         total_vias=1,
         has_via_conflict=has_via_conflict,
-        masked_account="****1234",
+        masked_account=masked_account,
         source_file=source_file,
         quality_flags=quality_flags or [],
         beneficiary_score=composite_score,
@@ -312,6 +313,34 @@ def test_line_7_unknown_cc_noise_with_single_authorized_sends_edge_case() -> Non
     assert decision.arquivo == "lote_ok.txt"
     assert decision.evidence["ignored_unknown_cc_count"] == 1
     assert "PAG-2026-000002" not in json.dumps(decision.evidence)
+
+
+def test_line_6_bank_privacy_violation_escalates_instead_of_sending() -> None:
+    """Candidato autorizado com conta não mascarada escala pela Regra 4."""
+    match = RequestMatchResult(
+        id_pedido="PED-D06-PRIV",
+        split="eval",
+        requester=_make_requester(area="Tech", verified=True),
+        search_signals=SearchSignals(has_minimum_criteria=True),
+        candidate_count=1,
+        candidates=[
+            _make_candidate(
+                receipt_id=1,
+                protocol="PAG-2026-000001",
+                cost_center="CC-TEC-01",
+                cost_center_area="Tech",
+                source_file="lote_001.txt",
+                masked_account="123456-7",
+            )
+        ],
+    )
+    decision = _evaluate_and_route(match)
+
+    assert decision.decision_line == 9
+    assert decision.acao == "escalar"
+    assert decision.rule_applied == "4"
+    assert decision.reason_code == "bank_privacy_violation"
+    assert decision.evidence["bank_privacy_ok"] is False
 
 
 def test_line_8_other_area_with_single_authorized_asks_info_without_leak() -> None:

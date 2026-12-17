@@ -270,7 +270,7 @@ A Regra 4 (mascaramento bancário e omissão de boleto) é aplicada no ETL, chec
 
 ## 6. Riscos e limites
 
-- **Calibração no conjunto de medição:** limiares calibrados nos 200 pedidos de treino (200/200 ações), sem gabarito nos 7.800 de eval e sem validação cruzada ou análise de sensibilidade.
+- **Calibração no conjunto de medição:** limiares calibrados nos 200 pedidos de treino (200/200 ações), sem *holdout* rotulado nos 7.800 de eval; a análise de sensibilidade em [qualidade_dados.md](qualidade_dados.md) confirma platô largo sem *overfitting* fino, mas não substitui gabarito fora da amostra.
 - **Candidatos truncados:** o teto de 50 persistidos atingiu 20 pedidos no treino e 744 no eval (todos `pedir_informacao`), tornando `authorized_count` um limite inferior.
 - **Casos sem gabarito:** os 8 `edge_case` do eval não têm paralelo no treino e dependem de revisão humana.
 - **Protocolos omitidos no treino:** em 5 de 25 `pedir_informacao` ambíguos do treino, a busca omitiu parte dos protocolos esperados sem alterar a ação.
