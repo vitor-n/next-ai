@@ -33,6 +33,7 @@ Volume mensal se trata de uma hipótese. Fórmula: `pedidos_mês × ((2.157,51 /
 
 | Hipótese/mês | Padrão (US$) | Padrão (R$) | Flex/Batch (US$) | Flex/Batch (R$) |
 | :--- | ---: | ---: | ---: | ---: |
+| 500 pedidos | 0,45 | 2,61 | 0,23 | 1,30 |
 | 1.000 pedidos | 0,90 | 5,22 | 0,45 | 2,61 |
 | 10.000 pedidos | 9,04 | 52,16 | 4,52 | 26,08 |
 | 100.000 pedidos | 90,41 | 521,57 | 45,20 | 260,78 |
@@ -48,20 +49,20 @@ Só a Fase 3 usa LLM; demais fases são determinísticas e custam infraestrutura
 | Regex antes do LLM | No `train` (200), regex acha 0 protocolos, 60 datas e 140 valores; 188 exigem fornecedor | A medir (requer extrator de fornecedor) | Taxa de desvio e acurácia |
 | Cache por conteúdo | Reusar extração para `body` idêntico | **-5,35%** de chamadas (428/8.000; 5,32% no eval) | *Cache hit* por hash |
 
-## 5. Revisão humana e impacto em horas por tipo de decisão
+## 5. Revisão humana e impacto em horas e dias úteis
 
 **Medido no `eval` (`olx.db`, 7.800 pedidos):** **1.962 casos (25,15%)** vão para a fila do financeiro — 1.954 `escalar` (25,05%) e 8 `edge_case` (0,10%: 1 em `enviar` e 7 em `pedir_informacao`) — enquanto **5.838 casos (74,85%)** são resolvidos automaticamente fora da fila humana.
 
-**Cenário hipotético** para 10.000 pedidos/mês (hipótese: 5 min/caso no baseline 100% manual = **~833,3 h/mês**; custo de LLM de **US$ 9,04 / R$ 52,16** no padrão ou **US$ 4,52 / R$ 26,08** em Flex/Batch):
+**Cenário-base hipotético** para **500 pedidos/mês** (hipóteses: 5 min/caso no atendimento manual = **~41,7 h/mês** ou ~5,2 dias úteis de 8 h; custo de LLM de **US$ 0,45 / R$ 2,61** no padrão ou **US$ 0,23 / R$ 1,30** em Flex/Batch):
 
-| Tipo de decisão (proporção no `eval`) | Casos/mês | Destino | Impacto em horas (5 min/caso) |
+| Tipo de decisão (proporção no `eval`) | Casos/mês | Destino | Impacto (5 min/caso; 8 h/dia útil) |
 | :--- | ---: | :--- | :--- |
-| `enviar` automático (`3.893/7.800` = 49,91%) | 4.991 | Automático | **-415,9 h/mês** (resolve ponta a ponta) |
-| `pedir_informacao` automático (`1.945/7.800` = 24,94%) | 2.494 | Automático | **-207,8 h/mês** na 1ª triagem (parte retorna depois com dados) |
-| `escalar` (`1.954`) + `edge_case` (`8`) (25,15%) | 2.515 | Fila humana | **~209,6 h/mês** de esforço residual |
-| **Total / economia líquida estimada** | **10.000** | **74,85% auto** | **~623,7 h/mês economizadas** (~209,6 h residuais) |
+| `enviar` automático (`3.893/7.800` = 49,91%) | ~250 | Automático | **-20,8 h/mês (~2,6 dias úteis)** — resolve ponta a ponta |
+| `pedir_informacao` automático (`1.945/7.800` = 24,94%) | ~125 | Automático | **-10,4 h/mês (~1,3 dia útil)** na 1ª triagem (parte retorna depois com dados) |
+| `escalar` (`1.954`) + `edge_case` (`8`) (25,15%) | ~126 | Fila humana | **~10,5 h/mês (~1,3 dia útil)** de esforço residual |
+| **Total / economia líquida estimada** | **500** | **74,85% auto** | **~31,2 h/mês (~3,9 dias úteis — quase 1 semana)** economizadas |
 
-Tanto o volume mensal (10.000 pedidos) quanto o tempo médio (5 min/caso) são **hipóteses**. Como casos escalados tendem a ser mais complexos que um envio simples, se o atendimento residual levar 10 min/caso, o esforço humano sobe para **~419,2 h/mês** (economia líquida ainda relevante de **~414,1 h/mês**). Para o retorno financeiro líquido, aplica-se `horas economizadas × custo-hora da equipe` contra o custo mensal de LLM e infraestrutura.
+O impacto escala linearmente com o volume: em **1.000 pedidos/mês**, a economia estimada sobe para **~62,4 h/mês (~7,8 dias úteis)** com ~21,0 h residuais; em alta escala (**10.000 pedidos/mês**), chega a **~623,7 h/mês (~78,0 dias úteis)**. Como casos escalados tendem a ser mais complexos que um envio simples, se o atendimento residual levar 10 min/caso no cenário de 500 pedidos/mês, o esforço humano sobe de ~10,5 h para **~21,0 h/mês**, mantendo economia líquida de **~20,7 h/mês (~2,6 dias úteis)**. Para o retorno financeiro líquido, aplica-se `horas economizadas × custo-hora da equipe` contra o custo mensal de LLM e infraestrutura.
 
 ## 6. Riscos: erros Tipo I vs. Tipo II e qualidade da base
 

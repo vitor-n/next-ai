@@ -1,7 +1,7 @@
 # Automação de Comprovantes Financeiros
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9?style=flat-square&logo=uv&logoColor=white)
+![uv](https://img.shields.io/badge/uv-package%20manager-5B21B6?style=flat-square&logo=uv&logoColor=white)
 ![Ruff](https://img.shields.io/badge/Ruff-lint%20%26%20format-D7FF64?style=flat-square&logo=ruff&logoColor=black)
 ![Vertex AI](https://img.shields.io/badge/Vertex%20AI-gemini--3.5--flash--lite-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
 
@@ -47,11 +47,11 @@ flowchart LR
 | :--- | :--- |
 | **`train` (200)** | `acao` 200/200; `arquivo` 130/130; `protocolo` 150/155 (`100/100` em `enviar`); `false enviar` = 0 |
 | **`eval` (7.800)** | 3.894 `enviar` (49,92%); 1.952 `pedir_informacao` (25,03%); 1.954 `escalar` (25,05%); 0 vazamentos na trava LGPD |
-| **Custo (Fase 3)** | A preço de tabela, 8.000 chamadas somam US$ 7,23 (R$ 41,73), ou ~US$ 0,90/mil pedidos (latência média 1,5 s) |
+| **Custo LLM** | A preço de tabela, 8.000 chamadas somam US$ 7,23 (R$ 41,73), ou ~US$ 0,90/mil pedidos (latência média 1,5 s) |
 
 ## Como executar
 
-**Pré-requisitos:** Python 3.11+, [`uv`](https://docs.astral.sh/uv/) e projeto no Google Cloud com a API da **Vertex AI** habilitada (para a Fase 3).
+**Pré-requisitos:** Python 3.11+, [`uv`](https://docs.astral.sh/uv/) (recomendado pelo `uv.lock`; o `pyproject.toml` também é compatível com `venv` + `pip`, rodando os comandos abaixo com `python -m ...`) e projeto no Google Cloud com a API da **Vertex AI** habilitada (para a Fase 3).
 
 **1. Dados brutos:** extraia a base original do case em `data/raw/` mantendo a estrutura abaixo (o banco `data/processed/olx.db` é criado automaticamente na Fase 1):
 

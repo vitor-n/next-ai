@@ -57,6 +57,7 @@ Principais prompts e iterações registradas nos logs do `agy`:
 | Expandir riscos de custo com deriva de `tokens_in` e crescimento de prompt em `custos_producao.md` | **Rejeitado** | Pouco relevante frente ao custo dominante (horas humanas) e à assimetria entre erros Tipo I e Tipo II |
 | Rodar análise de sensibilidade dos 5 limiares no `train` e `eval` (em vez de apenas citar o risco) | **Aceito** | Comprovou platô largo (`false enviar = 0`) e quantificou a faixa cinzenta (`0,41%`), mantendo transparência sobre ausência de *holdout* |
 | Usar *LLM-as-a-Judge* agora no `eval` | **Rejeitado** | Política já é determinística; e julgar mesma familia de modelo gera *self-preference bias* e não cria *ground truth* sem *golden set* humano |
+| Usar 10.000 pedidos/mês como cenário-base de horas em `custos_producao.md` | **Rejeitado** | Volume irreal para demanda interna; substituído por cenário-base de 500 pedidos/mês (~3,9 dias úteis economizados/mês) |
 
 ## 6. Limitações e riscos
 
