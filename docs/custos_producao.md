@@ -48,9 +48,19 @@ Só a Fase 3 usa LLM; demais fases são determinísticas e custam infraestrutura
 | Regex antes do LLM | No `train` (200), regex acha 0 protocolos, 60 datas e 140 valores; 188 exigem fornecedor | A medir (requer extrator de fornecedor) | Taxa de desvio e acurácia |
 | Cache por conteúdo | Reusar extração para `body` idêntico | **-5,35%** de chamadas (428/8.000; 5,32% no eval) | *Cache hit* por hash |
 
-## 5. Revisão humana
+## 5. Revisão humana e comparação com o processo manual
 
-No eval, **1.962/7.800 pedidos (25,15%)** vão ao financeiro: 1.954 `escalar` (25,05%) e 8 `edge_case` (0,10%). Como hipótese (3 min/caso), 10.000 pedidos/mês gerariam ~2.515 casos (~126 h/mês).
+**Medido no `eval` (`olx.db`, 7.800 pedidos):** **1.962 casos (25,15%)** vão para a fila do financeiro — 1.954 `escalar` (25,05%) e 8 `edge_case` (0,10%) — enquanto **5.838 casos (74,85%)** são resolvidos automaticamente (`enviar` e `pedir_informacao` fora da fila humana).
+
+**Cenário hipotético** para 10.000 pedidos/mês sob a hipótese de 5 min por atendimento manual:
+
+| Cenário (hipótese: 10.000 pedidos/mês, 5 min/caso) | Casos manuais/mês | Esforço manual | Custo de LLM/mês |
+| :--- | ---: | ---: | :--- |
+| Baseline 100% manual | 10.000 (100,00%) | ~833,3 h/mês | R$ 0,00 |
+| Com o pipeline (fila residual) | 2.515 (25,15%) | ~209,6 h/mês | US$ 9,04 (R$ 52,16) padrão / US$ 4,52 (R$ 26,08) Flex/Batch |
+| **Economia líquida estimada** | **-7.485 (-74,85%)** | **~623,7 h/mês** | — |
+
+Tanto o volume mensal (10.000 pedidos) quanto o tempo médio (5 min/caso) são **hipóteses**: na prática, o tempo de análise de um `escalar` ou `edge_case` pode diferir do tempo de um pedido simples. Para estimar o retorno financeiro líquido, aplica-se `horas economizadas × custo-hora da equipe` contra o custo mensal de LLM e infraestrutura.
 
 ## 6. Riscos de custo
 
