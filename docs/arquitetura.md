@@ -4,7 +4,9 @@ Este documento registra escolhas técnicas, alternativas descartadas e revisão 
 
 ## 1. Princípio central
 
-O LLM atua apenas na leitura de texto livre; busca, permissão, decisão e privacidade são código determinístico. O pior erro do case é enviar comprovante sem permissão, risco que não pode depender de um modelo. A autonomia é proporcional ao risco: nenhum componente não determinístico libera o que uma regra bloqueou.
+O LLM atua apenas na leitura de texto livre; busca, permissão, decisão e privacidade são código determinístico. Essa escolha combina **parcimônia** e controle de risco: o roteamento segue um conjunto fixo e bem delimitado de regras em fluxo linear, dispensando *tool calling* dinâmico (que só adicionaria custo, latência e não determinismo sem ganho funcional). Assim, cada decisão gera uma trava **explicável e auditável** (`rule_applied`, `decision_line`, `reason_code`, `evidence_json`) que impede o pior erro do case — enviar comprovante sem permissão.
+
+O contrato Pydantic da Fase 3 (`ExtractedEntities`, em `src/extraction/models.py`) restringe o LLM a **7 campos**: `beneficiary_names`, `amount_cents`, `is_amount_approximate`, `exact_date`, `date_range_start`, `date_range_end` e `is_out_of_scope`.
 
 ```mermaid
 flowchart LR
@@ -200,7 +202,7 @@ erDiagram
 
 | Decisão | Por quê | Alternativa descartada | Trade-off aceito |
 | :--- | :--- | :--- | :--- |
-| LLM só na extração (`gemini-3.5-flash-lite`, `temperature=0.0`) | Isola incerteza no texto; escolha por risco (sem teste empírico de LLM decidindo) | Agente com *tool calling* ou LLM decidindo | Menos flexível fora do schema |
+| LLM só na extração (`gemini-3.5-flash-lite`, `temperature=0.0`) | Parcimônia e controle de risco: regras fixas em fluxo linear dispensam *tool calling* e garantem trava explicável/auditável | Agente com *tool calling* ou LLM decidindo | Menos flexível fora do schema |
 | Busca em SQLite/memória com fuzzy lexical (`RapidFuzz`) | Valores, datas e fornecedores pedem correspondência exata ou lexical | Embeddings ou busca vetorial | Não captura sinônimos distantes |
 | Fase 4 devolve até 50 candidatos sem filtrar permissão; Fase 5 filtra | Distingue "não existe" (Regra 5) de "sem acesso" (Regras 1–2) | Filtrar permissão na busca | Limite `max_candidates_persisted=50` trunca buscas amplas |
 | Negar por padrão (*fail-closed*) | Dado ausente equivale a sem permissão | Permitir sem restrição explícita | Pode escalar caso válido com cadastro incompleto |
