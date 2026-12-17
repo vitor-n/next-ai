@@ -1,6 +1,8 @@
 # Decisões de Arquitetura
 
-Este documento registra escolhas técnicas, alternativas descartadas e revisão humana. Para qualidade de dados, custos e uso de IA, veja [qualidade_dados.md](qualidade_dados.md), [custos_producao.md](custos_producao.md) e [registro_ia.md](registro_ia.md).
+> [README](../README.md) · **Arquitetura** · [Qualidade de Dados](qualidade_dados.md) · [Custos e Produção](custos_producao.md) · [Registro de IA](registro_ia.md)
+
+Este documento registra as escolhas técnicas, alternativas descartadas, regras de decisão, revisão humana e visão de evolução para produção.
 
 ## 1. Princípio central
 

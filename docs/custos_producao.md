@@ -1,6 +1,8 @@
 # Estimativa de Custo e Otimização em Produção
 
-Detalhes de arquitetura e uso de IA estão em [arquitetura.md](arquitetura.md) e [registro_ia.md](registro_ia.md).
+> [README](../README.md) · [Arquitetura](arquitetura.md) · [Qualidade de Dados](qualidade_dados.md) · **Custos e Produção** · [Registro de IA](registro_ia.md)
+
+Este documento detalha o custo medido da Fase 3, projeções em produção, otimizações, impacto em horas/dias úteis e relação entre erros Tipo I e Tipo II.
 
 ## 1. Resumo
 

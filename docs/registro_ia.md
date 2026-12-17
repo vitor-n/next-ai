@@ -1,6 +1,8 @@
 # Registro do Uso de IA
 
-Este documento detalha onde a IA entra no pipeline, como ela foi utilizada no desenvolvimento (ferramentas, specs, regras, iterações e prompts) e o que foi aceito ou rejeitado. Arquitetura, qualidade de dados e custos estão em [arquitetura.md](arquitetura.md), [qualidade_dados.md](qualidade_dados.md) e [custos_producao.md](custos_producao.md).
+> [README](../README.md) · [Arquitetura](arquitetura.md) · [Qualidade de Dados](qualidade_dados.md) · [Custos e Produção](custos_producao.md) · **Registro de IA**
+
+Este documento detalha onde a IA atua no pipeline, como foi utilizada no desenvolvimento (ferramentas, specs, regras, iterações e prompts) e o que foi aceito ou rejeitado.
 
 ## 1. Resumo
 

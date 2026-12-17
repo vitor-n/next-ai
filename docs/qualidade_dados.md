@@ -1,6 +1,8 @@
 # Relatório de Qualidade de Dados
 
-Este relatório mapeia os defeitos encontrados na base, o tratamento aplicado, o perfil dos pedidos e o impacto nas decisões. Decisões de arquitetura, custos e uso de IA estão em [arquitetura.md](arquitetura.md), [custos_producao.md](custos_producao.md) e [registro_ia.md](registro_ia.md).
+> [README](../README.md) · [Arquitetura](arquitetura.md) · **Qualidade de Dados** · [Custos e Produção](custos_producao.md) · [Registro de IA](registro_ia.md)
+
+Este relatório mapeia os defeitos encontrados na base, o tratamento aplicado, o perfil dos pedidos, a sensibilidade dos limiares e a auditoria de fronteira.
 
 ## 1. Resumo
 
