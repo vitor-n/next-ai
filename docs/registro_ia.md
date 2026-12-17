@@ -8,7 +8,7 @@ Este documento detalha onde a IA atua no pipeline, como foi utilizada no desenvo
 
 Em execução, a IA atua **apenas na Fase 3** (`gemini-3.5-flash-lite` via Vertex AI) para extrair entidades de pedidos em texto livre; todas as demais fases são determinísticas. No desenvolvimento, a IA operou em **duas camadas**: um modelo separado para refinar ideias, estruturar especificações e revisar prompts, e o agente **Antigravity CLI (`agy`)** para implementação, testes e auditoria técnica, sempre sob governança de specs, regras de repositório e revisão humana em Pull Requests.
 
-As principais decisões de arquitetura (modelagem em 7 fases como problema de busca, parcimônia restringindo o LLM à Fase 3 sem *tool calling* e postura *fail-closed*) foram **decisões humanas**, discutidas e estressadas com apoio da IA. A IA acelerou a exploração inicial da base, a detecção de anomalias na Fase 1, a implementação modular e as auditorias — com cada saída verificada contra o banco, testes e código antes da aprovação humana nos PRs.
+As principais decisões de arquitetura (modelagem em 7 fases como problema de busca, parcimônia restringindo o LLM à Fase 3 sem *tool calling* e postura *fail-closed*) foram decisões humanas, discutidas e refinadas com apoio da IA. A IA acelerou a exploração inicial da base, a detecção de anomalias na Fase 1, a implementação modular e as auditorias, com cada saída verificada contra o banco, testes e código antes da aprovação humana nos PRs.
 
 ## 2. IA em execução vs. código determinístico
 
