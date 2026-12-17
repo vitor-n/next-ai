@@ -1,6 +1,6 @@
 # Relatório de Qualidade de Dados
 
-Este relatório mapeia os defeitos encontrados na base, o tratamento aplicado e o impacto nas decisões. Decisões de arquitetura e uso de IA estão em [arquitetura.md](arquitetura.md) e [registro_ia.md](registro_ia.md).
+Este relatório mapeia os defeitos encontrados na base, o tratamento aplicado, o perfil dos pedidos e o impacto nas decisões. Decisões de arquitetura, custos e uso de IA estão em [arquitetura.md](arquitetura.md), [custos_producao.md](custos_producao.md) e [registro_ia.md](registro_ia.md).
 
 ## 1. Resumo
 
@@ -21,26 +21,60 @@ Origem: `docs/anomalias_log.json` e contagem direta nas tabelas de `data/process
 
 ## 3. Defeitos encontrados e tratamento
 
-| Defeito | Quantidade | Impacto | Ação | Onde no código |
-| :--- | ---: | :--- | :--- | :--- |
-| Linhas vazias (`empty`), totais (`total_row`) e XML malformado (`malformed_row`) | 212 (163 / 48 / 1) | Ruído estrutural sem pagamento | Descartado | `src/etl/parsers/` |
-| Duplicatas / 2ª via por protocolo (500 maior `version`; 1.341 empates por completude e arquivo) | 1.841 | Falsa ambiguidade se mantidas | Tratado | `_deduplicate_frame` (`src/etl/pipeline.py`) |
-| Encoding Latin-1 (`7.908`) e CC inferido (`1.555`) | 9.463 flags | Acentuação ou CC faltante | Tratado | `src/etl/parsers/`, `src/etl/normalizer.py` |
-| Campos inválidos em `receipts`: CNPJ (`2.467`), data (`1.771`), valor (`1.139`), protocolo ausente (`950`), ano ≠ 2026 (`461`), valor ≤ 0 (`771`), truncados (`95`) | 7.654 flags | Bloqueia envio automático se crítico | Sinalizado | `quality_flags` (`src/etl/normalizer.py`), `evaluate_candidate_integrity` (`src/policy/rules.py`) |
-| Texto de pedidos: inversão `DD/MM` (`8`), escala `"X,Y mil"` (`1`) e sufixo societário (`4.637` matches score 95) | 4.646 ajustes | Evita falso negativo na busca | Tratado | `_reconcile_br_exact_date`, `_reconcile_mil_amount_cents` (`src/matching/candidate_scorer.py`), `_strip_legal_suffix` (`src/matching/supplier_matcher.py`) |
-| CC desconhecido (`1.463`) ou ausente (`36`) em `receipts`; `420` pedidos com `cost_center_unresolved` (`7` com fallback em `suppliers`) | 1.499 flags | Impede validar alçada; regra *fail-closed* escala | Sinalizado | `resolve_effective_cost_center`, `evaluate_candidate_verdict` (`src/policy/rules.py`) |
+Contagens de flags abaixo referem-se aos registros gravados em `receipts` (`written_flags_by_reason` em `docs/anomalias_log.json`).
 
-## 4. Impacto no treino (5 divergências de protocolo)
+### 3.1 Descartes estruturais e deduplicação (Fase 1)
+- **Linhas vazias (`163`), linhas de totalização (`48`) e XML malformado (`1`):** descartados nos parsers (`src/etl/parsers/`) porque não representam pagamentos; o descarte é isolado por registro sem interromper o arquivo.
+- **Duplicatas / 2ª via por protocolo (`1.841`):** resolvidas em `_deduplicate_frame` (`src/etl/pipeline.py`), priorizando maior `version` (`500` casos) e desempatando por completude de campos e nome do arquivo (`1.341`), evitando falsa ambiguidade na busca.
 
-Em 5 pedidos de `pedir_informacao` no `train` (`PED-0622`, `PED-2555`, `PED-4179`, `PED-6136`, `PED-6330`), 1 protocolo esperado não apareceu na lista predita, sem alterar a ação final (**200/200** no `train`):
+### 3.2 Normalizações tratadas no ETL e na busca
+- **Encoding Latin-1 (`7.908` flags em TXT):** decodificado com fallback Latin-1 para preservar acentuação e nomes de beneficiários.
+- **Centro de custo inferido (`1.555` flags):** quando ausente no comprovante, inferido pelo CNPJ na tabela `suppliers` (`src/etl/normalizer.py`).
+- **Ajustes textuais nos pedidos (Fase 4):** inversão `DD/MM` (`8` casos em `_reconcile_br_exact_date`), escala `"X,Y mil"` (`1` caso em `_reconcile_mil_amount_cents`) e remoção de sufixo societário (`4.637` matches com score 95 em `_strip_legal_suffix`), evitando falsos negativos sem rechamar o LLM.
+
+### 3.3 Anomalias sinalizadas em `receipts` (*fail-closed* na Fase 5)
+Em vez de descartar comprovantes com defeito de conteúdo, o ETL grava o registro com `quality_flags` e a Fase 5 (`evaluate_candidate_integrity` e `evaluate_candidate_verdict` em `src/policy/rules.py`) bloqueia o envio automático:
+
+| Flag crítica | Qtd. | Tratamento e efeito prático |
+| :--- | ---: | :--- |
+| `invalid_cnpj` | 2.467 | Mantido com flag; bloqueia envio automático se o candidato for selecionado |
+| `invalid_date` | 1.771 | Gravado com `payment_date` nulo; fica fora de filtros de data e bloqueia envio |
+| `unknown_cost_center` / `missing_cost_center` | 1.463 / 36 | Tenta fallback em `suppliers` (`7` pedidos); sem CC válido, escala (`420` pedidos com `cost_center_unresolved`) |
+| `invalid_amount` / `negative_amount` / `zero_amount` | 1.139 / 450 / 321 | Valor nulo ou ≤ 0 sinalizado; impede envio automático de comprovante corrompido |
+| `missing_protocol` | 950 | Mantido sem protocolo (não descartado) para rastreabilidade; impede envio automático |
+| `non_2026_year` | 461 | Data fora de 2026 (ex.: `2062-03-23`); sai do filtro de período e bloqueia envio |
+| `truncated_fixed_width` / `truncated_beneficiary` / `truncated_xml_block` | 64 / 27 / 4 | Registro truncado sinalizado; bloqueia envio por integridade incompleta |
+
+Sinalizar em vez de descartar preserva rastreabilidade: quando um pagamento existe na base mas está corrompido, o sistema sabe que houve defeito de integridade em vez de confundi-lo com ausência de pagamento.
+
+### 3.4 Por que regras determinísticas bastam, impacto em produção e dados inéditos
+- **Por que determinístico:** anomalias de formato, encoding, datas, valores e integridade são sintáticas e verificáveis por contrato. Código determinístico executa em segundos, a custo zero de API, com reprodutibilidade total e cobertura de testes unitários.
+- **Impacto em produção:** cada flag crítica não saneada na origem (ERP/arquivos bancários) converte potenciais envios automáticos em escalonamentos para o financeiro, inflando a fila humana.
+- **Dados novos e não vistos:** padrões inéditos de erro ou layout não geram risco de vazamento — caem no comportamento *fail-closed* (sinalizados no ETL ou sem candidato válido na busca, escalando para revisão) e são registrados em `docs/anomalias_log.json` para evolução incremental dos parsers.
+
+## 4. Perfil dos pedidos e regras de busca (*fuzzy matching*)
+
+**Inspeção dos pedidos (`requests`):** os 8.000 pedidos (`3.000` CSV, `3.000` Slack, `2.000` e-mail) têm comprimento concentrado (32 a 207 caracteres; mediana 100), **428 corpos exatamente idênticos** (7.572 únicos) e repetição de templates fixos com preenchimento de slots (saudação + fornecedor quase completo + data/valor, com typos pontuais como `Orbitl`; nos 2.000 e-mails, o mesmo miolo vem envolto em assunto e assinatura padrão). São claramente **dados sintéticos**.
+
+**Regras de busca e *fuzzy matching* (`src/matching/supplier_matcher.py`):** a recuperação de `beneficiary_norm` opera em 4 camadas em cascata:
+1. **Exata (`100`):** igualdade direta após normalização (minúsculas, sem acentos).
+2. **Raiz sem sufixo societário (`95`):** remove `LTDA`, `ME`, `EPP`, `S.A.`, `EIRELI`, `S/S` no fim do nome.
+3. **Fuzzy lexical (`>= 90`):** `rapidfuzz.fuzz.ratio` sobre a string inteira (limite de 20 candidatos), eficaz para typos pequenos quando o nome é quase completo.
+4. **Fallback por subconjunto de tokens (`88`):** só roda se as 3 camadas anteriores não retornarem nada; exige que todos os tokens distintivos da consulta apareçam no beneficiário.
+
+**Risco em pedidos humanos reais e abordagem recomendada:** o *fuzzy matching* atual **pode quebrar** se o solicitante informar apenas parte do nome ou um apelido/nome fantasia. Como `fuzz.ratio` compara a string inteira, um nome parcial cai abaixo de 90; o fallback por tokens mitiga nomes parciais exatos, mas falha se houver **nome parcial + typo** simultâneos, gera excesso de ambiguidade em termos curtos/genéricos (ex.: `"Costa"` → `pedir_informacao`) e retorna zero candidatos para **siglas/nomes fantasia** diferentes da razão social (ex.: `"AWS"` vs. `"Amazon Web Services..."` → `escalar`). Em pedidos reais (threads longas, encaminhamentos, múltiplos pedidos na mesma mensagem), a abordagem recomendada é manter o LLM na Fase 3 para segmentação/extração, adicionar tabela de *aliases*/nomes fantasia em `suppliers`, e combinar busca parcial (`token_set_ratio`/trigramas) com desempate por valor, data e CNPJ.
+
+## 5. Impacto no treino (5 divergências de protocolo)
+
+Em 5 pedidos de `pedir_informacao` no `train` (`PED-0622`, `PED-2555`, `PED-4179`, `PED-6136`, `PED-6330`), 1 protocolo esperado não apareceu na lista predita, sem alterar a ação final (**200/200** no `train`, **100/100** de protocolo em `enviar` e **30/30** em `escalar`):
 
 - **Ausentes na base bruta e em `receipts`:** `PAG-2026-070713` (`PED-0622`), `PAG-2026-130957` (`PED-4179`) e `PAG-2026-134454` (`PED-6330`) não existem em `receipts` nem nos arquivos em `data/raw/comprovantes/` (nos dois primeiros há registro do mês/fornecedor gravado com `missing_protocol`).
-- **Sinalizados por data defeituosa (filtrados na Fase 4):** `PAG-2026-039032` (`PED-2555`, `2062-03-23`, `non_2026_year`) e `PAG-2026-055161` (`PED-6136`, `payment_date` nulo, `invalid_date`) existem em `receipts` (não foram descartados no ETL), mas ficaram fora do filtro de período na busca.
+- **Sinalizados por data defeituosa (filtrados na Fase 4):** `PAG-2026-039032` (`PED-2555`, `2062-03-23`, `non_2026_year`) e `PAG-2026-055161` (`PED-6136`, `payment_date` nulo, `invalid_date`) existem em `receipts`, mas ficaram fora do filtro de período na busca.
 
-## 5. Riscos e dados sinalizados no eval
+## 6. Riscos e dados sinalizados no eval
 
 No `eval`, **782 pedidos** tiveram `candidate_count = 0` após as guardas determinísticas (todos com critérios mínimos, escalados pela Regra 5) e **744** (além de 20 no `train`) atingiram o teto de 50 candidatos persistidos (`candidates_truncated = 1`, todos `pedir_informacao`). Os **8 `edge_case`** do `eval` estão detalhados em [arquitetura.md](arquitetura.md).
 
-## 6. Privacidade e LGPD nos dados
+## 7. Privacidade e LGPD nos dados
 
 Contas bancárias completas são mascaradas (`****1234`) e boletos substituídos por `[BOLETO OMITIDO]` no ETL, com validação bloqueante na Fase 7 (0 violações em 8.000 pedidos). Na Fase 3, metadados cadastrais são omitidos do payload, mas `body` nos 2.000 e-mails ainda carrega assinatura com nome fictício e área do solicitante.

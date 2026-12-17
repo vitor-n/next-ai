@@ -48,20 +48,28 @@ Só a Fase 3 usa LLM; demais fases são determinísticas e custam infraestrutura
 | Regex antes do LLM | No `train` (200), regex acha 0 protocolos, 60 datas e 140 valores; 188 exigem fornecedor | A medir (requer extrator de fornecedor) | Taxa de desvio e acurácia |
 | Cache por conteúdo | Reusar extração para `body` idêntico | **-5,35%** de chamadas (428/8.000; 5,32% no eval) | *Cache hit* por hash |
 
-## 5. Revisão humana e comparação com o processo manual
+## 5. Revisão humana e impacto em horas por tipo de decisão
 
-**Medido no `eval` (`olx.db`, 7.800 pedidos):** **1.962 casos (25,15%)** vão para a fila do financeiro — 1.954 `escalar` (25,05%) e 8 `edge_case` (0,10%) — enquanto **5.838 casos (74,85%)** são resolvidos automaticamente (`enviar` e `pedir_informacao` fora da fila humana).
+**Medido no `eval` (`olx.db`, 7.800 pedidos):** **1.962 casos (25,15%)** vão para a fila do financeiro — 1.954 `escalar` (25,05%) e 8 `edge_case` (0,10%: 1 em `enviar` e 7 em `pedir_informacao`) — enquanto **5.838 casos (74,85%)** são resolvidos automaticamente fora da fila humana.
 
-**Cenário hipotético** para 10.000 pedidos/mês sob a hipótese de 5 min por atendimento manual:
+**Cenário hipotético** para 10.000 pedidos/mês (hipótese: 5 min/caso no baseline 100% manual = **~833,3 h/mês**; custo de LLM de **US$ 9,04 / R$ 52,16** no padrão ou **US$ 4,52 / R$ 26,08** em Flex/Batch):
 
-| Cenário (hipótese: 10.000 pedidos/mês, 5 min/caso) | Casos manuais/mês | Esforço manual | Custo de LLM/mês |
-| :--- | ---: | ---: | :--- |
-| Baseline 100% manual | 10.000 (100,00%) | ~833,3 h/mês | R$ 0,00 |
-| Com o pipeline (fila residual) | 2.515 (25,15%) | ~209,6 h/mês | US$ 9,04 (R$ 52,16) padrão / US$ 4,52 (R$ 26,08) Flex/Batch |
-| **Economia líquida estimada** | **-7.485 (-74,85%)** | **~623,7 h/mês** | — |
+| Tipo de decisão (proporção no `eval`) | Casos/mês | Destino | Impacto em horas (5 min/caso) |
+| :--- | ---: | :--- | :--- |
+| `enviar` automático (`3.893/7.800` = 49,91%) | 4.991 | Automático | **-415,9 h/mês** (resolve ponta a ponta) |
+| `pedir_informacao` automático (`1.945/7.800` = 24,94%) | 2.494 | Automático | **-207,8 h/mês** na 1ª triagem (parte retorna depois com dados) |
+| `escalar` (`1.954`) + `edge_case` (`8`) (25,15%) | 2.515 | Fila humana | **~209,6 h/mês** de esforço residual |
+| **Total / economia líquida estimada** | **10.000** | **74,85% auto** | **~623,7 h/mês economizadas** (~209,6 h residuais) |
 
-Tanto o volume mensal (10.000 pedidos) quanto o tempo médio (5 min/caso) são **hipóteses**: na prática, o tempo de análise de um `escalar` ou `edge_case` pode diferir do tempo de um pedido simples. Para estimar o retorno financeiro líquido, aplica-se `horas economizadas × custo-hora da equipe` contra o custo mensal de LLM e infraestrutura.
+Tanto o volume mensal (10.000 pedidos) quanto o tempo médio (5 min/caso) são **hipóteses**. Como casos escalados tendem a ser mais complexos que um envio simples, se o atendimento residual levar 10 min/caso, o esforço humano sobe para **~419,2 h/mês** (economia líquida ainda relevante de **~414,1 h/mês**). Para o retorno financeiro líquido, aplica-se `horas economizadas × custo-hora da equipe` contra o custo mensal de LLM e infraestrutura.
 
-## 6. Riscos de custo
+## 6. Riscos: erros Tipo I vs. Tipo II e qualidade da base
 
-Crescimento do prompt fixo e reprocessamentos podem elevar o gasto. O cache em `request_extractions` por `(request_id, prompt_version, model_name)` evita rechamadas.
+No contexto do case, o custo dos erros é fortemente assimétrico:
+
+| Tipo de erro | Definição no pipeline | Impacto | Postura adotada |
+| :--- | :--- | :--- | :--- |
+| **Erro Tipo I** (falso positivo de envio) | Enviar comprovante sem permissão, errado ou com dado bancário exposto (`false enviar`) | **Severo:** violação de compliance/LGPD e vazamento interno, potencialmente irreversível | Bloqueado por política determinística *fail-closed* e trava LGPD (`0` no `train` e `0` violações na saída) |
+| **Erro Tipo II** (falso negativo de envio) | Deixar de enviar automaticamente, roteando para `escalar` ou `pedir_informacao` | **Moderado / reversível:** consome minutos extras de revisão humana ou 1 rodada de pergunta | Aceito como margem de segurança para garantir Erro Tipo I = 0 |
+
+Em produção, o principal risco sobre o orçamento de horas é a **degradação na qualidade da base de comprovantes** (ex.: aumento de `unknown_cost_center` ou `invalid_date`), que empurra mais pedidos para Erro Tipo II (fila do financeiro). O cache em `request_extractions` por `(request_id, prompt_version, model_name)` protege o custo de API contra reprocessamentos.

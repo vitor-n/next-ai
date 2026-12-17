@@ -53,6 +53,8 @@ Principais prompts e iterações registradas nos logs do `agy`:
 | Polimento de resposta por LLM na Fase 7 (`use_llm_polish = false`) | **Rejeitado** | Templates determinísticos garantem tom, limite de 5 linhas e trava LGPD a custo zero |
 | Rechamar LLM para corrigir `DD/MM`, `"X,Y mil"` e sufixo societário | **Rejeitado** | Guardas determinísticas em `src/matching/` corrigem sem custo e protegem lotes futuros |
 | Aceitar números ou classificações de referência sem checar o banco | **Rejeitado** | Auditoria mostrou que `non_2026_year` e `invalid_date` são sinalizados no ETL (não descartados) |
+| Detalhar tratamento por anomalia, limites do *fuzzy matching* e impacto em horas/erros Tipo I vs. II | **Aceito** | Explicita limites de generalização da base sintética e o trade-off risco vs. esforço humano da postura *fail-closed* |
+| Expandir riscos de custo com deriva de `tokens_in` e crescimento de prompt em `custos_producao.md` | **Rejeitado** | Pouco relevante frente ao custo dominante (horas humanas) e à assimetria entre erros Tipo I e Tipo II |
 
 ## 6. Limitações e riscos
 
