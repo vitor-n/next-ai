@@ -19,7 +19,8 @@ requests_csv_path = "data/raw/pedidos/pedidos.csv"
 requests_slack_path = "data/raw/pedidos/slack_export.json"
 requests_emails_dir = "data/raw/pedidos/emails"
 train_answers_path = "data/raw/treino/respostas_treino.csv"
-predictions_output_path = "predicoes.csv"
+predictions_output_path = "results/predicoes.csv"
+predictions_train_output_path = "results/predicoes_train.csv"
 llm_cache_path = "data/processed/llm_cache.sqlite"
 
 default_timezone_offset_hours = -3
@@ -65,3 +66,7 @@ critical_quality_flags = [
     "truncated_beneficiary",
     "truncated_xml_block",
 ]
+
+[response]
+max_response_lines = 5
+use_llm_polish = false
