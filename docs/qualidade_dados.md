@@ -89,6 +89,8 @@ Para avaliar o risco de *overfitting* sem custo adicional de API, a busca/polít
 
 A estabilidade em platôs largos mostra que os limiares não estão superajustados em um ponto frágil, mas a validação de acurácia em produção depende de um ***golden set* cego** rotulado pelo time financeiro.
 
+- **Auditoria de invariantes e fronteira no `eval`:** checagem independente dos 7.800 pedidos em `results/predicoes.csv` contra `requests`, `receipts` e `cost_centers` encontrou **0 violações de permissão**, **0 divergências de protocolo/arquivo** em `enviar` e **0 omissões óbvias de valor/data** na extração da Fase 3. Na inspeção manual de **100% dos 40 casos de menor confiança** (`27` `token_fallback_88`, `5` `fuzzy_90_95` e `8` `edge_case`) e de 30 amostras aleatórias estratificadas (`10` por ação), todos os `27` `token_fallback` e `30` amostras aleatórias mostraram-se coerentes; apenas **2 casos** (`PED-1009` e `PED-1704`) tiveram falso match lexical (`Tufão` → `Tupã`), mas o bloqueio *fail-closed* manteve a ação correta (`escalar`). A única incerteza residual concentra-se nos **7 `edge_case`** (`0,09%` do `eval`) com 1 candidato autorizado e ≥1 de outra área (`mixed_single_authorized_other_area`).
+
 ## 7. Riscos e dados sinalizados no eval
 
 No `eval`, **782 pedidos** tiveram `candidate_count = 0` após as guardas determinísticas (todos com critérios mínimos, escalados pela Regra 5) e **744** (além de 20 no `train`) atingiram o teto de 50 candidatos persistidos (`candidates_truncated = 1`, todos `pedir_informacao`). Os **8 `edge_case`** do `eval` estão detalhados em [arquitetura.md](arquitetura.md).
