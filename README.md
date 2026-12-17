@@ -3,13 +3,13 @@
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9?style=flat-square&logo=uv&logoColor=white)
 ![Ruff](https://img.shields.io/badge/Ruff-lint%20%26%20format-D7FF64?style=flat-square&logo=ruff&logoColor=black)
-![Pyright](https://img.shields.io/badge/Pyright-0%20errors-3178C6?style=flat-square)
-![Pytest](https://img.shields.io/badge/Pytest-175%20passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 ![Vertex AI](https://img.shields.io/badge/Vertex%20AI-gemini--3.5--flash--lite-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
 
-Pipeline para processar e rotear pedidos internos de comprovantes financeiros (CSV, Slack e e-mail) sobre 8.000 pedidos (200 de treino e 7.800 de avaliação) e 148.158 comprovantes, sob regras estritas de permissão e LGPD.
+Pipeline para processar, buscar e rotear solicitações de comprovantes financeiros (CSV, Slack e e-mail) sob regras estritas de permissão, integridade e LGPD: decidindo entre `enviar`, `pedir_informacao` ou `escalar` para o time financeiro.
 
-A arquitetura é híbrida e orientada por **parcimônia**: apenas a Fase 3 usa LLM (`gemini-3.5-flash-lite` via Vertex AI) para extrair um contrato fixo de entidades (fornecedor, valor/aproximação, data/período e escopo) a partir de texto livre. Como o roteamento segue um conjunto fixo e bem delimitado de regras, não há necessidade de *tool calling* — ETL, busca, política, decisão e redação são determinísticos, com persistência idempotente em SQLite (`data/processed/olx.db`) e travas *fail-closed* explicáveis e auditáveis.
+O problema foi modelado em **7 fases modulares** como um fluxo de **busca e filtragem por regras**: ingestão e indexação dos comprovantes (Fases 1–2), extração estruturada da consulta (Fase 3), recuperação e ranqueamento de candidatos (Fase 4), regras determinísticas de permissão, integridade e roteamento (Fases 5–6) e redação final da resposta (Fase 7).
+
+A arquitetura segue o princípio da **parcimônia**: apenas a Fase 3 usa LLM (`gemini-3.5-flash-lite` via Vertex AI) para extrair um contrato fixo de entidades (fornecedor, valor/aproximação, data/período e escopo) a partir de texto livre. Como o roteamento segue um conjunto fixo e bem delimitado de regras, não há necessidade de *tool calling* — as demais fases são determinísticas, com persistência idempotente em SQLite (`data/processed/olx.db`) e travas *fail-closed* explicáveis e auditáveis.
 
 ## Arquitetura em alto nível
 
@@ -45,20 +45,27 @@ flowchart LR
 
 | Dimensão | Resultado |
 | :--- | :--- |
-| **`train` (200)** | `acao` 200/200; `arquivo` 130/130; `protocolo` 150/155; `false enviar` = 0 |
-| **`eval` (7.800)** | 3.894 `enviar` (49,92%); 1.952 `pedir_informacao` (25,03%); 1.954 `escalar` (25,05%); 0 violações de permissão/privacidade/LGPD |
-| **Código** | `175` testes passando (`uv run pytest -q`); `ruff` e `pyright` com 0 erros |
-| **Custo (Fase 3)** | R$ 0,00 na camada gratuita (US$ 7,23 / R$ 41,73 a tabela em 8.000 chamadas; latência média 1.502 ms) |
+| **`train` (200)** | `acao` 200/200; `arquivo` 130/130; `protocolo` 150/155 (`100/100` em `enviar`); `false enviar` = 0 |
+| **`eval` (7.800)** | 3.894 `enviar` (49,92%); 1.952 `pedir_informacao` (25,03%); 1.954 `escalar` (25,05%); 0 vazamentos na trava LGPD |
+| **Custo (Fase 3)** | A preço de tabela, 8.000 chamadas somam US$ 7,23 (R$ 41,73), ou ~US$ 0,90/mil pedidos (latência média 1,5 s) |
 
 ## Como executar
 
 **Pré-requisitos:** Python 3.11+, [`uv`](https://docs.astral.sh/uv/) e projeto no Google Cloud com a API da **Vertex AI** habilitada (para a Fase 3).
 
-**1. Dados brutos:** extraia os arquivos originais do case em `data/raw/` mantendo as subpastas configuradas em `settings.toml` (`comprovantes/`, `pedidos/` com `pedidos.csv`, `slack_export.json` e `emails/`, `treino/respostas_treino.csv`, além de `centros_de_custo.xlsx` e cadastros na raiz de `data/raw/`). O banco `data/processed/olx.db` é criado automaticamente na Fase 1.
+**1. Dados brutos:** extraia a base original do case em `data/raw/` mantendo a estrutura abaixo (o banco `data/processed/olx.db` é criado automaticamente na Fase 1):
+
+```text
+data/raw/
+├── centros_de_custo.xlsx   # + cadastros oficiais (solicitantes e fornecedores)
+├── comprovantes/           # arquivos TXT, XML e Excel
+├── pedidos/                # pedidos.csv, slack_export.json e emails/
+└── treino/                 # respostas_treino.csv
+```
 
 **2. Dependências e autenticação (Vertex AI):**
 
-```bash
+```sh
 uv sync
 cp .env.example .env
 # Preencha GOOGLE_CLOUD_PROJECT e GOOGLE_CLOUD_LOCATION=global no .env
@@ -69,7 +76,7 @@ gcloud auth application-default login
 
 **3. Execução do pipeline e validações:**
 
-```bash
+```sh
 # Fases 1–2: ETL de comprovantes/cadastros e ingestão de pedidos (cria olx.db)
 uv run python -m src.main
 # Fase 3: extração estruturada via Vertex AI (com cache em olx.db)
@@ -118,7 +125,9 @@ uv run pyright
 
 ## Documentação completa
 
-- [`docs/arquitetura.md`](docs/arquitetura.md) — desenho das 7 fases, esquema do `olx.db`, decisões técnicas e *human-in-the-loop*.
-- [`docs/qualidade_dados.md`](docs/qualidade_dados.md) — funil de ingestão, defeitos, *fuzzy matching*, sensibilidade dos limiares, auditoria da fronteira no `eval` e LGPD.
-- [`docs/registro_ia.md`](docs/registro_ia.md) — uso de IA em execução e no desenvolvimento, prompts, governança e decisões aceitas/rejeitadas.
-- [`docs/custos_producao.md`](docs/custos_producao.md) — custo medido, projeções mensais, otimizações, impacto em horas por decisão e erros Tipo I vs. Tipo II.
+| Documento | O que cobre |
+| :--- | :--- |
+| [Arquitetura](docs/arquitetura.md) | 7 fases, esquema de `olx.db`, parcimônia e *human-in-the-loop* |
+| [Qualidade de Dados](docs/qualidade_dados.md) | Funil de ingestão, anomalias, *fuzzy matching*, sensibilidade e auditoria no `eval` |
+| [Registro de IA](docs/registro_ia.md) | IA em execução e desenvolvimento, prompts e decisões aceitas/rejeitadas |
+| [Custos e Produção](docs/custos_producao.md) | Custo medido, projeções, horas por decisão e erros Tipo I vs. Tipo II |
