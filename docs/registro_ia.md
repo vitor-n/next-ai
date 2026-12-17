@@ -66,3 +66,7 @@ Principais prompts e iterações registradas nos logs do `agy`:
 ## 6. Limitações e riscos
 
 A Fase 3 depende da clareza do texto livre; falhas de extração podem gerar ausência de candidatos, mas nunca burlam a política nem a trava de privacidade. Em produção com dados reais, a inferência deve rodar em endpoint corporativo pago (como Vertex AI ou Amazon Bedrock, sem retenção para treino) em conformidade com a LGPD.
+
+---
+
+> [README](../README.md) · [Arquitetura](arquitetura.md) · [Qualidade de Dados](qualidade_dados.md) · [Custos e Produção](custos_producao.md) · **Registro de IA**

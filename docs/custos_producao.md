@@ -76,3 +76,7 @@ No contexto do case, o custo dos erros é fortemente assimétrico:
 | **Erro Tipo II** (falso negativo de envio) | Deixar de enviar automaticamente, roteando para `escalar` ou `pedir_informacao` | **Moderado / reversível:** consome minutos extras de revisão humana ou 1 rodada de pergunta | Aceito como margem de segurança para garantir Erro Tipo I = 0 |
 
 Em produção, o principal risco sobre o orçamento de horas é a **degradação na qualidade da base de comprovantes** (ex.: aumento de `unknown_cost_center` ou `invalid_date`), que empurra mais pedidos para Erro Tipo II (fila do financeiro). O cache em `request_extractions` por `(request_id, prompt_version, model_name)` protege o custo de API contra reprocessamentos.
+
+---
+
+> [README](../README.md) · [Arquitetura](arquitetura.md) · [Qualidade de Dados](qualidade_dados.md) · **Custos e Produção** · [Registro de IA](registro_ia.md)

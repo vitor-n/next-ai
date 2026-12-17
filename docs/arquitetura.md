@@ -292,3 +292,7 @@ No case, a execução permaneceu local por parcimônia e reprodutibilidade: cust
 | **Auditoria e *HITL*** | Logs locais e CSV | Fila operacional do financeiro (`escalar`/`edge_case`), consultas analíticas (ex.: **Amazon Athena**) e *golden set* cego | Rastreabilidade histórica, monitoramento de deriva e validação contínua |
 
 Um LLM também poderia atuar como apoio apenas em casos ambíguos dentro do conjunto já autorizado — sempre com veto determinístico de permissão e privacidade, e somente após ablação medida sobre amostras rotuladas de produção.
+
+---
+
+> [README](../README.md) · **Arquitetura** · [Qualidade de Dados](qualidade_dados.md) · [Custos e Produção](custos_producao.md) · [Registro de IA](registro_ia.md)

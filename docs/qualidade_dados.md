@@ -100,3 +100,7 @@ No `eval`, **782 pedidos** tiveram `candidate_count = 0` após as guardas determ
 ## 8. Privacidade e LGPD nos dados
 
 Contas bancárias completas são mascaradas (`****1234`) e boletos substituídos por `[BOLETO OMITIDO]` no ETL, com validação bloqueante na Fase 7 (0 violações em 8.000 pedidos). Na Fase 3, metadados cadastrais são omitidos do payload, mas `body` nos 2.000 e-mails ainda carrega assinatura com nome fictício e área do solicitante.
+
+---
+
+> [README](../README.md) · [Arquitetura](arquitetura.md) · **Qualidade de Dados** · [Custos e Produção](custos_producao.md) · [Registro de IA](registro_ia.md)
