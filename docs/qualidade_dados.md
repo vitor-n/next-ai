@@ -71,10 +71,28 @@ Em 5 pedidos de `pedir_informacao` no `train` (`PED-0622`, `PED-2555`, `PED-4179
 - **Ausentes na base bruta e em `receipts`:** `PAG-2026-070713` (`PED-0622`), `PAG-2026-130957` (`PED-4179`) e `PAG-2026-134454` (`PED-6330`) não existem em `receipts` nem nos arquivos em `data/raw/comprovantes/` (nos dois primeiros há registro do mês/fornecedor gravado com `missing_protocol`).
 - **Sinalizados por data defeituosa (filtrados na Fase 4):** `PAG-2026-039032` (`PED-2555`, `2062-03-23`, `non_2026_year`) e `PAG-2026-055161` (`PED-6136`, `payment_date` nulo, `invalid_date`) existem em `receipts`, mas ficaram fora do filtro de período na busca.
 
-## 6. Riscos e dados sinalizados no eval
+## 6. Análise de sensibilidade, fronteira e risco de *overfitting*
+
+Os 5 limiares numéricos de `[matching]` (`settings.toml`) foram calibrados sobre os 200 pedidos de `train`, sem *holdout* rotulado separado. A distribuição de ações no `eval` (`49,92%` `enviar`, `25,03%` `pedir_informacao`, `25,05%` `escalar`) acompanha a do `train` (`50% / 25% / 25%`), o que indica consistência agregada, mas **não prova acerto fora da amostra**.
+
+Para avaliar o risco de *overfitting* sem custo adicional de API, a busca/política/decisão (Fases 4–6) foi reexecutada em memória sobre o cache de `olx.db` variando cada limiar:
+
+- **Faixa de confiança no `eval` (7.800 pedidos):** **89,56%** resolvem em caminho de alta confiança (`exact_100`: `6.080` / 77,95%; `payroll`: `487` / 6,24%; `stripped_suffix_95`: `419` / 5,37%) e **10,03%** (`782`) não têm candidato; apenas **0,41% (`32` pedidos)** caem na faixa cinzenta (`token_fallback_88`: `27`; `fuzzy_90_95`: `5`). Em produção com pedidos humanos, isso justifica um funil por confiança: manter o núcleo determinístico para alta confiança e restringir *fuzzy*/LLM à desambiguação nominal dessa pequena faixa ambígua (sempre mantendo política e permissão determinísticas).
+- **Estabilidade dos limiares (platô largo):**
+
+| Parâmetro (base) | Platô no `train` (`200/200`, `false enviar = 0`) | Variação no `eval` perto da base | Degradação nos extremos |
+| :--- | :--- | :--- | :--- |
+| `supplier_fuzzy_threshold` (`90.0`) | `85,0` a `95,0` | `88,0`: 8 (`0,10%`); `92,0`: 7 (`0,09%`); `95,0`: 9 (`0,12%`) | `80,0` (107 mudanças) e `98,0` (`train` `191/200`; 264 mudanças) |
+| `approx_amount_tolerance_pct` (`0.12`) | `0,10` a `0,25` | `0,10`: 2 (`0,03%`); `0,15`: 2 (`0,03%`) | `0,05` (`train` `199/200`; 18 mudanças) |
+| `date_relaxation_days` (`3`) | `0` a `10` | `0` (`0,00%`) em toda a faixa | Não dispara nesta base |
+| `date_relaxation_min_beneficiary_score` (`90.0`) | `80,0` a `100,0` | `0` (`0,00%`) em toda a faixa | Não dispara nesta base |
+
+A estabilidade em platôs largos mostra que os limiares não estão superajustados em um ponto frágil, mas a validação de acurácia em produção depende de um ***golden set* cego** rotulado pelo time financeiro.
+
+## 7. Riscos e dados sinalizados no eval
 
 No `eval`, **782 pedidos** tiveram `candidate_count = 0` após as guardas determinísticas (todos com critérios mínimos, escalados pela Regra 5) e **744** (além de 20 no `train`) atingiram o teto de 50 candidatos persistidos (`candidates_truncated = 1`, todos `pedir_informacao`). Os **8 `edge_case`** do `eval` estão detalhados em [arquitetura.md](arquitetura.md).
 
-## 7. Privacidade e LGPD nos dados
+## 8. Privacidade e LGPD nos dados
 
 Contas bancárias completas são mascaradas (`****1234`) e boletos substituídos por `[BOLETO OMITIDO]` no ETL, com validação bloqueante na Fase 7 (0 violações em 8.000 pedidos). Na Fase 3, metadados cadastrais são omitidos do payload, mas `body` nos 2.000 e-mails ainda carrega assinatura com nome fictício e área do solicitante.

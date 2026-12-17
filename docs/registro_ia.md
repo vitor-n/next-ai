@@ -55,6 +55,8 @@ Principais prompts e iterações registradas nos logs do `agy`:
 | Aceitar números ou classificações de referência sem checar o banco | **Rejeitado** | Auditoria mostrou que `non_2026_year` e `invalid_date` são sinalizados no ETL (não descartados) |
 | Detalhar tratamento por anomalia, limites do *fuzzy matching* e impacto em horas/erros Tipo I vs. II | **Aceito** | Explicita limites de generalização da base sintética e o trade-off risco vs. esforço humano da postura *fail-closed* |
 | Expandir riscos de custo com deriva de `tokens_in` e crescimento de prompt em `custos_producao.md` | **Rejeitado** | Pouco relevante frente ao custo dominante (horas humanas) e à assimetria entre erros Tipo I e Tipo II |
+| Rodar análise de sensibilidade dos 5 limiares no `train` e `eval` (em vez de apenas citar o risco) | **Aceito** | Comprovou platô largo (`false enviar = 0`) e quantificou a faixa cinzenta (`0,41%`), mantendo transparência sobre ausência de *holdout* |
+| Usar *LLM-as-a-Judge* agora no `eval` | **Rejeitado** | Política já é determinística; e julgar mesma familia de modelo gera *self-preference bias* e não cria *ground truth* sem *golden set* humano |
 
 ## 6. Limitações e riscos
 
